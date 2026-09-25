@@ -1,0 +1,729 @@
+{
+  "version": 2,
+  "job": "selftest-montage",
+  "format": "reel",
+  "width": 1080,
+  "height": 1920,
+  "fps": "30",
+  "duration_frames": 720,
+  "music_section": {
+    "start": 5.9951,
+    "end": 29.9927,
+    "duration": 23.9976,
+    "bars": 12,
+    "why": "12 bars from 6.00s, drop at 10.00s into the section (build into drop)",
+    "fade_out": 0.02
+  },
+  "tempo": 120.0,
+  "tracks": {
+    "V1": [
+      {
+        "id": "v01",
+        "shot": "c07s1",
+        "rec_in": 0,
+        "rec_out": 120,
+        "section": "intro",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c07_purple_60fps.mp4",
+          "name": "c07_purple_60fps.mp4",
+          "shot_t0": 0.0,
+          "t_in": 2.0,
+          "t_out": 4.0,
+          "speed": 0.5,
+          "hdr": null,
+          "vfr": null,
+          "fps": 60.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "purple-blue bars with glowing red digit; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v01_012213fde490.mp4",
+        "src_in": 60,
+        "src_out": 180,
+        "media_frames": 180,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      },
+      {
+        "id": "v02",
+        "shot": "c03s1",
+        "rec_in": 120,
+        "rec_out": 240,
+        "section": "intro",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c03_yellow_tilt_up.mp4",
+          "name": "c03_yellow_tilt_up.mp4",
+          "shot_t0": 0.0,
+          "t_in": 1.0,
+          "t_out": 5.0,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "yellow diagonal sawtooth stripes; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v02_7697ad4f1aaf.mp4",
+        "src_in": 30,
+        "src_out": 150,
+        "media_frames": 179,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      },
+      {
+        "id": "v03",
+        "shot": "c04s1",
+        "rec_in": 240,
+        "rec_out": 299,
+        "section": "intro",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c04_green_static.mp4",
+          "name": "c04_green_static.mp4",
+          "shot_t0": 0.0,
+          "t_in": 2.517,
+          "t_out": 4.483,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "blue-green Mandelbrot fractal zoom; hero 5",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v03_ff92d724941f.mp4",
+        "src_in": 30,
+        "src_out": 89,
+        "media_frames": 103,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      },
+      {
+        "id": "v04",
+        "shot": "c06s1",
+        "rec_in": 299,
+        "rec_out": 307,
+        "section": "drop",
+        "hit": true,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c06_blue_walk.mp4",
+          "name": "c06_blue_walk.mp4",
+          "shot_t0": 0.0,
+          "t_in": 1.983,
+          "t_out": 2.2497,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "colour bars over greyscale gradient strip; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v04_1dfe06c431e0.mp4",
+        "src_in": 30,
+        "src_out": 38,
+        "media_frames": 69,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      },
+      {
+        "id": "v04s",
+        "shot": "c06s1",
+        "rec_in": 307,
+        "rec_out": 360,
+        "section": "drop",
+        "hit": true,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c06_blue_walk.mp4",
+          "name": "c06_blue_walk.mp4",
+          "shot_t0": 0.0,
+          "t_in": 1.983,
+          "t_out": 4.017,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "deliberate stutter (repeat)",
+        "stutter_of": "v04",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v04s_375d7439d04a.mp4",
+        "src_in": 30,
+        "src_out": 83,
+        "media_frames": 122,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      },
+      {
+        "id": "v05",
+        "shot": "c08s1",
+        "rec_in": 360,
+        "rec_out": 420,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c08_magenta_hdr.mp4",
+          "name": "c08_magenta_hdr.mp4",
+          "shot_t0": 0.0,
+          "t_in": 1.5,
+          "t_out": 3.5,
+          "speed": 1.0,
+          "hdr": "HLG",
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "pink and purple radial gradient bloom; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v05_be4567012afd.mp4",
+        "src_in": 30,
+        "src_out": 90,
+        "media_frames": 120,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      },
+      {
+        "id": "v06",
+        "shot": "c05s1",
+        "rec_in": 420,
+        "rec_out": 480,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c05_cyan_pan_right.mp4",
+          "name": "c05_cyan_pan_right.mp4",
+          "shot_t0": 0.0,
+          "t_in": 1.5,
+          "t_out": 3.5,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "dark teal grainy noise texture; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v06_5016098adaff.mp4",
+        "src_in": 30,
+        "src_out": 90,
+        "media_frames": 120,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      },
+      {
+        "id": "v07",
+        "shot": "c11s1",
+        "rec_in": 480,
+        "rec_out": 540,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c11_land_gold_pan.mp4",
+          "name": "c11_land_gold_pan.mp4",
+          "shot_t0": 0.0,
+          "t_in": 2.0,
+          "t_out": 4.0,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "tracked",
+          "cx": 0.406
+        },
+        "zoom": 1.0,
+        "why": "warm gold radial gradient; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v07_6e472c6f73f8.mp4",
+        "src_in": 30,
+        "src_out": 90,
+        "media_frames": 120,
+        "baked_reframe": true,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null,
+        "transform": {
+          "ZoomX": 1.0,
+          "ZoomY": 1.0
+        }
+      },
+      {
+        "id": "v08",
+        "shot": "c12s1",
+        "rec_in": 540,
+        "rec_out": 600,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c12_land_grey_static.mp4",
+          "name": "c12_land_grey_static.mp4",
+          "shot_t0": 0.0,
+          "t_in": 1.5,
+          "t_out": 3.5,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "static",
+          "cx": 0.486,
+          "zoom": 3.1605,
+          "pan": 47.8,
+          "tilt": 0.0
+        },
+        "zoom": 1.0,
+        "why": "pastel colour bars with moving pink rectangle; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v08_690edf84745f.mp4",
+        "src_in": 30,
+        "src_out": 90,
+        "media_frames": 120,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null,
+        "transform": {
+          "ZoomX": 3.1605,
+          "ZoomY": 3.1605,
+          "Pan": 47.8,
+          "Tilt": 0.0
+        }
+      },
+      {
+        "id": "v09",
+        "shot": "c02s1",
+        "rec_in": 600,
+        "rec_out": 660,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c02_orange_push.mp4",
+          "name": "c02_orange_push.mp4",
+          "shot_t0": 0.0,
+          "t_in": 1.5,
+          "t_out": 3.5,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "vertical rainbow colour bars; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v09_5e6e56f36a89.mp4",
+        "src_in": 30,
+        "src_out": 90,
+        "media_frames": 120,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      },
+      {
+        "id": "v10",
+        "shot": "c10s1",
+        "rec_in": 660,
+        "rec_out": 720,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c10_teal_tilt_down.mp4",
+          "name": "c10_teal_tilt_down.mp4",
+          "shot_t0": 0.0,
+          "t_in": 1.5,
+          "t_out": 3.5,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "green-to-purple-to-maroon gradient bands; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/v10_4d00b5750ccf.mp4",
+        "src_in": 30,
+        "src_out": 90,
+        "media_frames": 120,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      }
+    ],
+    "V2": [
+      {
+        "kind": "grid_cell",
+        "shot": "c04s1",
+        "rec_in": 540,
+        "rec_out": 600,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c04_green_static.mp4",
+          "name": "c04_green_static.mp4",
+          "t_in": 2.5,
+          "t_out": 4.5,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "transform": {
+          "ZoomX": 0.5,
+          "ZoomY": 0.5,
+          "Pan": -270.0,
+          "Tilt": 480.0
+        },
+        "composite": "Normal",
+        "opacity": 100,
+        "id": "u01",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/u01_17e93e7e4673.mp4",
+        "src_in": 30,
+        "src_out": 90,
+        "media_frames": 104,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      }
+    ],
+    "V3": [
+      {
+        "kind": "grid_cell",
+        "shot": "c08s1",
+        "rec_in": 555,
+        "rec_out": 600,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c08_magenta_hdr.mp4",
+          "name": "c08_magenta_hdr.mp4",
+          "t_in": 1.75,
+          "t_out": 3.25,
+          "speed": 1.0,
+          "hdr": "HLG",
+          "vfr": null,
+          "fps": 30.0
+        },
+        "transform": {
+          "ZoomX": 0.5,
+          "ZoomY": 0.5,
+          "Pan": 270.0,
+          "Tilt": 480.0
+        },
+        "composite": "Normal",
+        "opacity": 100,
+        "id": "u02",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/u02_5c9200d8953a.mp4",
+        "src_in": 30,
+        "src_out": 75,
+        "media_frames": 105,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      }
+    ],
+    "V4": [
+      {
+        "kind": "grid_cell",
+        "shot": "c01s1",
+        "rec_in": 570,
+        "rec_out": 600,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c01_red_pan_left.mp4",
+          "name": "c01_red_pan_left.mp4",
+          "t_in": 2.0,
+          "t_out": 3.0,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "transform": {
+          "ZoomX": 0.5,
+          "ZoomY": 0.5,
+          "Pan": -270.0,
+          "Tilt": -480.0
+        },
+        "composite": "Normal",
+        "opacity": 100,
+        "id": "u03",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/u03_7d68d1b2e41a.mp4",
+        "src_in": 30,
+        "src_out": 60,
+        "media_frames": 90,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      }
+    ],
+    "V5": [
+      {
+        "kind": "grid_cell",
+        "shot": "c02s1",
+        "rec_in": 585,
+        "rec_out": 600,
+        "source": {
+          "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c02_orange_push.mp4",
+          "name": "c02_orange_push.mp4",
+          "t_in": 2.25,
+          "t_out": 2.75,
+          "speed": 1.0,
+          "hdr": null,
+          "vfr": null,
+          "fps": 30.0
+        },
+        "transform": {
+          "ZoomX": 0.5,
+          "ZoomY": 0.5,
+          "Pan": 270.0,
+          "Tilt": -480.0
+        },
+        "composite": "Normal",
+        "opacity": 100,
+        "id": "u04",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/u04_e7be95713830.mp4",
+        "src_in": 30,
+        "src_out": 45,
+        "media_frames": 75,
+        "baked_reframe": false,
+        "media_w": 1080,
+        "media_h": 1920,
+        "degraded": null
+      }
+    ],
+    "V6": [
+      {
+        "kind": "text",
+        "text_id": "t01",
+        "rec_in": 0,
+        "rec_out": 120,
+        "composite": "Normal",
+        "opacity": 100,
+        "regen": {
+          "tool": "text_render",
+          "preset": "word-pop",
+          "text": "Colour test drop",
+          "y": 42,
+          "times": [
+            0.1,
+            0.35,
+            0.6
+          ]
+        },
+        "id": "u05",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/graphics/text_t01_v2.mov",
+        "src_in": 0,
+        "src_out": 120
+      }
+    ],
+    "V7": [
+      {
+        "kind": "flash",
+        "rec_in": 298,
+        "rec_out": 304,
+        "composite": "Add",
+        "opacity": 85,
+        "regen": {
+          "tool": "prepare_media",
+          "what": "flash",
+          "frames": 6
+        },
+        "id": "u06",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/flash_6f_30.mp4",
+        "src_in": 0,
+        "src_out": 6
+      }
+    ],
+    "V8": [
+      {
+        "kind": "grain",
+        "rec_in": 0,
+        "rec_out": 720,
+        "composite": "Overlay",
+        "opacity": 35,
+        "regen": {
+          "tool": "prepare_media",
+          "what": "grain",
+          "strength": 0.25
+        },
+        "id": "u07",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/grain_720f_30_25.mp4",
+        "src_in": 0,
+        "src_out": 720
+      }
+    ]
+  },
+  "audio": {
+    "A1": [
+      {
+        "id": "music",
+        "kind": "music",
+        "rec_in": 0,
+        "rec_out": 720,
+        "file": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/music/section.wav",
+        "src_in": 0,
+        "volume_db": 0.0,
+        "target_peak_dbfs": -6.0,
+        "peak_dbfs": -1.0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/music/section.wav",
+        "master": {
+          "I": -14.5,
+          "TP": -2.0,
+          "plr_db": 19.2,
+          "pre_db": 7.2
+        },
+        "post_db": -1.0,
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/music/section_mix9d2ec68c8d65.wav"
+      }
+    ],
+    "A2": [
+      {
+        "kind": "riser",
+        "file": "C:/Users/Vector/Movies/video-editor/library/sfx/hyperframes/riser.mp3",
+        "rec_in": 0,
+        "rec_out": 300,
+        "rel_db": -10,
+        "src_offset_s": 0.031,
+        "id": "a02",
+        "src_in": 0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/sfx/a02_1bebd90a6291.wav",
+        "peak_dbfs": 0.0,
+        "volume_db": -17.6,
+        "post_db": -1.0,
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/sfx/a02_1bebd90a6291_mix0292d795fe2b.wav"
+      },
+      {
+        "kind": "impact",
+        "file": "C:/Users/Vector/Movies/video-editor/library/sfx/hyperframes/impact-bass-1.mp3",
+        "rec_in": 300,
+        "rec_out": 336,
+        "rel_db": -8,
+        "id": "a03",
+        "src_in": 0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/sfx/a03_6b18255bf390.wav",
+        "peak_dbfs": -0.4,
+        "volume_db": -15.2,
+        "post_db": -1.0,
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/sfx/a03_6b18255bf390_mixbf5bf79cda59.wav"
+      }
+    ],
+    "A3": [
+      {
+        "kind": "whoosh",
+        "file": "C:/Users/Vector/Movies/video-editor/library/sfx/hyperframes/whoosh-cinematic.mp3",
+        "rec_in": 217,
+        "rec_out": 383,
+        "rel_db": -9,
+        "id": "a04",
+        "src_in": 0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/sfx/a04_2c82ac3fc488.wav",
+        "peak_dbfs": 0.0,
+        "volume_db": -16.6,
+        "post_db": -1.0,
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/sfx/a04_2c82ac3fc488_mix27fc473b0861.wav"
+      }
+    ],
+    "A4": [
+      {
+        "kind": "ambience",
+        "file": "C:/Users/Vector/Movies/video-editor/library/sfx/generated/wind-bed-30s.wav",
+        "rec_in": 0,
+        "rec_out": 720,
+        "rel_db": -22,
+        "id": "a05",
+        "src_in": 0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/sfx/a05_c0f393197863.wav",
+        "peak_dbfs": -3.0,
+        "volume_db": -26.6,
+        "post_db": -1.0,
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/sfx/a05_c0f393197863_mix4dd651d6375c.wav"
+      }
+    ]
+  },
+  "texts": [
+    {
+      "id": "t01",
+      "role": "hook",
+      "text": "Colour test drop",
+      "preset": "word-pop",
+      "rec_in": 0,
+      "rec_out": 120,
+      "y": 42,
+      "times": [
+        0.1,
+        0.35,
+        0.6
+      ],
+      "behind_subject": false
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "color": "Green",
+      "name": "text t01",
+      "note": "Colour test drop"
+    },
+    {
+      "frame": 300,
+      "color": "Blue",
+      "name": "drop",
+      "note": "section: drop"
+    },
+    {
+      "frame": 540,
+      "color": "Purple",
+      "name": "grid",
+      "note": "2x2 grid, cells on successive beats"
+    }
+  ],
+  "lut": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/grade_v2.cube",
+  "degraded": [],
+  "style": {
+    "source": "brief",
+    "early_frames": 1
+  },
+  "premix_loudness": {
+    "sfx_cut_db": 1.6,
+    "global_trim_db": -1.0,
+    "result": {
+      "integrated": -14.7,
+      "true_peak": -1.2
+    }
+  }
+}

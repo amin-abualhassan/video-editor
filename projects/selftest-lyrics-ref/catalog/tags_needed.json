@@ -1,0 +1,23 @@
+{
+  "shots": [
+    "c13s1",
+    "c14s1"
+  ],
+  "sheets": [
+    "C:/Users/Vector/Movies/video-editor/projects/selftest-lyrics-ref/catalog/sheets/sheet_01.jpg"
+  ],
+  "write_to": "C:/Users/Vector/Movies/video-editor/projects/selftest-lyrics-ref/catalog/tags_new.json",
+  "keys": [
+    "subject",
+    "place",
+    "size",
+    "tod",
+    "light",
+    "mood",
+    "colors",
+    "hero",
+    "best",
+    "flags",
+    "subject_x"
+  ]
+}

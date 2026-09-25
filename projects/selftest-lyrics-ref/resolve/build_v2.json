@@ -1,0 +1,224 @@
+{
+  "version": 2,
+  "timeline": "selftest-lyrics-ref — montage v2",
+  "project": "selftest-lyrics-ref",
+  "ok": true,
+  "log": [
+    "project settings: {\"timelineResolutionWidth\": {\"ok\": true, \"readback\": \"1080\"}, \"timelineResolutionHeight\": {\"ok\": true, \"readback\": \"1920\"}, \"timelineFrameRate\": {\"ok\": true, \"readback\": 30.0}, \"timelinePlaybackFrameRate\": {\"ok\": false, \"readback\": \"24\"}}",
+    "audio levels baked into the files (no clip-volume API on free 21.0.4)",
+    "imported/reused 15 media",
+    "LUT: 4/4 V1 items"
+  ],
+  "checks": [
+    {
+      "id": "v01",
+      "track": "V1",
+      "rec": [
+        0,
+        135
+      ],
+      "src": [
+        22,
+        157
+      ],
+      "transform": {
+        "ZoomX": 1.0,
+        "Pan": 0.0,
+        "Tilt": 0.0
+      }
+    },
+    {
+      "id": "v02",
+      "track": "V1",
+      "rec": [
+        135,
+        240
+      ],
+      "src": [
+        60,
+        165
+      ]
+    },
+    {
+      "id": "v03",
+      "track": "V1",
+      "rec": [
+        240,
+        360
+      ],
+      "src": [
+        30,
+        150
+      ]
+    },
+    {
+      "id": "v04",
+      "track": "V1",
+      "rec": [
+        360,
+        480
+      ],
+      "src": [
+        30,
+        150
+      ],
+      "transform": {
+        "ZoomX": 1.0,
+        "Pan": 0.0,
+        "Tilt": 0.0
+      }
+    },
+    {
+      "id": "u01",
+      "track": "V2",
+      "rec": [
+        390,
+        480
+      ],
+      "src": [
+        30,
+        120
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": -270.0,
+        "Tilt": -480.0
+      }
+    },
+    {
+      "id": "u02",
+      "track": "V3",
+      "rec": [
+        405,
+        480
+      ],
+      "src": [
+        30,
+        105
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": 270.0,
+        "Tilt": -480.0
+      }
+    },
+    {
+      "id": "u03",
+      "track": "V4",
+      "rec": [
+        275,
+        313
+      ],
+      "src": [
+        0,
+        38
+      ]
+    },
+    {
+      "id": "u04",
+      "track": "V4",
+      "rec": [
+        332,
+        395
+      ],
+      "src": [
+        0,
+        63
+      ]
+    },
+    {
+      "id": "u05",
+      "track": "V5",
+      "rec": [
+        238,
+        244
+      ],
+      "src": [
+        0,
+        6
+      ],
+      "composite": {
+        "Opacity": 85.0,
+        "CompositeMode": 1
+      }
+    },
+    {
+      "id": "u06",
+      "track": "V6",
+      "rec": [
+        0,
+        480
+      ],
+      "src": [
+        0,
+        480
+      ],
+      "composite": {
+        "Opacity": 35.0,
+        "CompositeMode": 6
+      }
+    },
+    {
+      "id": "music",
+      "track": "A1",
+      "rec": [
+        0,
+        480
+      ]
+    },
+    {
+      "id": "a02",
+      "track": "A2",
+      "rec": [
+        0,
+        240
+      ]
+    },
+    {
+      "id": "a03",
+      "track": "A2",
+      "rec": [
+        240,
+        276
+      ]
+    },
+    {
+      "id": "a04",
+      "track": "A3",
+      "rec": [
+        157,
+        323
+      ]
+    },
+    {
+      "id": "a05",
+      "track": "A4",
+      "rec": [
+        0,
+        480
+      ]
+    }
+  ],
+  "settings": {
+    "timelineResolutionWidth": {
+      "ok": true,
+      "readback": "1080"
+    },
+    "timelineResolutionHeight": {
+      "ok": true,
+      "readback": "1920"
+    },
+    "timelineFrameRate": {
+      "ok": true,
+      "readback": 30.0
+    },
+    "timelinePlaybackFrameRate": {
+      "ok": false,
+      "readback": "24"
+    }
+  },
+  "start_frame": 108000,
+  "markers": 4,
+  "errors": [],
+  "calls": 89
+}

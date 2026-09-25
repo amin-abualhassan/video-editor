@@ -1,0 +1,410 @@
+{
+  "name": "selftest-lyrics-ref — montage v2",
+  "id": "7238e03d-7dfa-4882-afde-31e1982d07c6",
+  "start_frame": 108000,
+  "end_frame": 108480,
+  "start_timecode": "01:00:00:00",
+  "item_count": 15,
+  "tracks": {
+    "video": {
+      "track_count": 6,
+      "tracks": [
+        {
+          "track_index": 1,
+          "item_count": 4,
+          "items": [
+            {
+              "timeline_item_id": "9b293e62-de75-4f4d-96b8-9ecb9664db33",
+              "name": "v01_253fc574cb79.mp4",
+              "track_type": "video",
+              "track_index": 1,
+              "start": 108000,
+              "end": 108135,
+              "duration": 135,
+              "source_start": 22,
+              "source_end": 157,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.733,
+              "source_end_seconds": 5.233,
+              "media_pool_item_id": "025de611-6fe0-4217-af2d-850693c4fab4",
+              "media_pool_item_name": "v01_253fc574cb79.mp4",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\v01_253fc574cb79.mp4",
+              "file_exists": true,
+              "media_status": "Online"
+            },
+            {
+              "timeline_item_id": "b191b87c-fed6-4b07-840d-104395d6b892",
+              "name": "v02_0196214f2d20.mp4",
+              "track_type": "video",
+              "track_index": 1,
+              "start": 108135,
+              "end": 108240,
+              "duration": 105,
+              "source_start": 60,
+              "source_end": 165,
+              "source_fps": 30.0,
+              "source_start_seconds": 2.0,
+              "source_end_seconds": 5.5,
+              "media_pool_item_id": "67e796a2-623f-48ce-b799-2a3b664adfc1",
+              "media_pool_item_name": "v02_0196214f2d20.mp4",
+              "item_index": 1,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\v02_0196214f2d20.mp4",
+              "file_exists": true,
+              "media_status": "Online"
+            },
+            {
+              "timeline_item_id": "6a888b02-7fec-416b-8043-629d9948052f",
+              "name": "v03_7697ad4f1aaf.mp4",
+              "track_type": "video",
+              "track_index": 1,
+              "start": 108240,
+              "end": 108360,
+              "duration": 120,
+              "source_start": 30,
+              "source_end": 150,
+              "source_fps": 30.0,
+              "source_start_seconds": 1.0,
+              "source_end_seconds": 5.0,
+              "media_pool_item_id": "bf39badc-5a9a-4773-936d-6d6fbf90f701",
+              "media_pool_item_name": "v03_7697ad4f1aaf.mp4",
+              "item_index": 2,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\v03_7697ad4f1aaf.mp4",
+              "file_exists": true,
+              "media_status": "Online"
+            },
+            {
+              "timeline_item_id": "b9384434-03ce-42ef-a8fa-822e9c270e94",
+              "name": "v04_e7cd7d62fd58.mp4",
+              "track_type": "video",
+              "track_index": 1,
+              "start": 108360,
+              "end": 108480,
+              "duration": 120,
+              "source_start": 30,
+              "source_end": 150,
+              "source_fps": 30.0,
+              "source_start_seconds": 1.0,
+              "source_end_seconds": 5.0,
+              "media_pool_item_id": "9e7f9fd4-c564-4613-bf77-9d96e997ff4a",
+              "media_pool_item_name": "v04_e7cd7d62fd58.mp4",
+              "item_index": 3,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\v04_e7cd7d62fd58.mp4",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        },
+        {
+          "track_index": 2,
+          "item_count": 1,
+          "items": [
+            {
+              "timeline_item_id": "5ca04c5f-422d-48bf-9c1a-a27a930ed408",
+              "name": "u01_ffda22174681.mp4",
+              "track_type": "video",
+              "track_index": 2,
+              "start": 108390,
+              "end": 108480,
+              "duration": 90,
+              "source_start": 30,
+              "source_end": 120,
+              "source_fps": 30.0,
+              "source_start_seconds": 1.0,
+              "source_end_seconds": 4.0,
+              "media_pool_item_id": "3669f99f-b5d3-45f1-bc6c-55858212cfc0",
+              "media_pool_item_name": "u01_ffda22174681.mp4",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\u01_ffda22174681.mp4",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        },
+        {
+          "track_index": 3,
+          "item_count": 1,
+          "items": [
+            {
+              "timeline_item_id": "09fd61a3-8c17-4913-a57c-e01911db2a0e",
+              "name": "u02_820d3173a5a8.mp4",
+              "track_type": "video",
+              "track_index": 3,
+              "start": 108405,
+              "end": 108480,
+              "duration": 75,
+              "source_start": 30,
+              "source_end": 105,
+              "source_fps": 30.0,
+              "source_start_seconds": 1.0,
+              "source_end_seconds": 3.5,
+              "media_pool_item_id": "d3484750-762e-45fc-b44d-e4442be40d45",
+              "media_pool_item_name": "u02_820d3173a5a8.mp4",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\u02_820d3173a5a8.mp4",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        },
+        {
+          "track_index": 4,
+          "item_count": 2,
+          "items": [
+            {
+              "timeline_item_id": "31bb3374-83da-4d71-ae5d-d2034f74863a",
+              "name": "text_t01_v2.mov",
+              "track_type": "video",
+              "track_index": 4,
+              "start": 108275,
+              "end": 108313,
+              "duration": 38,
+              "source_start": 0,
+              "source_end": 38,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 1.267,
+              "media_pool_item_id": "32653a61-0ae8-4f00-8450-46d1ec85f48f",
+              "media_pool_item_name": "text_t01_v2.mov",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\graphics\\text_t01_v2.mov",
+              "file_exists": true,
+              "media_status": "Online"
+            },
+            {
+              "timeline_item_id": "3cf7d748-47cd-4008-85d2-c5a13c677998",
+              "name": "text_t02_v2.mov",
+              "track_type": "video",
+              "track_index": 4,
+              "start": 108332,
+              "end": 108395,
+              "duration": 63,
+              "source_start": 0,
+              "source_end": 63,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 2.1,
+              "media_pool_item_id": "e9546f6d-840d-43a9-8000-de941df99a94",
+              "media_pool_item_name": "text_t02_v2.mov",
+              "item_index": 1,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\graphics\\text_t02_v2.mov",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        },
+        {
+          "track_index": 5,
+          "item_count": 1,
+          "items": [
+            {
+              "timeline_item_id": "e12e1ba1-bef3-48a1-a980-5e7528c0ad6a",
+              "name": "flash_6f_30.mp4",
+              "track_type": "video",
+              "track_index": 5,
+              "start": 108238,
+              "end": 108244,
+              "duration": 6,
+              "source_start": 0,
+              "source_end": 6,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 0.2,
+              "media_pool_item_id": "3df4b11c-697f-487b-a2b2-3bdf9595e679",
+              "media_pool_item_name": "flash_6f_30.mp4",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\flash_6f_30.mp4",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        },
+        {
+          "track_index": 6,
+          "item_count": 1,
+          "items": [
+            {
+              "timeline_item_id": "8708fb16-30e5-491c-8b50-389210242848",
+              "name": "grain_480f_30_25.mp4",
+              "track_type": "video",
+              "track_index": 6,
+              "start": 108000,
+              "end": 108480,
+              "duration": 480,
+              "source_start": 0,
+              "source_end": 480,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 16.0,
+              "media_pool_item_id": "743d305e-724c-4248-9c44-f802c59e1030",
+              "media_pool_item_name": "grain_480f_30_25.mp4",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\grain_480f_30_25.mp4",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        }
+      ]
+    },
+    "audio": {
+      "track_count": 4,
+      "tracks": [
+        {
+          "track_index": 1,
+          "item_count": 1,
+          "items": [
+            {
+              "timeline_item_id": "afc0ae56-6f29-479d-ae72-26807065f05a",
+              "name": "section_mixb993e1f3fb00.wav",
+              "track_type": "audio",
+              "track_index": 1,
+              "start": 108000,
+              "end": 108480,
+              "duration": 480,
+              "source_start": 0,
+              "source_end": 480,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 15.998,
+              "media_pool_item_id": "074de42a-d4f7-4c07-92d8-729cf1952009",
+              "media_pool_item_name": "section_mixb993e1f3fb00.wav",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\music\\section_mixb993e1f3fb00.wav",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        },
+        {
+          "track_index": 2,
+          "item_count": 2,
+          "items": [
+            {
+              "timeline_item_id": "ef658b94-3f99-4146-82d4-21db7fdd891b",
+              "name": "a02_8b390137d923_mixa00ba3afe1da.wav",
+              "track_type": "audio",
+              "track_index": 2,
+              "start": 108000,
+              "end": 108240,
+              "duration": 240,
+              "source_start": 0,
+              "source_end": 240,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 8.0,
+              "media_pool_item_id": "a5b4f672-2fc7-40fc-a2e1-6280bc3d1579",
+              "media_pool_item_name": "a02_8b390137d923_mixa00ba3afe1da.wav",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\sfx\\a02_8b390137d923_mixa00ba3afe1da.wav",
+              "file_exists": true,
+              "media_status": "Online"
+            },
+            {
+              "timeline_item_id": "0955191c-cabb-420d-9bc0-bfbafee199e4",
+              "name": "a03_6b18255bf390_mix92d364ddfbf7.wav",
+              "track_type": "audio",
+              "track_index": 2,
+              "start": 108240,
+              "end": 108276,
+              "duration": 36,
+              "source_start": 0,
+              "source_end": 36,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 1.2,
+              "media_pool_item_id": "eed6bbc5-c434-4724-944d-caa60e9871af",
+              "media_pool_item_name": "a03_6b18255bf390_mix92d364ddfbf7.wav",
+              "item_index": 1,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\sfx\\a03_6b18255bf390_mix92d364ddfbf7.wav",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        },
+        {
+          "track_index": 3,
+          "item_count": 1,
+          "items": [
+            {
+              "timeline_item_id": "991f95b5-6c29-4c1d-91eb-8e3cc6e6506c",
+              "name": "a04_2c82ac3fc488_mix9cec57db22a6.wav",
+              "track_type": "audio",
+              "track_index": 3,
+              "start": 108157,
+              "end": 108323,
+              "duration": 166,
+              "source_start": 0,
+              "source_end": 166,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 5.533,
+              "media_pool_item_id": "fe9827f4-0724-4e02-b648-bd2ed3beae82",
+              "media_pool_item_name": "a04_2c82ac3fc488_mix9cec57db22a6.wav",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\sfx\\a04_2c82ac3fc488_mix9cec57db22a6.wav",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        },
+        {
+          "track_index": 4,
+          "item_count": 1,
+          "items": [
+            {
+              "timeline_item_id": "d2ad6ab5-5137-41b7-8aaf-1be5b54805a3",
+              "name": "a05_a1b71b5895d5_mix6d60df0436e2.wav",
+              "track_type": "audio",
+              "track_index": 4,
+              "start": 108000,
+              "end": 108480,
+              "duration": 480,
+              "source_start": 0,
+              "source_end": 480,
+              "source_fps": 30.0,
+              "source_start_seconds": 0.0,
+              "source_end_seconds": 16.0,
+              "media_pool_item_id": "1fe8aa71-24db-437f-9e2f-c0eb9a962f31",
+              "media_pool_item_name": "a05_a1b71b5895d5_mix6d60df0436e2.wav",
+              "item_index": 0,
+              "file_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-lyrics-ref\\media\\sfx\\a05_a1b71b5895d5_mix6d60df0436e2.wav",
+              "file_exists": true,
+              "media_status": "Online"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "markers": {
+    "240": {
+      "color": "Blue",
+      "customData": "",
+      "duration": 1,
+      "name": "drop",
+      "note": "section: drop"
+    },
+    "275": {
+      "color": "Green",
+      "customData": "",
+      "duration": 1,
+      "name": "text t01",
+      "note": "Every close has a story."
+    },
+    "332": {
+      "color": "Green",
+      "customData": "",
+      "duration": 1,
+      "name": "text t02",
+      "note": "Meet me on the Royal Mile, tonight."
+    },
+    "360": {
+      "color": "Purple",
+      "customData": "",
+      "duration": 1,
+      "name": "grid",
+      "note": "2x2 grid, cells on successive beats"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+ "OTIO_SCHEMA": "Timeline.1",
+ "name": "zz-otio-import",
+ "metadata": {},
+ "global_start_time": {
+  "OTIO_SCHEMA": "RationalTime.1",
+  "rate": 30,
+  "value": 0
+ },
+ "tracks": {
+  "OTIO_SCHEMA": "Stack.1",
+  "name": "tracks",
+  "metadata": {},
+  "effects": [],
+  "markers": [],
+  "children": [
+   {
+    "OTIO_SCHEMA": "Track.1",
+    "name": "V1",
+    "kind": "Video",
+    "metadata": {},
+    "effects": [],
+    "markers": [],
+    "children": [
+     {
+      "OTIO_SCHEMA": "Clip.2",
+      "name": "probe_a_30p",
+      "metadata": {},
+      "source_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 30
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 75
+       }
+      },
+      "media_references": {
+       "DEFAULT_MEDIA": {
+        "OTIO_SCHEMA": "ExternalReference.1",
+        "target_url": "file:///C:/Users/Vector/Movies/video-editor/projects/_selftest/probe/probe_a_30p.mp4",
+        "available_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "rate": 30,
+          "value": 0
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "rate": 30,
+          "value": 180
+         }
+        }
+       }
+      },
+      "active_media_reference_key": "DEFAULT_MEDIA",
+      "effects": [],
+      "markers": []
+     },
+     {
+      "OTIO_SCHEMA": "Transition.1",
+      "name": "Cross Dissolve",
+      "transition_type": "SMPTE_Dissolve",
+      "metadata": {},
+      "in_offset": {
+       "OTIO_SCHEMA": "RationalTime.1",
+       "rate": 30,
+       "value": 15
+      },
+      "out_offset": {
+       "OTIO_SCHEMA": "RationalTime.1",
+       "rate": 30,
+       "value": 15
+      }
+     },
+     {
+      "OTIO_SCHEMA": "Clip.2",
+      "name": "probe_b_30p",
+      "metadata": {},
+      "source_range": {
+       "OTIO_SCHEMA": "TimeRange.1",
+       "start_time": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 30
+       },
+       "duration": {
+        "OTIO_SCHEMA": "RationalTime.1",
+        "rate": 30,
+        "value": 75
+       }
+      },
+      "media_references": {
+       "DEFAULT_MEDIA": {
+        "OTIO_SCHEMA": "ExternalReference.1",
+        "target_url": "file:///C:/Users/Vector/Movies/video-editor/projects/_selftest/probe/probe_b_30p.mp4",
+        "available_range": {
+         "OTIO_SCHEMA": "TimeRange.1",
+         "start_time": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "rate": 30,
+          "value": 0
+         },
+         "duration": {
+          "OTIO_SCHEMA": "RationalTime.1",
+          "rate": 30,
+          "value": 180
+         }
+        }
+       }
+      },
+      "active_media_reference_key": "DEFAULT_MEDIA",
+      "effects": [],
+      "markers": []
+     }
+    ]
+   }
+  ]
+ }
+}

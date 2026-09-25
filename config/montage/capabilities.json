@@ -1,0 +1,25 @@
+{
+ "probed": "2026-09-25 02:26:28",
+ "resolve": "21.0.4.5",
+ "project_res_fps": true,
+ "place_track_record": true,
+ "static_transforms": true,
+ "clip_fps_conform": true,
+ "transitions_api": false,
+ "keyframes_api": false,
+ "audio_volume_api": false,
+ "markers": true,
+ "lut_per_item": true,
+ "timeline_import": {
+  "fcpxml": true,
+  "otio": true
+ },
+ "render": true,
+ "render_codec": "H264",
+ "render_refused_keys": [
+  "VideoQuality"
+ ],
+ "drp_import": true,
+ "delete_project": true,
+ "mismatch_behavior": "scaleToFit"
+}

@@ -1,0 +1,711 @@
+[
+ {
+  "tool": "project_manager",
+  "action": "get_current",
+  "params": "",
+  "ms": 400
+ },
+ {
+  "tool": "timeline",
+  "action": "list",
+  "params": "",
+  "ms": 328
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineResolutionWidth\", \"value\": \"1080\"}",
+  "ms": 264
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineResolutionWidth\"}",
+  "ms": 221
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineResolutionHeight\", \"value\": \"1920\"}",
+  "ms": 202
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineResolutionHeight\"}",
+  "ms": 215
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineFrameRate\", \"value\": \"30\"}",
+  "ms": 204
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineFrameRate\"}",
+  "ms": 265
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelinePlaybackFrameRate\", \"value\": \"30\"}",
+  "ms": 202,
+  "error": "success:false"
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelinePlaybackFrameRate\"}",
+  "ms": 201
+ },
+ {
+  "tool": "media_pool",
+  "action": "get_root_folder",
+  "params": "",
+  "ms": 330
+ },
+ {
+  "tool": "media_pool",
+  "action": "add_subfolder",
+  "params": "{\"name\": \"Footage\"}",
+  "ms": 390
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/Footage\"}",
+  "ms": 393
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"22eb1018-d108-4051-9386-af0ab881593a\"}",
+  "ms": 359
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"0f9eb19b-6b1d-4c9e-82a8-fd97f12300b2\"}",
+  "ms": 332
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"8e6c2c9d-28a4-4bf6-8716-4b58a3cf9d10\"}",
+  "ms": 532
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"21038f6e-1811-49f0-bf2e-7ec581b6634e\"}",
+  "ms": 451
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"d6c10217-0c33-422d-bacc-9389cde8d3ab\"}",
+  "ms": 428
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"7e76b9dd-e2ee-4c1c-879a-e600f4c58ed6\"}",
+  "ms": 516
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"1fc8287c-bb83-4f4d-86d0-eb7d6ffd13b5\"}",
+  "ms": 450
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"9f5e26c9-3881-4f10-80a8-00045055ee89\"}",
+  "ms": 544
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"d9a00dd1-0ad5-4a38-9bd0-11df6d852532\"}",
+  "ms": 549
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"d8603886-e498-4746-bc04-f6577b2a1417\"}",
+  "ms": 579
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"cbc606cf-16fa-41a6-8192-d56ad24e6678\"}",
+  "ms": 453
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"3805f8dd-7713-4102-ae8a-9e540aab0971\"}",
+  "ms": 549
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"27b7e6b7-9569-498d-9c39-a252de2035f8\"}",
+  "ms": 624
+ },
+ {
+  "tool": "media_pool",
+  "action": "safe_import_media",
+  "params": "{\"paths\": [\"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\selftest-montage\\\\media\\\\v07_6e472c6f73f8.mp4\", \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\selftest-montage\\\\media\\\\v10_4d00b5750ccf.mp4\"]}",
+  "ms": 421
+ },
+ {
+  "tool": "media_pool",
+  "action": "add_subfolder",
+  "params": "{\"name\": \"Graphics\"}",
+  "ms": 442
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/Graphics\"}",
+  "ms": 403
+ },
+ {
+  "tool": "media_pool",
+  "action": "safe_import_media",
+  "params": "{\"paths\": [\"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\selftest-montage\\\\graphics\\\\text_t01_v2.mov\"]}",
+  "ms": 376
+ },
+ {
+  "tool": "media_pool",
+  "action": "add_subfolder",
+  "params": "{\"name\": \"Inserts\"}",
+  "ms": 393
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/Inserts\"}",
+  "ms": 390
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"bdeb4596-75f6-4d89-b3f9-f1c393217924\"}",
+  "ms": 640
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"f1b4a6df-6892-48d6-bc39-db37092f12e6\"}",
+  "ms": 677
+ },
+ {
+  "tool": "media_pool",
+  "action": "add_subfolder",
+  "params": "{\"name\": \"Music\"}",
+  "ms": 345
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/Music\"}",
+  "ms": 154
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"9378920a-6831-4b5e-97f4-ab362e61b9ba\"}",
+  "ms": 642
+ },
+ {
+  "tool": "media_pool",
+  "action": "add_subfolder",
+  "params": "{\"name\": \"SFX\"}",
+  "ms": 297
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/SFX\"}",
+  "ms": 463
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"cccaf5c5-59aa-45ca-a950-6e78161cc1c5\"}",
+  "ms": 833
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"0554046a-5785-4cef-95a0-439c645f2ccb\"}",
+  "ms": 955
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"3017dd6c-4936-4381-83e0-c1044bf7abb2\"}",
+  "ms": 952
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"3038015b-763a-4ed1-a2ba-ac475e57294a\"}",
+  "ms": 801
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master\"}",
+  "ms": 345
+ },
+ {
+  "tool": "media_pool",
+  "action": "create_timeline_from_clips",
+  "params": "{\"name\": \"selftest-montage \\u2014 montage v2\", \"if_exists\": \"fail\", \"clip_infos\": [{\"clip_id\": \"d6c10217-0c33-422d-bacc-9389cde8d3ab\", \"start_frame\": 60, \"end_frame\": 180, \"record_frame\": 0, \"track_index\": 1, \"media_type\": 1}, {\"clip_id\": \"7e76b9dd-e2ee-4c1c-879a-e600f4c58ed6\", \"start_frame\": 30, \"e...",
+  "ms": 6049
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"selftest-montage \\u2014 montage v2\"}",
+  "ms": 537
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 314
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 372
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 1872
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 358
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 457
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 188
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 455
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 222
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 373
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 153
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 484
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 362
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 453
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 358
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 458
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 167
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"audio\"}",
+  "ms": 282
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"audio\", \"options\": {\"audioType\": \"stereo\"}}",
+  "ms": 553
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"audio\"}",
+  "ms": 356
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"audio\", \"options\": {\"audioType\": \"stereo\"}}",
+  "ms": 442
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"audio\"}",
+  "ms": 370
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"audio\", \"options\": {\"audioType\": \"stereo\"}}",
+  "ms": 521
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"audio\"}",
+  "ms": 329
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"22eb1018-d108-4051-9386-af0ab881593a\", \"start_frame\": 30, \"end_frame\": 90, \"record_frame\": 540, \"record_frame_mode\": \"relative\", \"track_index\": 2, \"media_type\": 1}]}",
+  "ms": 1489
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"0f9eb19b-6b1d-4c9e-82a8-fd97f12300b2\", \"start_frame\": 30, \"end_frame\": 75, \"record_frame\": 555, \"record_frame_mode\": \"relative\", \"track_index\": 3, \"media_type\": 1}]}",
+  "ms": 1414
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"8e6c2c9d-28a4-4bf6-8716-4b58a3cf9d10\", \"start_frame\": 30, \"end_frame\": 60, \"record_frame\": 570, \"record_frame_mode\": \"relative\", \"track_index\": 4, \"media_type\": 1}]}",
+  "ms": 1549
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"21038f6e-1811-49f0-bf2e-7ec581b6634e\", \"start_frame\": 30, \"end_frame\": 45, \"record_frame\": 585, \"record_frame_mode\": \"relative\", \"track_index\": 5, \"media_type\": 1}]}",
+  "ms": 1348
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"3b61f9bf-d951-4311-9ea4-92df25998f8a\", \"start_frame\": 0, \"end_frame\": 120, \"record_frame\": 0, \"record_frame_mode\": \"relative\", \"track_index\": 6, \"media_type\": 1}]}",
+  "ms": 1659
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"bdeb4596-75f6-4d89-b3f9-f1c393217924\", \"start_frame\": 0, \"end_frame\": 6, \"record_frame\": 298, \"record_frame_mode\": \"relative\", \"track_index\": 7, \"media_type\": 1}]}",
+  "ms": 1753
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"f1b4a6df-6892-48d6-bc39-db37092f12e6\", \"start_frame\": 0, \"end_frame\": 720, \"record_frame\": 0, \"record_frame_mode\": \"relative\", \"track_index\": 8, \"media_type\": 1}]}",
+  "ms": 1568
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"9378920a-6831-4b5e-97f4-ab362e61b9ba\", \"start_frame\": 0, \"end_frame\": 720, \"record_frame\": 0, \"record_frame_mode\": \"relative\", \"track_index\": 1, \"media_type\": 2}]}",
+  "ms": 1842
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"cccaf5c5-59aa-45ca-a950-6e78161cc1c5\", \"start_frame\": 0, \"end_frame\": 300, \"record_frame\": 0, \"record_frame_mode\": \"relative\", \"track_index\": 2, \"media_type\": 2}, {\"clip_id\": \"0554046a-5785-4cef-95a0-439c645f2ccb\", \"start_frame\": 0, \"end_frame\": 36, \"record_frame\": 300, ...",
+  "ms": 2470
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"3017dd6c-4936-4381-83e0-c1044bf7abb2\", \"start_frame\": 0, \"end_frame\": 166, \"record_frame\": 217, \"record_frame_mode\": \"relative\", \"track_index\": 3, \"media_type\": 2}]}",
+  "ms": 2028
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"3038015b-763a-4ed1-a2ba-ac475e57294a\", \"start_frame\": 0, \"end_frame\": 720, \"record_frame\": 0, \"record_frame_mode\": \"relative\", \"track_index\": 4, \"media_type\": 2}]}",
+  "ms": 1926
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"selftest-montage \\u2014 montage v2\"}",
+  "ms": 418
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 315
+ },
+ {
+  "tool": "timeline",
+  "action": "probe_timeline_structure",
+  "params": "{\"track_types\": [\"video\", \"audio\"]}",
+  "ms": 5205
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 7, \"ZoomX\": 1.0, \"ZoomY\": 1.0}",
+  "ms": 390
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 8, \"ZoomX\": 3.1605, \"ZoomY\": 3.1605, \"Pan\": 47.8, \"Tilt\": 0.0}",
+  "ms": 549
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 2, \"item_index\": 0, \"ZoomX\": 0.5, \"ZoomY\": 0.5, \"Pan\": -270.0, \"Tilt\": 480.0}",
+  "ms": 561
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 3, \"item_index\": 0, \"ZoomX\": 0.5, \"ZoomY\": 0.5, \"Pan\": 270.0, \"Tilt\": 480.0}",
+  "ms": 552
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 4, \"item_index\": 0, \"ZoomX\": 0.5, \"ZoomY\": 0.5, \"Pan\": -270.0, \"Tilt\": -480.0}",
+  "ms": 571
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 5, \"item_index\": 0, \"ZoomX\": 0.5, \"ZoomY\": 0.5, \"Pan\": 270.0, \"Tilt\": -480.0}",
+  "ms": 345
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_composite",
+  "params": "{\"track_type\": \"video\", \"track_index\": 7, \"item_index\": 0, \"CompositeMode\": 1, \"Opacity\": 85.0}",
+  "ms": 485
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_composite",
+  "params": "{\"track_type\": \"video\", \"track_index\": 8, \"item_index\": 0, \"CompositeMode\": 6, \"Opacity\": 35.0}",
+  "ms": 497
+ },
+ {
+  "tool": "lut",
+  "action": "install",
+  "params": "{\"name\": \"selftest-montage_v2.cube\", \"source_path\": \"C:/Users/Vector/Movies/video-editor/projects/selftest-montage/media/grade_v2.cube\", \"overwrite\": true}",
+  "ms": 281
+ },
+ {
+  "tool": "project_settings",
+  "action": "refresh_luts",
+  "params": "",
+  "ms": 408
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 531
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 1, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 390
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 2, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 515
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 3, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 438
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 4, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 564
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 5, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 544
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 6, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 434
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 7, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 440
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 8, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 421
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 9, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 551
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 10, \"node_index\": 1, \"lut_path\": \"MCP/selftest-montage_v2.cube\"}",
+  "ms": 546
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "add",
+  "params": "{\"frame\": 0, \"color\": \"Green\", \"name\": \"text t01\", \"note\": \"Colour test drop\", \"duration\": 1}",
+  "ms": 249
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "add",
+  "params": "{\"frame\": 300, \"color\": \"Blue\", \"name\": \"drop\", \"note\": \"section: drop\", \"duration\": 1}",
+  "ms": 553
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "add",
+  "params": "{\"frame\": 540, \"color\": \"Purple\", \"name\": \"grid\", \"note\": \"2x2 grid, cells on successive beats\", \"duration\": 1}",
+  "ms": 418
+ },
+ {
+  "tool": "timeline",
+  "action": "probe_timeline_structure",
+  "params": "{\"track_types\": [\"video\", \"audio\"]}",
+  "ms": 5092
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 7}",
+  "ms": 404
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 8}",
+  "ms": 411
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 2, \"item_index\": 0}",
+  "ms": 264
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 3, \"item_index\": 0}",
+  "ms": 439
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 4, \"item_index\": 0}",
+  "ms": 517
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 5, \"item_index\": 0}",
+  "ms": 330
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_composite",
+  "params": "{\"track_type\": \"video\", \"track_index\": 7, \"item_index\": 0}",
+  "ms": 395
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_composite",
+  "params": "{\"track_type\": \"video\", \"track_index\": 8, \"item_index\": 0}",
+  "ms": 378
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "get_all",
+  "params": "",
+  "ms": 310
+ },
+ {
+  "tool": "project_manager",
+  "action": "save",
+  "params": "",
+  "ms": 202
+ }
+]

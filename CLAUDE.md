@@ -1,0 +1,204 @@
+# AI video-editing system: operating rules
+
+Raw talking-head footage goes through three stages: (1) an approved edit, (2) a real DaVinci Resolve timeline, (3) HyperFrames overlays on the tracks above it. The user grades and exports.
+
+**Core rule: never flatten the edit into a rendered file.** Every cut must be a real edit point in Resolve that the user can ripple, roll and slip.
+
+This file is the source of truth. Keep it short and current: fix stale lines rather than appending new ones that contradict them.
+
+## Machine (fixed; don't re-ask, don't "fix")
+- Native Windows x86-64. The user works in PowerShell; the Bash tool is Git Bash. **Never use WSL.** Home: `C:/Users/Vector` (`/c/Users/Vector`). Use forward slashes and quote every path.
+- `python` is 3.12 (not `python3`). Node 24 and npx, Git, and FFmpeg/ffprobe are installed. Venv interpreters live at `<venv>/Scripts/python.exe`.
+- Set `PYTHONUTF8=1` in every script, wrapper and MCP env. Otherwise cp1252 crashes on characters like ✓ and →.
+- GPU: RTX 5080 Laptop (Blackwell, sm_120), 16 GB, driver 591.44 (CUDA 13.1). Blackwell needs torch wheels built for CUDA 12.8 or later.
+- Disk C: about 23 GB free (2026-09-25, after the WhisperX + montage envs and models). Montage M1/M6 stop below 10 GB free. Check free space before large renders or intermediates.
+- **Resolve: free edition 21.0.4, pinned.** Never update it and never suggest updating (21.1 drops free-edition scripting). Studio-only features are unavailable: external scripting, noise reduction, voice isolation, most AI tools, output above UHD. Never plan around them.
+- Resolve MCP: `C:/Users/Vector/davinci-resolve-mcp` (samuelgursky). It reaches Resolve only through the **in-app bridge**, which the user starts each session with Workspace ▸ Scripts ▸ resolve_bridge. Never re-clone it and never switch it to external scripting.
+
+## Tools outrank this file
+Before first use of a tool, read the real sources: the MCP `README.md`, `docs/install.md`, `docs/SKILL.md` and its live tool schema; the `/hyperframes` router skill, then `/hyperframes-cli`, `/talking-head-recut` and `/motion-graphics`; and `npx hyperframes@<pinned> <cmd> --help`. When a real name differs from the expected one, use the real name, tell the user in one line, and record it under "Verified tool facts" below.
+
+## How to work
+- **Just do it:** create folders, write scripts, and run read-only or project-local commands without asking. Then report.
+- **Ask first before:** installing software (give the winget command), touching `raw/`, deleting anything outside a job's working files, changing Resolve preferences, or anything that could update Resolve.
+- **There are only two decision points: the cut review (C) and the graphics plan (E).** In "full auto" mode, skip plan approval, self-review with snapshots within the given time box, and show the plan used at the end.
+- Reports are terse: stage, result, key numbers, next step.
+- **Failure rule:** if the same approach fails twice, stop. Report the exact error, a diagnosis, and at most two options.
+- **Script-first:** anything done twice becomes a `tools/` script with `--help`. Prefer those scripts over ad-hoc code.
+- **Context economy:** read `lines.tsv`, never `words.json`. Query large files with scripts; never `cat` them.
+- **Long footage (over 20 min):** decide cuts in chapters of about 5 min with a small overlap, then merge.
+- When you learn something non-obvious about the footage, machine or tools, record it here.
+
+## Layout
+`config/versions.json` (pins) · `config/editing-style.md` (cut preferences, grows from feedback) · `config/brand/` (frame.md/design.md, fonts, logo) · `tools/` · `projects/<job>/{job.json, raw/, probe.json, transcript/, edit/, resolve/, graphics/, outputs/}`. Git versions scripts, configs and cut lists. Media is gitignored.
+
+## Pipeline
+**A. Intake**
+- **Copy (never move)** the clip to `projects/_incoming/<hash8>/raw/` and verify its SHA-256 into `raw.sha256`.
+- Write `probe.json`: codec, profile, bit depth, chroma, resolution, rotation, r/avg frame rate, audio streams and duration.
+- Flag VFR (r ≠ avg frame rate) and codecs that are risky in free Resolve on Windows (for example 10-bit 4:2:2 HEVC). *Offer* a CFR DNxHR or ProRes intermediate; never make one unasked.
+- After transcription, rename the job to a short kebab-case content title. Never use the camera filename, a date or a stage name.
+
+**B. Transcribe** (`tools/transcribe.py`)
+- WhisperX `large-v3` with word alignment and no diarization. Cache by content hash.
+- Auto-detect the language on the first minute. If it isn't English, or it switches mid-video, tell the user and pass explicit codes to both transcription and alignment.
+- Outputs:
+  - `words.json`
+  - `lines.tsv` (`line_id start end text`, split at pauses ≥ 300 ms and at sentence ends, keeping word indices)
+  - an energy envelope (16 kHz mono, 10 ms hops)
+- Run CUDA first; fall back to CPU int8 automatically, at load or mid-run.
+
+**C. Cut** (decision point 1)
+- Choose line and word IDs from `lines.tsv`, following `config/editing-style.md`. Then `tools/build_cuts.py` converts them to times and `tools/refine_cuts.py` fixes the boundaries.
+- Refinement rules:
+  - Move each in-point to the quietest 10 ms point in [start − 150 ms, start + 20 ms].
+  - Move each out-point to the quietest 10 ms point in [end − 20 ms, end + 250 ms].
+  - Add handles of at least 2 frames of pre-roll and 3 frames of tail, never running into removed speech.
+  - Round in-points down and out-points up to whole frames.
+  - Merge segments separated by less than about 8 frames. Minimum segment length is 0.5 s.
+- `cuts_vN.json`: per segment, the id, source in/out in seconds and frames, the text, and adjacent removals with reason tags.
+- `cuts_vN.md`: stats, the script as it will play with removals struck through and tagged (`[filler] [restart] [take 1/2] [dead air 2.4 s] [ramble]`), and numbered judgment calls.
+- In chat, show only the stats, the judgment calls, and removals longer than about 3 s.
+- When the user overrides a call, write the *pattern* into `editing-style.md`.
+
+**D. Build in Resolve**
+- Create one Resolve project per job, named after the job, and import the raw.
+- **Take the fps from the clip's `FPS` property, not ffprobe.** VFR iPhone footage reads as 29.97 in ffprobe but 30 in Resolve.
+- Set the timeline fps if the API allows. Then ask the user to set **Timeline and Playback** fps in Master Settings, and wait for "done". A mismatch sounds like chopped audio.
+- Use exact `Fraction` arithmetic; never floats.
+- Build the timeline with one `create_timeline_from_clips` call, named `<job> — cut vN`. Never overwrite an existing version.
+  - `clip_infos` entries are `{clip_id, start_frame, end_frame, record_frame}`, in source frames.
+  - `end_frame` is **exclusive**.
+  - `record_frame` is timeline-relative: subtract the actual start frame from readback; don't hardcode 01:00:00:00.
+- Read back and check: V1/A1 item count = segment count, every source in/out matches exactly, and the total duration matches. Write the results to `build_vN.json`.
+  - A uniform 1.001 drift means the fps model is wrong. Delete and rebuild; never nudge frames.
+- Add a marker at every judgment-call cut, with its number in the note.
+- **Save the project immediately.** An unsaved project can raise a modal dialog.
+
+**MCP discipline**
+- **Never call `apply_cuts`** (it deletes whole items and still reports success).
+- Use silence-ripple plan/execute only when the user asks for it.
+- Target timelines **by name**, never "current timeline".
+- **Read back every write.**
+
+**E. Graphics** (decision point 2)
+- Write `timeline_lines.tsv` (the transcript in timeline time).
+- `plan_vN.md` has columns id | tl in/out | line | type (lower-third, kinetic keyword, stat callout, list build, pull-quote, title card) | content | why. Default to about one graphic per 20–30 s.
+- Grab each beat's frame with ffmpeg and **look at it**. Place graphics clear of the face and any on-screen text.
+- Brand: before the first graphics pass, ask the user once for fonts, colours and a logo, or propose a `frame.md`. Every graphic reads from `config/brand/`.
+- Make one composition per beat at the timeline's resolution and **exact** fps.
+- Before rendering, run `lint` and `check`, look at `snapshot` stills, and fix overflow, contrast and clipping.
+- Render each beat as a transparent overlay to `renders/<beat>_vN.mov`, then ffprobe it for alpha, duration and fps. Re-render only the beats that changed, as new versions.
+- Place in Resolve:
+  - Import into bin `Graphics vN` and place on **V2** at the record frame (V3 and up only where overlays overlap).
+  - Confirm alpha mode. If the API can't read it, the user eyeballs the first overlay once; record the answer here.
+  - Update `manifest.json`, read back, and save.
+
+**F. Finish** is the user's (grade and export).
+- The MCP can group clips and apply a LUT.
+- It **cannot** add Color-page nodes or effects (glow, halation, grain). Give manual steps instead.
+- Export an SRT from `timeline_lines.tsv` on request.
+
+## Montage mode (`/montage`, `/montage-revise`, `/montage-status`)
+Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For montage jobs only, it overrides the talking-head rules.**
+- **Autonomous.** Decide, log one line per decision in `projects/<job>/decisions.md`, and keep going.
+  - Stop only for: no music (and `library/music/` empty, with no no-music edit asked for); a system-wide install, paid service or upload; or a broken core path (Resolve unreachable, import fails, render fails twice).
+  - The `review` option adds one stop, after the treatment (M5).
+- **Deliver:** an editable Resolve timeline `<job> — montage vN`, plus an MP4 rendered from it, `cover_vN.jpg` and `caption.txt`. The timeline stays the master. Every pre-rendered piece sits on its own upper track and is listed in the plan.
+- **Degrade, don't block.** If an enhancement fails twice, use the simpler version (hard cut, text in front, static grid) and log it. The two-failure stop applies only to the core path: probe → catalog → plan → build → render.
+- **Pre-approved:** venvs under `~/.cache/video-editor/` and pip/npm installs into them or this project. Still ask before winget or anything system-wide.
+- **Everything local.** No cloud or API use with the user's footage, audio, voice or face (includes HyperFrames/HeyGen cloud). The footage folder is read-only.
+- **Plan:** `plan/montage_vN.json` is the single source of truth. Validate it with `tools/montage/plan.py`. The orchestrator is `tools/montage/run_montage.py` (it resumes from `job.json`).
+- **Preferences:** `config/montage/preferences.md`. Apply them every time, and add feedback as rules.
+- Env: `~/.cache/video-editor/montage-venv` (Python 3.11, torch cu128). Catalog cache: `~/.cache/video-editor/catalog/`.
+- Efficiency: decide from compact JSON summaries; look at each clip once, ever, in small tiles. Vision tagging runs in the `clip-cataloguer` agent.
+- **What's built:**
+  - Via the API: hard cuts on beats, punch-ins (splits), stutters, 2×2 grids, slow-mo from HFR, reframes (static Zoom/Pan or a baked tracked crop), and photos (Ken Burns clips).
+  - As overlays: text (6 presets), text behind the subject (matted cutout track), flashes, light leaks (`library/overlays/`), grain, letterbox and vignette.
+  - A LUT per V1 item, and baked audio levels.
+- **Not built (they degrade and get logged):** dissolves, whip/zoom transitions and speed ramps. These would need a generated FCPXML (the import keeps dissolves and keyframes), which doesn't exist yet.
+
+## Resolve MCP troubleshooting (walk once, don't loop)
+1. Resolve is closed, or no project is open.
+2. The bridge wasn't started this session.
+3. **A modal dialog is open in Resolve** (it blocks the whole API).
+4. A stale `fuscript.exe` is holding the bridge port.
+5. The registration or its env is wrong (the server env needs `DAVINCI_RESOLVE_BRIDGE=1` and `PYTHONUTF8=1`).
+
+## Verified tool facts
+- MCP repo at v4.8.20 (commit 6337d8c). Its venv is `davinci-resolve-mcp/venv/` (**not** `.venv`): Python 3.12.10, mcp 1.30.0.
+- Bridge config: `~/.config/davinci-resolve-mcp/bridge.json` with host 127.0.0.1 and port 49632.
+  - `allowed_media_roots` = `C:/Users/Vector`, so footage elsewhere must be copied under home first.
+  - `allowed_output_roots` = `C:/Users/Vector/Movies`.
+- The bridge runs as `fuscript.exe`, a child of `Resolve.exe`. Its host probe reports free 21.0.4.5.
+- Registration: project `.mcp.json` names the server `davinci-resolve` (venv python + `src/server.py`, compound mode with 37 tools). Its env is the installer's four vars (`RESOLVE_SCRIPT_API`, `RESOLVE_SCRIPT_LIB`, `PYTHONPATH`, `PYTHONHOME`) plus `DAVINCI_RESOLVE_BRIDGE=1` (forces the bridge only, no silent fallback) and `PYTHONUTF8=1`. Nothing is registered at user scope.
+- MCP tools are `mcp__davinci-resolve__<tool>(action, params)`. Smoke test: `resolve_control get_version` and `project_manager get_current`. `get_version` returns a long `unavailable_on_this_build` list.
+  - Absent on 21.0.4: `TimelineItem.GetType/GetSpeed/SetSpeed/Get|SetFades/AddTransition`, `Timeline.AutoAlignClips/NormalizeAudioLevel`, and `MediaPool.CreateMulticamClip`. Don't offer them.
+  - `is_studio` is 21.1+ only. Read the edition from `~/.config/davinci-resolve-mcp/host-model-probe.json` (`"edition": "free"`).
+  - Before any project load or close, check `resolve_control runtime_mode`: with a UI, an unsaved outgoing project raises a modal.
+- **Stage D, real API** (from MCP source and api_truth):
+  - Timeline build: `media_pool create_timeline_from_clips {name, clip_infos, if_exists:"fail"}`.
+    - Each clip_info **requires `track_index: 1`** (the brief omitted it).
+    - `end_frame` is EXCLUSIVE (confirmed in api_truth).
+    - `record_frame` is relative by default (`record_frame_mode:"relative"`).
+    - `tools/resolve_plan.py` writes the params.
+  - Most `timeline`/`timeline_markers` actions act on the **current** timeline. So: `timeline set_current {name}`, then `timeline get_current` to confirm the name (it also returns `start_frame`), then act, then confirm again.
+  - Readback: `timeline probe_timeline_structure {track_types:["video","audio"]}` returns `tracks.{video|audio}.tracks[].{track_index, items[]}`.
+    - Item `start`/`end` are absolute record frames (they include the start-TC offset).
+    - `source_start`/`source_end` are file-relative, with `source_end` exclusive, at `source_fps`.
+    - Save it to `resolve/readback_vN.json`, then run `tools/verify_build.py`.
+  - Markers: `timeline_markers add {frame (relative to timeline start), color, name, note, duration}`.
+  - Clip fps: `media_pool_item get_clip_property {clip_id, key:"FPS"}`. Project fps: `project_settings set_setting timelineFrameRate` (before any timeline exists).
+  - `timeline delete_clips` doesn't delete linked audio, and can return false on the first try.
+- **Montage probe** (free 21.0.4.5, 2026-09-25; `tools/montage/probe_resolve.py` writes `config/montage/capabilities.json`):
+  - **Works via the API:**
+    - project resolution and `timelineFrameRate` (set before the first timeline);
+    - `create_timeline_from_clips`;
+    - `media_pool append_to_timeline` with `{track_index, media_type, record_frame, record_frame_mode:"relative"}`: exact track and frame;
+    - `timeline_item set_transform/set_crop/set_composite` (Zoom/Pan/Tilt/Crop/Opacity/CompositeMode ints: Normal 0, Add 1, Screen 5, Overlay 6, SoftLight 8), all read back exactly;
+    - `media_pool_item set_clip_property FPS` (conform 60 fps to 30);
+    - markers (frames relative to the timeline start);
+    - LUT per item: `lut install` + `project_settings refresh_luts` + `graph set_lut {source:"item", track_type, track_index, item_index, node_index:1}`. The default graph source is the timeline graph, which would also grade graphics;
+    - render: `render set_format_and_codec mp4/H264` + `prepare_render_job {…, require_temp_target:false}` + `start` + poll `is_rendering` + `verify_output`;
+    - `.drp` export and import; project delete.
+  - **Not available via the API:**
+    - transitions and fades (21.1+);
+    - keyframes (`AddKeyframe` absent);
+    - audio clip volume (`SetProperty("Volume")` returns False). Bake audio levels into the files;
+    - playback frame rate (`timelinePlaybackFrameRate` refused). Remind the user, or use a template `.drp`;
+    - render `VideoQuality` as a bitrate number (refused).
+  - **FCPXML 1.9 import** (`media_pool import_timeline`) keeps cross dissolves, keyframed scale and opacity; speed (`timeMap`) is unreliable; clip markers don't become timeline markers. **OTIO import** keeps only dissolves.
+  - **Renders:** every `VideoQuality` form is refused (number, "Best", 100), so the default H.264 comes out at about 45 Mbps on grain-heavy 1080×1920. `qa.py conform` re-encodes anything over 30 Mbps to about 22 Mbps with the audio copied.
+  - **Audio tracks:** `timeline set_track_enable` on an audio track returns True, but the render still includes that track. The no-music MP4 is therefore the Resolve video (stream copy) plus an offline mix (`deliver.py nomusic`).
+  - **Resolve's MP4 has an extra data stream:** map `0:v:0` and `0:a?`, never `-map 0`.
+  - **Montage audio:** levels are baked into WAVs (`mcommon.audio_chain`): music mastered with loudnorm to −14.5 LUFS / TP −2, with a pre-limit if its peak-to-loudness ratio is over 12 dB. M6 pre-mixes the plan offline and trims SFX, then everything, until the pre-mix hits −14 ±1 LUFS with TP ≤ −1.2. Resolve's render matches the pre-mix exactly (verified −14.7 / −1.2).
+- **HyperFrames features for montage** (checked 2026-09-25):
+  - **Fully local:**
+    - `remove-background` (u2net_human_seg, CUDA; people only; `.mov`/`.webm` with alpha). The first use downloads about 168 MB of weights.
+    - The `music-to-video` beat analyzer (`scripts/analyze-beatgrid.py`, librosa; runs in the montage venv). It reads half-tempo on simple loops, so it's used for energy phases and key moments only; beats come from `beat_this`.
+    - The bundled `media-use` SFX (19 Pixabay-licensed files, copied to `library/sfx/hyperframes/`).
+    - The `media-use` LUT looks' offline `params` fallback.
+    - `embedded-captions` (local, but it burns captions into the video, which breaks "source stays untouched". Use its matte step, `remove-background`, directly).
+  - **Cloud; never use without asking:** `media-use resolve` for bgm/sfx/image/icon/voice (HeyGen login), CDN LUT downloads, `cloud`/`lambda`/`cloudrun` rendering, and `publish`.
+  - Install `music-to-video` and `embedded-captions` with `skills update <name>`; its manifest fetch can time out, so retry once.
+- `import_media` returns only a count. `safe_import_media` returns clips `{id, name, file_path}`.
+  - New projects default to mismatched-resolution `scaleToFit`, so a landscape clip in 9:16 needs Zoom = cover/fit plus Pan (computed in `plan.py reframe`).
+  - `project_manager delete` returns False for a project that doesn't exist.
+- `install.py --clients manual --dry-run` prints configs only. MCP self-update checks are set to `never` (`logs/update-check.json`).
+- uv 0.12.18 is at `C:/Users/Vector/AppData/Local/Microsoft/WinGet/Packages/astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe/uv.exe`. Sessions started before the install don't have it on PATH, so call it by the full path if `uv` is missing.
+- HyperFrames is pinned to **0.8.69** (`config/versions.json`). Always invoke `npx -y hyperframes@0.8.69 …`. Set `NO_COLOR=1` and strip ANSI when parsing output.
+  - `skills update` installs only the 10 core skills. Workflow skills install on demand: `skills update talking-head-recut motion-graphics` (both installed, in `~/.claude/skills`). Its GitHub manifest fetch can time out transiently; retry once.
+  - Transparent overlay: `render . --format mov` gives ProRes 4444 `yuva444p12le` (verified; no PNG fallback needed). `--fps` accepts rationals like `30000/1001`. The default is the root's `data-fps`, else 30.
+  - A 3 s 1080p overlay renders in about 15 s, plus about 30 s of npx/Chrome startup. It uses system Chrome with the hardware GPU.
+  - `lint` warns `nested_structure_needs_subcomposition` on a monolithic root with nested divs. This is a Studio-layout warning only; the render is fine.
+  - The alpha self-test is `tools/selftest/alpha-lower-third/`.
+  - `doctor` shows ✗ for whisper-cpp, Kokoro, MusicGen and Docker. All optional; ignore.
+
+## Gotchas
+- `catalog.json` must carry `file`, `src_w` and `src_h`. Without the source size, landscape shots aren't reframed and come out letterboxed. Visual QA of the first self-test caught this.
+- An ffmpeg `apad` without `whole_dur` never ends a stream, and the mux hangs.
+- The bridge only imports from under `C:/Users/Vector`. Montage working files live in `projects/<job>/media/`.
+- **Montage QA:** scene detection can't see a stutter (same shot) or a cut under a flash overlay. `qa.py` verifies those by readback and ignores detected cuts on overlay edges.
+- **Photos:** ffprobe ignores EXIF orientation. `probe_footage`, `catalog` and `prepare_media` read photos with PIL `exif_transpose`. In M6 each photo becomes a pre-rendered Ken Burns clip (cover crop at `subject_x`, zoom 1.00 to 1.06).
+- **Text behind the subject:** hyperframes `remove-background` works (verified). The first run took ~8 min (weights + runtime download); warm, it takes ~20 s per 1.5 s of footage.
+- Custom agents in `.claude/agents/` are registered at session start. In the session that creates one, use a general-purpose agent with the same instructions.

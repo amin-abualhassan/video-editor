@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.9">
+  <resources>
+    <format id="r1" name="FFVideoFormatRateUndefined" frameDuration="1/30s" width="1080" height="1920"/>
+    <asset id="r2" name="probe_a_30p" src="file:///C:/Users/Vector/Movies/video-editor/projects/_selftest/probe/probe_a_30p.mp4" start="0s" duration="180/30s" hasVideo="1" hasAudio="1" format="r1" audioSources="1" audioChannels="1" audioRate="48000"/>
+    <asset id="r3" name="probe_b_30p" src="file:///C:/Users/Vector/Movies/video-editor/projects/_selftest/probe/probe_b_30p.mp4" start="0s" duration="180/30s" hasVideo="1" hasAudio="1" format="r1" audioSources="1" audioChannels="1" audioRate="48000"/>
+    <effect id="r4" name="Cross Dissolve" uid="FxPlug:4731E73A-8DAC-4113-9A30-AE85B1761265"/>
+  </resources>
+  <library>
+    <event name="zz-probe">
+      <project name="zz-fcpxml-import">
+        <sequence format="r1" duration="150/30s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip ref="r2" offset="0s" name="probe_a_30p" start="30/30s" duration="75/30s" format="r1" tcFormat="NDF">
+              <adjust-transform position="0 0" scale="1.2 1.2">
+                <param name="scale">
+                  <keyframeAnimation>
+                    <keyframe time="30/30s" value="1 1"/>
+                    <keyframe time="105/30s" value="1.4 1.4"/>
+                  </keyframeAnimation>
+                </param>
+              </adjust-transform>
+              <marker start="45/30s" duration="1/30s" value="fcpxml marker"/>
+            </asset-clip>
+            <transition name="Cross Dissolve" offset="60/30s" duration="30/30s">
+              <filter-video ref="r4" name="Cross Dissolve"/>
+            </transition>
+            <asset-clip ref="r3" offset="75/30s" name="probe_b_30p" start="30/30s" duration="75/30s" format="r1" tcFormat="NDF">
+              <timeMap>
+                <timept time="0s" value="30/30s" interp="linear"/>
+                <timept time="75/30s" value="67/30s" interp="linear"/>
+              </timeMap>
+              <adjust-blend amount="0.5"/>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

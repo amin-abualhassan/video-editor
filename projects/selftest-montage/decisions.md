@@ -1,0 +1,30 @@
+# Decisions: selftest-montage
+
+- [M1] project fps 30: shared by 58s of footage (families {"30": 58}); HFR clips kept as slow-mo candidates
+- [M3] song section 8.01-24.03s of selftest_120bpm.wav (8 bars from 8.01s, drop at 8.01s into the section (build into drop)), tempo 120.2 BPM via beat_this
+- [M3] song section 6.00-29.99s of selftest_120bpm.wav (12 bars from 6.00s, drop at 10.00s into the section (build into drop)), tempo 120.0 BPM via beat_this
+- [M4] no reference: style from brief + 120.0 BPM music (beats/shot drop 1, text minimal)
+- [M5] only 12 usable shots: beats-per-shot x4 so no shot repeats (9 cuts)
+- [M5] only 12 usable shots: beats-per-shot x4 so no shot repeats (10 cuts)
+- [M5] only 12 usable shots: beats-per-shot x4 so no shot repeats (10 cuts)
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M6] audio pre-mix -22.2 LUFS -> all levels +8.20 dB + music limiter at -1.5 dBFS: -14.5 LUFS, TP 2.7 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M6] true-peak control: SFX -4.2 dB, all -3.0 dB
+- [M6] audio pre-mix -22.3 LUFS -> all levels +8.30 dB + music limiter at -1.5 dBFS: -17.8 LUFS, TP 0.5 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M6] true-peak control: SFX -4.0 dB, all -2.6 dB
+- [M6] audio pre-mix -22.3 LUFS -> all levels +8.30 dB + music limiter at -2 dBFS: -18.0 LUFS, TP -1.2 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M6] audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -0.0 dB, trim -0.0 dB -> pre-mix -17.2 LUFS, TP -2.8 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M6] audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -0.0 dB, trim -0.0 dB -> pre-mix -17.1 LUFS, TP -2.8 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M6] audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -1.6 dB, trim -1.0 dB -> pre-mix -14.7 LUFS, TP -1.2 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M5] only 12 usable shots: beats-per-shot x4 so no shot repeats (10 cuts)
+- [M8] visual QA v1: landscape shots letterboxed (catalog lacked source size -> no reframe); near-black closer. Fixed, re-planned as v2
+- [M6] audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -1.6 dB, trim -1.0 dB -> pre-mix -14.7 LUFS, TP -1.2 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M8] visual QA v2: accepted (landscape reframes fill 9:16; c12 static reframe centres at x=0.49, its pink subject at ~0.69 is half cropped: known imperfection)
+- [M9] no-music version rendered (ig-sound or commercial/unknown-licence track)

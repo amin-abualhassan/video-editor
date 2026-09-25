@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Alpha self-test: lower-third</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+      .clip { position: absolute; inset: 0; }
+      #lt { position: absolute; left: 120px; bottom: 140px; display: flex; align-items: stretch; }
+      #lt-bar { width: 10px; background: #ffb400; }
+      #lt-box { background: rgba(12, 14, 18, 0.82); padding: 22px 36px; color: #fff; }
+      #lt-name { font-size: 52px; font-weight: 700; line-height: 1.1; }
+      #lt-role { font-size: 30px; opacity: 0.8; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="3" data-fps="30">
+      <section id="lower-third" class="clip" data-start="0" data-duration="3">
+        <div id="lt">
+          <div id="lt-bar"></div>
+          <div id="lt-box">
+            <div id="lt-name">Alpha Self-Test</div>
+            <div id="lt-role">Transparent lower-third overlay</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#lt", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.to("#lt", { x: -40, opacity: 0, duration: 0.4, ease: "power2.in" }, 2.5);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

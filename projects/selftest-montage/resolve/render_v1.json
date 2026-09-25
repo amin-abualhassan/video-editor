@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "output": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-montage\\outputs\\selftest-montage_v1.mp4",
+  "video_quality": null,
+  "status": null,
+  "seconds": 6.6,
+  "warnings": [],
+  "verify": {
+    "job_id": "72fcc173-3daf-4fa0-b1f3-aca2dc3feaeb",
+    "status": {
+      "CompletionPercentage": 100,
+      "JobStatus": "Complete",
+      "TimeTakenToRenderInMs": 4269
+    },
+    "output_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\selftest-montage\\outputs\\selftest-montage_v1.mp4",
+    "mark_range_frames": 720,
+    "timeline_item_extent_frames": 720,
+    "output_exists": true,
+    "output_size_bytes": 139091441,
+    "output_probe": {
+      "streams": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac"
+        },
+        {
+          "codec_type": "data",
+          "codec_name": null
+        }
+      ],
+      "duration_seconds": 24.0
+    },
+    "expected_duration_seconds": 24.0,
+    "duration_ratio": 1.0,
+    "warnings": [],
+    "verified": true
+  }
+}

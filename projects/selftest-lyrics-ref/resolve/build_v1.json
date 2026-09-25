@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "timeline": "selftest-lyrics-ref — montage v1",
+  "project": "selftest-lyrics-ref",
+  "ok": true,
+  "log": [
+    "new project (no template)",
+    "project settings: {\"timelineResolutionWidth\": {\"ok\": true, \"readback\": \"1080\"}, \"timelineResolutionHeight\": {\"ok\": true, \"readback\": \"1920\"}, \"timelineFrameRate\": {\"ok\": true, \"readback\": 30.0}, \"timelinePlaybackFrameRate\": {\"ok\": false, \"readback\": \"24\"}}",
+    "audio levels baked into the files (no clip-volume API on free 21.0.4)",
+    "imported/reused 19 media",
+    "LUT: 6/6 V1 items"
+  ],
+  "checks": [
+    {
+      "id": "v01",
+      "track": "V1",
+      "rec": [
+        0,
+        120
+      ],
+      "src": [
+        60,
+        180
+      ]
+    },
+    {
+      "id": "v02",
+      "track": "V1",
+      "rec": [
+        120,
+        240
+      ],
+      "src": [
+        30,
+        150
+      ]
+    },
+    {
+      "id": "v03",
+      "track": "V1",
+      "rec": [
+        240,
+        300
+      ],
+      "src": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "v04",
+      "track": "V1",
+      "rec": [
+        300,
+        360
+      ],
+      "src": [
+        30,
+        90
+      ],
+      "transform": {
+        "ZoomX": 1.0,
+        "Pan": 0.0,
+        "Tilt": 0.0
+      }
+    },
+    {
+      "id": "v05",
+      "track": "V1",
+      "rec": [
+        360,
+        420
+      ],
+      "src": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "v06",
+      "track": "V1",
+      "rec": [
+        420,
+        480
+      ],
+      "src": [
+        30,
+        90
+      ],
+      "transform": {
+        "ZoomX": 1.0,
+        "Pan": 0.0,
+        "Tilt": 0.0
+      }
+    },
+    {
+      "id": "u01",
+      "track": "V2",
+      "rec": [
+        360,
+        420
+      ],
+      "src": [
+        30,
+        90
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": -270.0,
+        "Tilt": 480.0
+      }
+    },
+    {
+      "id": "u02",
+      "track": "V3",
+      "rec": [
+        375,
+        420
+      ],
+      "src": [
+        30,
+        75
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": 270.0,
+        "Tilt": 480.0
+      }
+    },
+    {
+      "id": "u03",
+      "track": "V4",
+      "rec": [
+        390,
+        420
+      ],
+      "src": [
+        30,
+        60
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": -270.0,
+        "Tilt": -480.0
+      }
+    },
+    {
+      "id": "u04",
+      "track": "V5",
+      "rec": [
+        405,
+        420
+      ],
+      "src": [
+        30,
+        45
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": 270.0,
+        "Tilt": -480.0
+      }
+    },
+    {
+      "id": "u05",
+      "track": "V6",
+      "rec": [
+        275,
+        313
+      ],
+      "src": [
+        0,
+        38
+      ]
+    },
+    {
+      "id": "u06",
+      "track": "V6",
+      "rec": [
+        332,
+        395
+      ],
+      "src": [
+        0,
+        63
+      ]
+    },
+    {
+      "id": "u07",
+      "track": "V7",
+      "rec": [
+        238,
+        244
+      ],
+      "src": [
+        0,
+        6
+      ],
+      "composite": {
+        "Opacity": 85.0,
+        "CompositeMode": 1
+      }
+    },
+    {
+      "id": "u08",
+      "track": "V8",
+      "rec": [
+        0,
+        480
+      ],
+      "src": [
+        0,
+        480
+      ],
+      "composite": {
+        "Opacity": 35.0,
+        "CompositeMode": 6
+      }
+    },
+    {
+      "id": "music",
+      "track": "A1",
+      "rec": [
+        0,
+        480
+      ]
+    },
+    {
+      "id": "a02",
+      "track": "A2",
+      "rec": [
+        0,
+        240
+      ]
+    },
+    {
+      "id": "a03",
+      "track": "A2",
+      "rec": [
+        240,
+        276
+      ]
+    },
+    {
+      "id": "a04",
+      "track": "A3",
+      "rec": [
+        157,
+        323
+      ]
+    },
+    {
+      "id": "a05",
+      "track": "A4",
+      "rec": [
+        0,
+        480
+      ]
+    }
+  ],
+  "settings": {
+    "timelineResolutionWidth": {
+      "ok": true,
+      "readback": "1080"
+    },
+    "timelineResolutionHeight": {
+      "ok": true,
+      "readback": "1920"
+    },
+    "timelineFrameRate": {
+      "ok": true,
+      "readback": 30.0
+    },
+    "timelinePlaybackFrameRate": {
+      "ok": false,
+      "readback": "24"
+    }
+  },
+  "start_frame": 108000,
+  "markers": 4,
+  "errors": [],
+  "calls": 101
+}

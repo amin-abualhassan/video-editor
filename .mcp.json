@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "davinci-resolve": {
+      "command": "C:/Users/Vector/davinci-resolve-mcp/venv/Scripts/python.exe",
+      "args": ["C:/Users/Vector/davinci-resolve-mcp/src/server.py"],
+      "env": {
+        "DAVINCI_RESOLVE_BRIDGE": "1",
+        "PYTHONUTF8": "1",
+        "RESOLVE_SCRIPT_API": "C:/ProgramData/Blackmagic Design/DaVinci Resolve/Support/Developer/Scripting",
+        "RESOLVE_SCRIPT_LIB": "C:/Program Files/Blackmagic Design/DaVinci Resolve/fusionscript.dll",
+        "PYTHONPATH": "C:/ProgramData/Blackmagic Design/DaVinci Resolve/Support/Developer/Scripting/Modules",
+        "PYTHONHOME": "C:/Users/Vector/AppData/Local/Programs/Python/Python312"
+      }
+    }
+  }
+}

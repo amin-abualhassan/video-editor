@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"preset","type":"string","label":"Preset","default":"word-pop"},
+  {"id":"text","type":"string","label":"Text","default":"Edinburgh in three days"},
+  {"id":"dur","type":"number","label":"Duration (s)","default":2},
+  {"id":"times","type":"string","label":"Word start times (JSON)","default":""},
+  {"id":"color","type":"color","label":"Text colour","default":"#ffffff"},
+  {"id":"accent","type":"color","label":"Accent","default":"#ffd400"},
+  {"id":"size","type":"number","label":"Font size px","default":110},
+  {"id":"weight","type":"string","label":"Weight","default":"400"},
+  {"id":"x","type":"number","label":"Centre X %","default":50},
+  {"id":"y","type":"number","label":"Centre Y %","default":42},
+  {"id":"maxWidth","type":"number","label":"Max width %","default":76},
+  {"id":"align","type":"string","label":"Align","default":"center"},
+  {"id":"tracking","type":"number","label":"Letter spacing em","default":0},
+  {"id":"lineHeight","type":"number","label":"Line height","default":1.02},
+  {"id":"upper","type":"boolean","label":"Uppercase","default":true},
+  {"id":"shadow","type":"boolean","label":"Shadow","default":true}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__W__, height=__H__" />
+    <title>Montage text</title>
+    <script src="gsap.min.js"></script>
+    <script src="textfx.js"></script>
+    <style>
+      @font-face { font-family: "Display"; src: url("fonts/Display.ttf"); }
+      html, body { margin: 0; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Display", sans-serif; }
+      #stage { position: absolute; inset: 0; }
+      #tx, #txfill { position: absolute; transform-origin: 50% 50%; overflow-wrap: break-word; }
+      .w { display: inline-block; }
+      .cursor { display: inline-block; margin-left: 0.04em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="__W__" data-height="__H__" data-fps="__FPS__" data-duration="__DUR__" data-preset="word-pop">
+      <div id="stage"><div id="tx"></div></div>
+    </div>
+    <script>
+      document.fonts.load('100px "Display"').then(function () {
+        var tx = document.getElementById("tx");
+        var tl = window.buildTextFX();
+        // centre the block on (x%, y%) after layout
+        tx.style.marginLeft = (-tx.offsetWidth / 2) + "px";
+        tx.style.marginTop = (-tx.offsetHeight / 2) + "px";
+        var f = document.getElementById("txfill");
+        if (f) { f.style.marginLeft = tx.style.marginLeft; f.style.marginTop = tx.style.marginTop; }
+        window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

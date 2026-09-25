@@ -1,0 +1,7 @@
+- Source: reference (selftest-montage v2 render).
+- Cutting: all hard cuts, ~82% on the beat / 73% on downbeats; shots ~4 beats (2 s) in the drop, 8 in the intro.
+- Text: word-by-word pop, condensed bold uppercase white, centred ~40%, in front of the picture.
+- Layout: one 2x2 grid moment in the drop, cells arriving on successive beats.
+- Transitions/effects: one white flash at the drop, light grain; no punch-ins, no speed ramps.
+- Grade: saturated primaries, slightly contrasty, neutral white balance.
+- SFX: whoosh into the drop, riser in the build, impact on the drop.

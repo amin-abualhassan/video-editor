@@ -1,0 +1,28 @@
+{
+  "c13s1": {
+    "subject": "diagonal trail of gradient dots, amber fading to blue",
+    "place": null,
+    "size": "medium",
+    "tod": "blue",
+    "light": "flat navy backdrop, warm-to-cool gradient glow along the trail",
+    "mood": "calm",
+    "colors": ["amber", "sky blue", "navy"],
+    "hero": 2,
+    "best": [0.5, 7.5],
+    "flags": ["grid-friendly"],
+    "subject_x": 0.531
+  },
+  "c14s1": {
+    "subject": "pale sun over a rising gradient bar pattern",
+    "place": null,
+    "size": "wide",
+    "tod": "golden",
+    "light": "warm sun glow against a near-black backdrop, bars catching pink-to-gold light",
+    "mood": "epic",
+    "colors": ["pale yellow", "dusty pink", "near-black"],
+    "hero": 3,
+    "best": [0.5, 7.5],
+    "flags": ["grid-friendly", "closer"],
+    "subject_x": 0.615
+  }
+}

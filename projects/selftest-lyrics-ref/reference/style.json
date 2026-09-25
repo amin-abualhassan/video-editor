@@ -1,0 +1,56 @@
+{
+  "source": "reference",
+  "cuts": {
+    "beats_per_shot": {
+      "intro": 8,
+      "verse": 4,
+      "build": 4,
+      "chorus": 4,
+      "drop": 4,
+      "outro": 8
+    },
+    "early_frames_on_hits": 0,
+    "stutter": false
+  },
+  "text": {
+    "approach": "lyrics",
+    "preset": "word-pop",
+    "y": 40,
+    "color": "#ffffff",
+    "accent": "#ffd400",
+    "behind_subject": false,
+    "notes": "per-word pop, condensed bold uppercase white (Anton-like), centred ~40%, in front"
+  },
+  "layouts": {
+    "grid_moments": 1
+  },
+  "transitions": {
+    "hard_cut_share": 1.0,
+    "flash_on_section_change": true,
+    "light_leak": false,
+    "whip": false,
+    "dissolve": false
+  },
+  "effects": {
+    "grain": 0.25,
+    "vignette": false,
+    "letterbox": false,
+    "punch_in_on_accents": false,
+    "speed_ramp": false
+  },
+  "grade": {
+    "look": "saturated, slight contrast",
+    "warmth": 0.05,
+    "contrast": 0.15,
+    "saturation": 0.05
+  },
+  "sfx": {
+    "whoosh_on_section_changes": true,
+    "whoosh_per_cut": 0.0,
+    "riser_into_drop": true,
+    "impact_on_drop": true,
+    "ambience": 0.3
+  },
+  "hook": "text on the first downbeat, word by word",
+  "ending": "hard cut, loops"
+}

@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "timeline": "selftest-montage — montage v1",
+  "project": "selftest-montage",
+  "ok": true,
+  "log": [
+    "new project (no template)",
+    "project settings: {\"timelineResolutionWidth\": {\"ok\": true, \"readback\": \"1080\"}, \"timelineResolutionHeight\": {\"ok\": true, \"readback\": \"1920\"}, \"timelineFrameRate\": {\"ok\": true, \"readback\": 30.0}, \"timelinePlaybackFrameRate\": {\"ok\": false, \"readback\": \"24\"}}",
+    "audio levels baked into the files (no clip-volume API on free 21.0.4)",
+    "imported/reused 23 media",
+    "LUT: 11/11 V1 items"
+  ],
+  "checks": [
+    {
+      "id": "v01",
+      "track": "V1",
+      "rec": [
+        0,
+        120
+      ],
+      "src": [
+        60,
+        180
+      ]
+    },
+    {
+      "id": "v02",
+      "track": "V1",
+      "rec": [
+        120,
+        240
+      ],
+      "src": [
+        30,
+        150
+      ]
+    },
+    {
+      "id": "v03",
+      "track": "V1",
+      "rec": [
+        240,
+        299
+      ],
+      "src": [
+        30,
+        89
+      ]
+    },
+    {
+      "id": "v04",
+      "track": "V1",
+      "rec": [
+        299,
+        307
+      ],
+      "src": [
+        30,
+        38
+      ]
+    },
+    {
+      "id": "v04s",
+      "track": "V1",
+      "rec": [
+        307,
+        360
+      ],
+      "src": [
+        30,
+        83
+      ]
+    },
+    {
+      "id": "v05",
+      "track": "V1",
+      "rec": [
+        360,
+        420
+      ],
+      "src": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "v06",
+      "track": "V1",
+      "rec": [
+        420,
+        480
+      ],
+      "src": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "v07",
+      "track": "V1",
+      "rec": [
+        480,
+        540
+      ],
+      "src": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "v08",
+      "track": "V1",
+      "rec": [
+        540,
+        600
+      ],
+      "src": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "v09",
+      "track": "V1",
+      "rec": [
+        600,
+        660
+      ],
+      "src": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "v10",
+      "track": "V1",
+      "rec": [
+        660,
+        720
+      ],
+      "src": [
+        30,
+        90
+      ]
+    },
+    {
+      "id": "u01",
+      "track": "V2",
+      "rec": [
+        540,
+        600
+      ],
+      "src": [
+        30,
+        90
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": -270.0,
+        "Tilt": 480.0
+      }
+    },
+    {
+      "id": "u02",
+      "track": "V3",
+      "rec": [
+        555,
+        600
+      ],
+      "src": [
+        30,
+        75
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": 270.0,
+        "Tilt": 480.0
+      }
+    },
+    {
+      "id": "u03",
+      "track": "V4",
+      "rec": [
+        570,
+        600
+      ],
+      "src": [
+        30,
+        60
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": -270.0,
+        "Tilt": -480.0
+      }
+    },
+    {
+      "id": "u04",
+      "track": "V5",
+      "rec": [
+        585,
+        600
+      ],
+      "src": [
+        30,
+        45
+      ],
+      "transform": {
+        "ZoomX": 0.5,
+        "Pan": 270.0,
+        "Tilt": -480.0
+      }
+    },
+    {
+      "id": "u05",
+      "track": "V6",
+      "rec": [
+        0,
+        120
+      ],
+      "src": [
+        0,
+        120
+      ]
+    },
+    {
+      "id": "u06",
+      "track": "V7",
+      "rec": [
+        298,
+        304
+      ],
+      "src": [
+        0,
+        6
+      ],
+      "composite": {
+        "Opacity": 85.0,
+        "CompositeMode": 1
+      }
+    },
+    {
+      "id": "u07",
+      "track": "V8",
+      "rec": [
+        0,
+        720
+      ],
+      "src": [
+        0,
+        720
+      ],
+      "composite": {
+        "Opacity": 35.0,
+        "CompositeMode": 6
+      }
+    },
+    {
+      "id": "music",
+      "track": "A1",
+      "rec": [
+        0,
+        720
+      ]
+    },
+    {
+      "id": "a02",
+      "track": "A2",
+      "rec": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": "a03",
+      "track": "A2",
+      "rec": [
+        300,
+        336
+      ]
+    },
+    {
+      "id": "a04",
+      "track": "A3",
+      "rec": [
+        217,
+        383
+      ]
+    },
+    {
+      "id": "a05",
+      "track": "A4",
+      "rec": [
+        0,
+        720
+      ]
+    }
+  ],
+  "settings": {
+    "timelineResolutionWidth": {
+      "ok": true,
+      "readback": "1080"
+    },
+    "timelineResolutionHeight": {
+      "ok": true,
+      "readback": "1920"
+    },
+    "timelineFrameRate": {
+      "ok": true,
+      "readback": 30.0
+    },
+    "timelinePlaybackFrameRate": {
+      "ok": false,
+      "readback": "24"
+    }
+  },
+  "start_frame": 108000,
+  "markers": 3,
+  "errors": [],
+  "calls": 101
+}

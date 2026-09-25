@@ -1,0 +1,33 @@
+{
+  "shots": [
+    "c01s1",
+    "c02s1",
+    "c03s1",
+    "c04s1",
+    "c05s1",
+    "c06s1",
+    "c07s1",
+    "c08s1",
+    "c09s1",
+    "c10s1",
+    "c11s1",
+    "c12s1"
+  ],
+  "sheets": [
+    "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/catalog/sheets/sheet_01.jpg"
+  ],
+  "write_to": "C:/Users/Vector/Movies/video-editor/projects/selftest-montage/catalog/tags_new.json",
+  "keys": [
+    "subject",
+    "place",
+    "size",
+    "tod",
+    "light",
+    "mood",
+    "colors",
+    "hero",
+    "best",
+    "flags",
+    "subject_x"
+  ]
+}

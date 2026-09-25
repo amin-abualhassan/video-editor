@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+    <resources>
+        <format width="1080" height="1920" frameDuration="1/30s" name="FFVideoFormatRateUndefined" id="r0"/>
+        <effect name="Cross Dissolve" id="r2" uid="FxPlug:4731E73A-8DAC-4113-9A30-AE85B1761265"/>
+        <asset audioSources="1" start="0/1s" audioChannels="1" format="r0" duration="6/1s" hasVideo="1" name="probe_a_30p.mp4" id="r1" hasAudio="1">
+            <media-rep src="file://localhost/C:/Users/Vector/Movies/video-editor/projects/_selftest/probe/probe_a_30p.mp4" kind="original-media"/>
+        </asset>
+        <asset audioSources="1" start="0/1s" audioChannels="1" format="r0" duration="6/1s" hasVideo="1" name="probe_b_30p.mp4" id="r3" hasAudio="1">
+            <media-rep src="file://localhost/C:/Users/Vector/Movies/video-editor/projects/_selftest/probe/probe_b_30p.mp4" kind="original-media"/>
+        </asset>
+    </resources>
+    <library>
+        <event name="zz otio import (Resolve)">
+            <project name="zz otio import (Resolve)">
+                <sequence tcFormat="NDF" format="r0" tcStart="0/1s" duration="5/1s">
+                    <spine>
+                        <clip offset="0/1s" tcFormat="NDF" start="1/1s" enabled="1" format="r0" duration="5/2s" name="probe_a_30p.mp4">
+                            <adjust-transform scale="1 1" anchor="0 0" position="0 0"/>
+                            <video offset="0/1s" ref="r1" start="0/1s" duration="6/1s"/>
+                        </clip>
+                        <transition offset="2/1s" duration="1/1s" name="Cross Dissolve">
+                            <filter-video ref="r2" name="Cross Dissolve">
+                                <param value="-1" name="ease" key="50"/>
+                            </filter-video>
+                        </transition>
+                        <clip offset="5/2s" tcFormat="NDF" start="1/1s" enabled="1" format="r0" duration="5/2s" name="probe_b_30p.mp4">
+                            <adjust-transform scale="1 1" anchor="0 0" position="0 0"/>
+                            <video offset="0/1s" ref="r3" start="0/1s" duration="6/1s"/>
+                        </clip>
+                    </spine>
+                </sequence>
+            </project>
+        </event>
+    </library>
+</fcpxml>

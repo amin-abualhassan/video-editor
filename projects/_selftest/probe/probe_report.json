@@ -1,0 +1,916 @@
+{
+ "started": "2026-09-25 02:25:37",
+ "results": {
+  "1_project_resolution_fps": {
+   "ok": true,
+   "mismatch_behavior": "scaleToFit",
+   "timelineResolutionWidth": {
+    "set_ok": true,
+    "readback": "1080",
+    "detail": null
+   },
+   "timelineResolutionHeight": {
+    "set_ok": true,
+    "readback": "1920",
+    "detail": null
+   },
+   "timelineFrameRate": {
+    "set_ok": true,
+    "readback": 30.0,
+    "detail": null
+   },
+   "timelinePlaybackFrameRate": {
+    "set_ok": false,
+    "readback": "24",
+    "detail": "project_settings.set_setting: success=false {\"success\": false, \"known_limitation\": {\"symbol\": \"Project.SetSetting('timelinePlaybackFrameRate')\", \"reality\": \"Returns False for every value form tried (string, int, float), both before and after a timeline exists, so the playback frame rate cannot be set from the API at all. Reported by a community contributor against Resolve Studio while assembling a vertical timeline (PR #99), and independent"
+   }
+  },
+  "0_import_media": {
+   "ok": true,
+   "ids": {
+    "a": "37374f25-95c7-4cac-9089-45311722ee63",
+    "b": "c8226789-d1d7-4f65-ab11-8435e134c9bf",
+    "hfr": "5d8917a9-8719-44ad-b8b2-3e40ac6a1ffa",
+    "wav": "b61cc57a-73a2-45ac-827f-eec1d4b6ef22"
+   },
+   "fps": {
+    "a": {
+     "properties": 30.0
+    },
+    "b": {
+     "properties": 30.0
+    },
+    "hfr": {
+     "properties": 60.0
+    },
+    "wav": {
+     "properties": 30.0
+    }
+   }
+  },
+  "2_place_on_track_at_record_frame": {
+   "ok": true,
+   "start_frame": 108000,
+   "v2": [
+    [
+     45,
+     75,
+     0,
+     30
+    ]
+   ],
+   "a2": [
+    [
+     15,
+     105
+    ]
+   ],
+   "append_results": [
+    {
+     "success": true,
+     "count": 1,
+     "items": [
+      {
+       "timeline_item_id": "9e9b1a89-a34c-438c-9206-50605f990298",
+       "name": "probe_b_30p.mp4"
+      }
+     ],
+     "verified_operation": {
+      "name": "media_pool.append_to_timeline",
+      "preflight": {
+       "ok": true,
+       "current_timeline_available": true,
+       "expected_item_count_delta": 1
+      },
+      "requested": {
+       "mode": "clip_infos",
+       "clip_info_count": 1,
+       "expected_count": 1
+      },
+      "execution": {
+       "api": "MediaPool.AppendToTimeline",
+       "attempted": true,
+       "success": true
+      },
+      "readback": {
+       "before": {
+        "available": true,
+        "timeline": {
+         "name": "zz probe tl",
+         "id": "ed4a07d6-1edb-4466-a6eb-c72af4f5bdca"
+        },
+        "item_count": 4,
+        "tracks": {
+         "video": {
+          "track_count": 2,
+          "tracks": [
+           {
+            "track_index": 1,
+            "item_count": 2,
+            "item_ids": [
+             "f2687791-10d6-4f72-8978-2d48242f0bca",
+             "cc2ad35d-c413-4dfb-b1e6-8fc76fbcab27"
+            ]
+           },
+           {
+            "track_index": 2,
+            "item_count": 0,
+            "item_ids": []
+           }
+          ]
+         },
+         "audio": {
+          "track_count": 2,
+          "tracks": [
+           {
+            "track_index": 1,
+            "item_count": 2,
+            "item_ids": [
+             "0eb7d8b6-a7e4-4317-a103-924d02eff496",
+             "f16b7aa4-af95-4f46-b345-35c36857cee5"
+            ]
+           },
+           {
+            "track_index": 2,
+            "item_count": 0,
+            "item_ids": []
+           }
+          ]
+         },
+         "subtitle": {
+          "track_count": 0,
+          "tracks": []
+         }
+        },
+        "warnings": []
+       },
+       "after": {
+        "available": true,
+        "timeline": {
+         "name": "zz probe tl",
+         "id": "ed4a07d6-1edb-4466-a6eb-c72af4f5bdca"
+        },
+        "item_count": 5,
+        "tracks": {
+         "video": {
+          "track_count": 2,
+          "tracks": [
+           {
+            "track_index": 1,
+            "item_count": 2,
+            "item_ids": [
+             "f2687791-10d6-4f72-8978-2d48242f0bca",
+             "cc2ad35d-c413-4dfb-b1e6-8fc76fbcab27"
+            ]
+           },
+           {
+            "track_index": 2,
+            "item_count": 1,
+            "item_ids": [
+             "9e9b1a89-a34c-438c-9206-50605f990298"
+            ]
+           }
+          ]
+         },
+         "audio": {
+          "track_count": 2,
+          "tracks": [
+           {
+            "track_index": 1,
+            "item_count": 2,
+            "item_ids": [
+             "0eb7d8b6-a7e4-4317-a103-924d02eff496",
+             "f16b7aa4-af95-4f46-b345-35c36857cee5"
+            ]
+           },
+           {
+            "track_index": 2,
+            "item_count": 0,
+            "item_ids": []
+           }
+          ]
+         },
+         "subtitle": {
+          "track_count": 0,
+          "tracks": []
+         }
+        },
+        "warnings": []
+       },
+       "before_item_count": 4,
+       "after_item_count": 5,
+       "item_count_delta": 1,
+       "expected_item_count_delta": 1
+      },
+      "verified": true,
+      "verification_status": "readback_verified",
+      "journal_event": {
+       "type": "timeline.appended",
+       "success": true,
+       "verified": true,
+       "expected_count": 1,
+       "item_count_delta": 1
+      }
+     },
+     "_versioning": {
+      "analysis_run_id": "run_7711ccec20ee",
+      "category": "media_pool",
+      "initiator": "auto"
+     },
+     "operation_id": "op_1bc4be9ceb89",
+     "security": {
+      "risk_level": "medium",
+      "risk_established": true,
+      "safe_mode": false,
+      "blocked": false
+     }
+    },
+    {
+     "success": true,
+     "count": 1,
+     "items": [
+      {
+       "timeline_item_id": "183347fd-a1fe-437b-837b-a898a4824702",
+       "name": "probe_tone.wav"
+      }
+     ],
+     "verified_operation": {
+      "name": "media_pool.append_to_timeline",
+      "preflight": {
+       "ok": true,
+       "current_timeline_available": true,
+       "expected_item_count_delta": 1
+      },
+      "requested": {
+       "mode": "clip_infos",
+       "clip_info_count": 1,
+       "expected_count": 1
+      },
+      "execution": {
+       "api": "MediaPool.AppendToTimeline",
+       "attempted": true,
+       "success": true
+      },
+      "readback": {
+       "before": {
+        "available": true,
+        "timeline": {
+         "name": "zz probe tl",
+         "id": "ed4a07d6-1edb-4466-a6eb-c72af4f5bdca"
+        },
+        "item_count": 5,
+        "tracks": {
+         "video": {
+          "track_count": 2,
+          "tracks": [
+           {
+            "track_index": 1,
+            "item_count": 2,
+            "item_ids": [
+             "f2687791-10d6-4f72-8978-2d48242f0bca",
+             "cc2ad35d-c413-4dfb-b1e6-8fc76fbcab27"
+            ]
+           },
+           {
+            "track_index": 2,
+            "item_count": 1,
+            "item_ids": [
+             "9e9b1a89-a34c-438c-9206-50605f990298"
+            ]
+           }
+          ]
+         },
+         "audio": {
+          "track_count": 2,
+          "tracks": [
+           {
+            "track_index": 1,
+            "item_count": 2,
+            "item_ids": [
+             "0eb7d8b6-a7e4-4317-a103-924d02eff496",
+             "f16b7aa4-af95-4f46-b345-35c36857cee5"
+            ]
+           },
+           {
+            "track_index": 2,
+            "item_count": 0,
+            "item_ids": []
+           }
+          ]
+         },
+         "subtitle": {
+          "track_count": 0,
+          "tracks": []
+         }
+        },
+        "warnings": []
+       },
+       "after": {
+        "available": true,
+        "timeline": {
+         "name": "zz probe tl",
+         "id": "ed4a07d6-1edb-4466-a6eb-c72af4f5bdca"
+        },
+        "item_count": 6,
+        "tracks": {
+         "video": {
+          "track_count": 2,
+          "tracks": [
+           {
+            "track_index": 1,
+            "item_count": 2,
+            "item_ids": [
+             "f2687791-10d6-4f72-8978-2d48242f0bca",
+             "cc2ad35d-c413-4dfb-b1e6-8fc76fbcab27"
+            ]
+           },
+           {
+            "track_index": 2,
+            "item_count": 1,
+            "item_ids": [
+             "9e9b1a89-a34c-438c-9206-50605f990298"
+            ]
+           }
+          ]
+         },
+         "audio": {
+          "track_count": 2,
+          "tracks": [
+           {
+            "track_index": 1,
+            "item_count": 2,
+            "item_ids": [
+             "0eb7d8b6-a7e4-4317-a103-924d02eff496",
+             "f16b7aa4-af95-4f46-b345-35c36857cee5"
+            ]
+           },
+           {
+            "track_index": 2,
+            "item_count": 1,
+            "item_ids": [
+             "183347fd-a1fe-437b-837b-a898a4824702"
+            ]
+           }
+          ]
+         },
+         "subtitle": {
+          "track_count": 0,
+          "tracks": []
+         }
+        },
+        "warnings": []
+       },
+       "before_item_count": 5,
+       "after_item_count": 6,
+       "item_count_delta": 1,
+       "expected_item_count_delta": 1
+      },
+      "verified": true,
+      "verification_status": "readback_verified",
+      "journal_event": {
+       "type": "timeline.appended",
+       "success": true,
+       "verified": true,
+       "expected_count": 1,
+       "item_count_delta": 1
+      }
+     },
+     "_versioning": {
+      "analysis_run_id": "run_7711ccec20ee",
+      "category": "media_pool",
+      "initiator": "auto"
+     },
+     "operation_id": "op_f86cb67e791f",
+     "security": {
+      "risk_level": "medium",
+      "risk_established": true,
+      "safe_mode": false,
+      "blocked": false
+     }
+    }
+   ],
+   "timeline_settings": {
+    "timelineResolutionWidth": "1080",
+    "timelineResolutionHeight": "1920",
+    "timelineFrameRate": 30.0
+   },
+   "note": "append_to_timeline with record_frame_mode='relative'"
+  },
+  "3_static_transforms": {
+   "ok": true,
+   "transform": {
+    "Pan": 120.0,
+    "Tilt": -80.0,
+    "ZoomX": 1.35,
+    "ZoomY": 1.35,
+    "ZoomGang": true,
+    "RotationAngle": 0.0,
+    "AnchorPointX": 0.0,
+    "AnchorPointY": 0.0,
+    "Pitch": 0.0,
+    "Yaw": 0.0,
+    "FlipX": false,
+    "FlipY": false
+   },
+   "crop": {
+    "CropLeft": 20.0,
+    "CropRight": 20.0,
+    "CropTop": 0.0,
+    "CropBottom": 0.0,
+    "CropSoftness": 0.0,
+    "CropRetain": false
+   },
+   "composite": {
+    "Opacity": 70.0,
+    "CompositeMode": 6
+   }
+  },
+  "4_clip_fps_conform": {
+   "ok": true,
+   "before": {
+    "properties": 60.0
+   },
+   "after": {
+    "properties": 30.0
+   },
+   "set": {
+    "success": true
+   }
+  },
+  "5_transitions_api": {
+   "ok": false,
+   "result": "timeline_item.add_transition: Unknown transition options: Duration, TransitionType"
+  },
+  "6_keyframes_api": {
+   "ok": false,
+   "add": [
+    [
+     false,
+     "resolve.GetProjectManager.GetCurrentProject.GetCurrentTimeline.GetItemListInTrack has no attribute 'AddKeyframe' in this Resolve build"
+    ],
+    [
+     false,
+     "resolve.GetProjectManager.GetCurrentProject.GetCurrentTimeline.GetItemListInTrack has no attribute 'AddKeyframe' in this Resolve build"
+    ]
+   ],
+   "read": [
+    false,
+    "resolve.GetProjectManager.GetCurrentProject.GetCurrentTimeline.GetItemListInTrack has no attribute 'GetKeyframeCount' in this Resolve build"
+   ]
+  },
+  "7_audio_volume_fades": {
+   "ok": false,
+   "set_volume": [
+    true,
+    {
+     "success": true,
+     "Volume": false,
+     "_versioning": {
+      "analysis_run_id": "run_7711ccec20ee",
+      "archived": false,
+      "archived_version": null,
+      "metric": null,
+      "before_value": null,
+      "after_value": null
+     },
+     "operation_id": "op_d1475f51fc53",
+     "security": {
+      "risk_level": "low",
+      "risk_established": true,
+      "safe_mode": false,
+      "blocked": false
+     }
+    }
+   ],
+   "get_audio": [
+    true,
+    {
+     "Volume": null,
+     "Pan": null,
+     "AudioSyncOffsetIsManual": null,
+     "AudioSyncOffset": null
+    }
+   ],
+   "fades": [
+    false,
+    "timeline_item.set_fades: SetFades requires DaVinci Resolve 21.1+"
+   ],
+   "safe_set": [
+    false,
+    "timeline.safe_set_audio_properties: success=false {\"success\": false, \"results\": {\"Volume\": {\"requested\": -6.0, \"original\": null, \"write\": false, \"readback\": null, \"restore\": false}}}"
+   ]
+  },
+  "8_markers": {
+   "ok": true,
+   "markers": {
+    "markers": {
+     "30": {
+      "color": "Blue",
+      "customData": "",
+      "duration": 1,
+      "name": "section",
+      "note": "probe"
+     },
+     "50": {
+      "color": "Red",
+      "customData": "",
+      "duration": 1,
+      "name": "degraded",
+      "note": "probe"
+     }
+    }
+   }
+  },
+  "9_lut_all_v1": {
+   "ok": true,
+   "lut_path": "MCP/zz_probe_identity.cube",
+   "items": [
+    {
+     "set": [
+      true,
+      {
+       "success": true,
+       "_versioning": {
+        "analysis_run_id": "run_7711ccec20ee",
+        "archived": false,
+        "archived_version": null,
+        "metric": null,
+        "before_value": null,
+        "after_value": null
+       },
+       "operation_id": "op_dd621db194ee",
+       "security": {
+        "risk_level": "medium",
+        "risk_established": true,
+        "safe_mode": false,
+        "blocked": false
+       }
+      }
+     ],
+     "get": [
+      true,
+      {
+       "lut": "MCP\\zz_probe_identity.cube"
+      }
+     ]
+    },
+    {
+     "set": [
+      true,
+      {
+       "success": true,
+       "_versioning": {
+        "analysis_run_id": "run_7711ccec20ee",
+        "archived": false,
+        "archived_version": null,
+        "metric": null,
+        "before_value": null,
+        "after_value": null
+       },
+       "operation_id": "op_59942a084ec5",
+       "security": {
+        "risk_level": "medium",
+        "risk_established": true,
+        "safe_mode": false,
+        "blocked": false
+       }
+      }
+     ],
+     "get": [
+      true,
+      {
+       "lut": "MCP\\zz_probe_identity.cube"
+      }
+     ]
+    }
+   ]
+  },
+  "10_timeline_import": {
+   "ok": true,
+   "fcpxml": {
+    "import": [
+     true,
+     {
+      "success": true,
+      "name": "zz fcpxml import"
+     }
+    ],
+    "items": [
+     [
+      [
+       0,
+       75,
+       30,
+       120
+      ],
+      [
+       60,
+       90,
+       null,
+       null
+      ],
+      [
+       75,
+       150,
+       14,
+       45
+      ]
+     ]
+    ],
+    "transform0": [
+     true,
+     {
+      "Pan": 0.0,
+      "Tilt": 0.0,
+      "ZoomX": 1.0,
+      "ZoomY": 1.0,
+      "ZoomGang": true,
+      "RotationAngle": 0.0,
+      "AnchorPointX": 0.0,
+      "AnchorPointY": 0.0,
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "FlipX": false,
+      "FlipY": false
+     }
+    ],
+    "zoom_keyframes0": [
+     false,
+     "resolve.GetProjectManager.GetCurrentProject.GetCurrentTimeline.GetItemListInTrack has no attribute 'GetKeyframeCount' in this Resolve build"
+    ],
+    "composite1": [
+     true,
+     {
+      "Opacity": 50.0,
+      "CompositeMode": 0
+     }
+    ],
+    "markers": [
+     true,
+     {
+      "markers": {}
+     }
+    ],
+    "export": [
+     false,
+     "timeline.export_timeline_checked: success=false {\"success\": false, \"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\roundtrip_fcpxml.fcpxml\", \"primary_file\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\roundtrip_fcpxml.fcpxml\", \"is_directory\": false, \"files\": [], \"size\": 0, \"format\": \"FCPXML_1_10\", \"export_type\": \"EXPORT_FCPXML_1_10\", \"export_subtype\": \"EXPORT_NONE\"}"
+    ],
+    "roundtrip_has_transition": true,
+    "roundtrip_has_timeMap": false,
+    "roundtrip_has_keyframes": true
+   },
+   "otio": {
+    "import": [
+     true,
+     {
+      "success": true,
+      "name": "zz otio import"
+     }
+    ],
+    "items": [
+     [
+      [
+       0,
+       75,
+       30,
+       120
+      ],
+      [
+       60,
+       90,
+       null,
+       null
+      ],
+      [
+       75,
+       150,
+       30,
+       120
+      ]
+     ]
+    ],
+    "transform0": [
+     true,
+     {
+      "Pan": 0.0,
+      "Tilt": 0.0,
+      "ZoomX": 1.0,
+      "ZoomY": 1.0,
+      "ZoomGang": true,
+      "RotationAngle": 0.0,
+      "AnchorPointX": 0.0,
+      "AnchorPointY": 0.0,
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "FlipX": false,
+      "FlipY": false
+     }
+    ],
+    "zoom_keyframes0": [
+     false,
+     "resolve.GetProjectManager.GetCurrentProject.GetCurrentTimeline.GetItemListInTrack has no attribute 'GetKeyframeCount' in this Resolve build"
+    ],
+    "composite1": [
+     true,
+     {
+      "Opacity": 100.0,
+      "CompositeMode": 0
+     }
+    ],
+    "markers": [
+     true,
+     {
+      "markers": {}
+     }
+    ],
+    "export": [
+     false,
+     "timeline.export_timeline_checked: success=false {\"success\": false, \"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\roundtrip_otio.fcpxml\", \"primary_file\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\roundtrip_otio.fcpxml\", \"is_directory\": false, \"files\": [], \"size\": 0, \"format\": \"FCPXML_1_10\", \"export_type\": \"EXPORT_FCPXML_1_10\", \"export_subtype\": \"EXPORT_NONE\"}"
+    ],
+    "roundtrip_has_transition": true,
+    "roundtrip_has_timeMap": false,
+    "roundtrip_has_keyframes": false
+   }
+  },
+  "11_render": {
+   "ok": true,
+   "refused_keys": [
+    "VideoQuality"
+   ],
+   "codecs": [
+    true,
+    {
+     "codecs": {
+      "AV1 10-bit - Intel": "AV1YUV420_10_INTEL",
+      "AV1 10-bit - NVIDIA": "AV1YUV420_10_NVIDIA",
+      "AV1 8-bit - Intel": "AV1YUV420_8_INTEL",
+      "AV1 8-bit - NVIDIA": "AV1YUV420_8_NVIDIA",
+      "H.264": "H264",
+      "H.265": "H265",
+      "YUV 422 10-bit": "APVYUV422_10"
+     }
+    }
+   ],
+   "job": {
+    "success": true,
+    "job_id": "f45ea169-6bf2-4891-ac22-65660810cef1",
+    "format_success": true,
+    "settings_success": true,
+    "before": {
+     "format_and_codec": {
+      "codec": "H264",
+      "format": "mp4"
+     },
+     "mode": 1,
+     "settings": {
+      "error": "GetRenderSettings unavailable"
+     },
+     "jobs": [],
+     "is_rendering": false,
+     "settings_readable": false,
+     "inherited_state": "unreadable: no GetRenderSettings / GetCurrentRenderPresetName in the scripting API. Whatever preset the Deliver page holds survives into this job for every key not explicitly passed. Pass from_preset to pin the base state."
+    },
+    "settings": {
+     "SelectAllFrames": true,
+     "TargetDir": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\_selftest\\probe\\render",
+     "CustomName": "probe_render",
+     "FormatWidth": 1080,
+     "FormatHeight": 1920,
+     "FrameRate": 30,
+     "ExportVideo": true,
+     "ExportAudio": true,
+     "AudioCodec": "aac",
+     "AudioSampleRate": 48000,
+     "AudioBitDepth": 16
+    },
+    "warnings": [
+     {
+      "code": "RENDER_PRESET_STATE_INHERITED",
+      "message": "This job inherits the Deliver page's current render state for every key not passed in settings, and that state is not readable from the scripting API. A previously loaded audio-only preset has been measured to survive an explicit ExportVideo:true and render an mp4 with no video stream, while the job readback reported IsExportVideo:true.",
+      "remediation": "Pass from_preset='<a video preset>' to pin the base state, and verify the rendered file has a codec_type=video stream before reporting it delivered \u2014 a long timeline that 'renders' in seconds is the tell."
+     }
+    ]
+   },
+   "status": {
+    "CompletionPercentage": 100,
+    "JobStatus": "Complete",
+    "TimeTakenToRenderInMs": 1735
+   },
+   "verify": [
+    true,
+    {
+     "job_id": "f45ea169-6bf2-4891-ac22-65660810cef1",
+     "status": {
+      "CompletionPercentage": 100,
+      "JobStatus": "Complete",
+      "TimeTakenToRenderInMs": 1735
+     },
+     "output_path": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\_selftest\\probe\\render\\probe_render.mp4",
+     "mark_range_frames": 120,
+     "timeline_item_extent_frames": 120,
+     "output_exists": true,
+     "output_size_bytes": 220463,
+     "output_probe": {
+      "streams": [
+       {
+        "codec_type": "video",
+        "codec_name": "h264"
+       },
+       {
+        "codec_type": "audio",
+        "codec_name": "aac"
+       },
+       {
+        "codec_type": "data",
+        "codec_name": null
+       }
+      ],
+      "duration_seconds": 4.010667
+     },
+     "expected_duration_seconds": 4.0,
+     "duration_ratio": 1.0027,
+     "warnings": [],
+     "verified": true
+    }
+   ],
+   "seconds": 3.2
+  },
+  "12_drp_import": {
+   "ok": true,
+   "export": [
+    true,
+    {
+     "success": true
+    }
+   ],
+   "imported": [
+    true,
+    {
+     "success": true
+    }
+   ],
+   "drp_exists": true
+  },
+  "13_delete_project": {
+   "ok": true,
+   "reload_original": [
+    true,
+    {
+     "success": true
+    }
+   ],
+   "zz-montage-probe-drp": [
+    true,
+    {
+     "success": true,
+     "delete_detail": {
+      "success": true,
+      "attempts": 1,
+      "leftover": null,
+      "detail": ""
+     },
+     "_versioning": {
+      "analysis_run_id": null,
+      "archived": false,
+      "skipped_reason": "not_a_timeline_mutation"
+     },
+     "operation_id": "op_7e5f50b2b931",
+     "security": {
+      "risk_level": "critical",
+      "risk_established": true,
+      "safe_mode": false,
+      "blocked": false
+     }
+    }
+   ],
+   "zz-montage-probe": [
+    true,
+    {
+     "success": true,
+     "delete_detail": {
+      "success": true,
+      "attempts": 1,
+      "leftover": null,
+      "detail": ""
+     },
+     "_versioning": {
+      "analysis_run_id": null,
+      "archived": false,
+      "skipped_reason": "not_a_timeline_mutation"
+     },
+     "operation_id": "op_64791aa81a10",
+     "security": {
+      "risk_level": "critical",
+      "risk_established": true,
+      "safe_mode": false,
+      "blocked": false
+     }
+    }
+   ],
+   "remaining_probe_projects": []
+  }
+ },
+ "resolve": "21.0.4.5",
+ "original_project": "New Project 1",
+ "finished": "2026-09-25 02:26:28"
+}

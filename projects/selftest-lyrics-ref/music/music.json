@@ -1,0 +1,325 @@
+{
+  "source": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\_selftest\\inputs\\music\\selftest_120bpm_vocal.wav",
+  "engine": "beat_this",
+  "tempo": 119.99,
+  "beat_interval": 0.5,
+  "track_duration": 30.0,
+  "section": {
+    "start": 7.9949,
+    "end": 23.9933,
+    "duration": 15.9984,
+    "bars": 8,
+    "why": "8 bars from 7.99s, drop at 8.00s into the section (build into drop)",
+    "fade_out": 1.0
+  },
+  "beats": [
+    0.0,
+    0.5007,
+    1.0014,
+    1.5006,
+    2.0013,
+    2.5005,
+    3.0012,
+    3.5004,
+    4.0011,
+    4.5003,
+    5.001,
+    5.5002,
+    6.0009,
+    6.5016,
+    7.0008,
+    7.5015,
+    8.0007,
+    8.5014,
+    9.0007,
+    9.5115,
+    10.0006,
+    10.5012,
+    11.0005,
+    11.5012,
+    12.0004,
+    12.5011,
+    13.0046,
+    13.501,
+    14.0017,
+    14.5009,
+    15.0016,
+    15.5051
+  ],
+  "downbeats": [
+    0.0,
+    2.0013,
+    4.0011,
+    6.0009,
+    8.0007,
+    10.0006,
+    12.0004,
+    14.0017
+  ],
+  "energy_beat": [
+    -29.6,
+    -28.9,
+    -29.3,
+    -29.2,
+    -29.6,
+    -28.9,
+    -29.3,
+    -29.2,
+    -29.6,
+    -28.9,
+    -29.2,
+    -28.8,
+    -28.5,
+    -27.0,
+    -26.0,
+    -24.4,
+    -20.5,
+    -21.5,
+    -19.7,
+    -20.6,
+    -19.6,
+    -21.5,
+    -19.7,
+    -19.4,
+    -19.6,
+    -20.1,
+    -21.8,
+    -22.2,
+    -20.5,
+    -21.6,
+    -21.8,
+    -22.0
+  ],
+  "accents": [
+    {
+      "t": 10.535,
+      "s": 0.881
+    },
+    {
+      "t": 12.531,
+      "s": 1.0
+    },
+    {
+      "t": 13.53,
+      "s": 0.997
+    },
+    {
+      "t": 14.528,
+      "s": 0.954
+    },
+    {
+      "t": 15.527,
+      "s": 0.917
+    }
+  ],
+  "drop": 8.0011,
+  "sections": [
+    {
+      "t0": 0.0,
+      "t1": 8.001,
+      "bars": 8,
+      "energy": -28.9,
+      "level": "mid",
+      "label": "intro"
+    },
+    {
+      "t0": 8.001,
+      "t1": 15.998,
+      "bars": 7,
+      "energy": -21.0,
+      "level": "high",
+      "label": "drop"
+    }
+  ],
+  "full_sections": [
+    {
+      "t0": 0.0015,
+      "t1": 15.9956,
+      "bars": 8,
+      "energy": -28.9,
+      "level": "mid",
+      "label": "intro"
+    },
+    {
+      "t0": 15.9956,
+      "t1": 29.998399999999993,
+      "bars": 7,
+      "energy": -21.0,
+      "level": "high",
+      "label": "drop"
+    }
+  ],
+  "full_drop": 15.996,
+  "audiomap": {
+    "key_moments": [
+      {
+        "t": 30,
+        "kind": "DROP",
+        "delta": -0.63
+      },
+      {
+        "t": 16,
+        "kind": "SURGE",
+        "delta": 0.51
+      },
+      {
+        "t": 28,
+        "kind": "DROP",
+        "delta": -0.24
+      },
+      {
+        "t": 29,
+        "kind": "SURGE",
+        "delta": 0.24
+      },
+      {
+        "t": 18,
+        "kind": "SURGE",
+        "delta": 0.14
+      },
+      {
+        "t": 19,
+        "kind": "DROP",
+        "delta": -0.14
+      }
+    ],
+    "energy_phases": [
+      {
+        "start": 0.0,
+        "end": 15.0,
+        "level": "LOW",
+        "energy": 0.39,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 28,
+        "onsetRate": 1.9,
+        "rolls": [],
+        "hardStops": [],
+        "density": "dense"
+      },
+      {
+        "start": 15.0,
+        "end": 16.0,
+        "level": "MEDIUM",
+        "energy": 0.44,
+        "feel": {
+          "character": "full",
+          "bands": [
+            "low_mid",
+            "sub",
+            "bass",
+            "air"
+          ]
+        },
+        "onsets": 0,
+        "onsetRate": 0.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 16.0,
+        "end": 28.0,
+        "level": "HIGH",
+        "energy": 0.91,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 50,
+        "onsetRate": 4.2,
+        "rolls": [
+          {
+            "start": 16.254,
+            "end": 29.745,
+            "kind": "sustained-fill",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [],
+        "density": "dense"
+      },
+      {
+        "start": 28.0,
+        "end": 29.0,
+        "level": "MEDIUM",
+        "energy": 0.62,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "bass",
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [
+          {
+            "start": 16.254,
+            "end": 29.745,
+            "kind": "sustained-fill",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 29.0,
+        "end": 30.0,
+        "level": "HIGH",
+        "energy": 0.86,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "bass",
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [
+          {
+            "start": 16.254,
+            "end": 29.745,
+            "kind": "sustained-fill",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [
+          30
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 30.0,
+        "end": 30.0,
+        "level": "LOW",
+        "energy": 0.23,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "bass",
+            "sub"
+          ]
+        },
+        "onsets": 0,
+        "onsetRate": 0.0,
+        "rolls": [],
+        "hardStops": [
+          30
+        ],
+        "density": "sparse"
+      }
+    ],
+    "bpm": 60.1
+  }
+}

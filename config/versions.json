@@ -1,0 +1,41 @@
+{
+  "hyperframes": "0.8.69",
+  "resolve": "21.0.4.5 (free, pinned; never update)",
+  "davinci_resolve_mcp": "4.8.20 (commit 6337d8c, self-update disabled)",
+  "whisperx": "3.8.6",
+  "torch": "2.8.0+cu128",
+  "torchaudio": "2.8.0+cu128",
+  "uv": "0.12.18",
+  "whisperx_env": {
+    "python": "3.11.9",
+    "whisperx": "3.8.6",
+    "torch": "2.8.0+cu128",
+    "torchaudio": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.2"
+  },
+  "montage_env": {
+    "python": "3.11.9",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "torchaudio": "2.8.0+cu128",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scipy": "1.17.1",
+    "numpy": "2.4.6",
+    "opencv-python": "5.0.0.93",
+    "scenedetect": "0.7.1",
+    "demucs": "4.1.0",
+    "beat-this": "1.1.0",
+    "open_clip_torch": "3.3.0",
+    "transformers": "5.17.0",
+    "timm": "1.0.30",
+    "kornia": "0.8.3",
+    "einops": "0.8.2",
+    "huggingface-hub": "1.33.0",
+    "matting": "RVM mobilenetv3 (torch.hub PeterL1n/RobustVideoMatting, GPU-verified) + hyperframes remove-background (u2net_human_seg); BiRefNet on demand via transformers; SAM 2 not installed (no clean Windows wheel)",
+    "embeddings": "open_clip ViT-B-16-SigLIP webli (GPU-verified)"
+  },
+  "resolve_capabilities": "config/montage/capabilities.json (probed 2026-09-25)"
+}

@@ -1,0 +1,48 @@
+{
+  "job": "selftest-montage",
+  "kind": "montage",
+  "stage": "M9",
+  "created": "2026-09-25T01:43:20",
+  "inputs": {
+    "footage": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage",
+    "music": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\_selftest\\inputs\\music\\selftest_120bpm.wav",
+    "reference": null,
+    "brief": "synthetic self-test: energetic, colourful",
+    "content": "hook=Colour test drop"
+  },
+  "options": {
+    "format": "reel",
+    "length": null,
+    "section": null,
+    "fps": null,
+    "text": "minimal",
+    "order": "story",
+    "variants": 1,
+    "review": false,
+    "ig_sound": false
+  },
+  "fps": "30",
+  "resolution": null,
+  "plan_version": 2,
+  "resolve": {
+    "project": "selftest-montage",
+    "timelines": [
+      "selftest-montage — montage v1",
+      "selftest-montage — montage v2"
+    ]
+  },
+  "done": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9"
+  ],
+  "updated": "2026-09-25T02:40:26",
+  "plan_reviewed": 2,
+  "visual_qa": 2
+}

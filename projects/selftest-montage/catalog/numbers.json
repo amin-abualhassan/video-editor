@@ -1,0 +1,827 @@
+{
+  "shots": [
+    {
+      "id": "c01s1",
+      "file_id": "534c251c145c5b1d832b",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c01_red_pan_left.mp4",
+      "name": "c01_red_pan_left.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-10T09:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.0,
+      "dur": 5.0,
+      "sharp": 0.1,
+      "coarse": 0.1,
+      "p99": 33.0,
+      "flat": true,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "bright": 0.077,
+      "mean_rgb": [
+        54,
+        6,
+        0
+      ],
+      "dominant": [
+        "#3d0000",
+        "#2f0a00",
+        "#370600"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.0,
+        "shake": 0.0,
+        "div": -0.0
+      },
+      "subject_cx": 0.525,
+      "subject_cy": 0.547,
+      "subject_move": 0.099,
+      "tags": {
+        "subject": "dark red radial gradient glow",
+        "place": null,
+        "size": "wide",
+        "tod": "night",
+        "light": "very dark, faint red glow, no highlights",
+        "mood": "moody",
+        "colors": [
+          "deep red",
+          "black"
+        ],
+        "hero": 2,
+        "best": [
+          0.5,
+          4.5
+        ],
+        "flags": [],
+        "subject_x": 0.525
+      },
+      "reject": null
+    },
+    {
+      "id": "c02s1",
+      "file_id": "9fef232bde1dcd8610b8",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c02_orange_push.mp4",
+      "name": "c02_orange_push.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-10T10:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.0,
+      "dur": 5.0,
+      "sharp": 290.1,
+      "coarse": 666.0,
+      "p99": 165.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0017,
+      "bright": 0.329,
+      "mean_rgb": [
+        137,
+        68,
+        22
+      ],
+      "dominant": [
+        "#08581d",
+        "#f30418",
+        "#fa9701"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.018,
+        "shake": 0.003,
+        "div": 0.012
+      },
+      "subject_cx": 0.482,
+      "subject_cy": 0.445,
+      "subject_move": 0.059,
+      "tags": {
+        "subject": "vertical rainbow colour bars",
+        "place": null,
+        "size": "wide",
+        "tod": "day",
+        "light": "flat saturated bars, no shading",
+        "mood": "energetic",
+        "colors": [
+          "red",
+          "orange",
+          "green"
+        ],
+        "hero": 3,
+        "best": [
+          0.3,
+          4.7
+        ],
+        "flags": [],
+        "subject_x": 0.482
+      },
+      "reject": null
+    },
+    {
+      "id": "c03s1",
+      "file_id": "cffa5c5262024e235adc",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c03_yellow_tilt_up.mp4",
+      "name": "c03_yellow_tilt_up.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-10T11:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 6.0,
+      "dur": 6.0,
+      "sharp": 3720.6,
+      "coarse": 1102.0,
+      "p99": 211.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.2132,
+      "bright": 0.489,
+      "mean_rgb": [
+        142,
+        140,
+        0
+      ],
+      "dominant": [
+        "#bbb900",
+        "#a4a200",
+        "#060400"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.018,
+        "shake": 0.018,
+        "div": -0.004
+      },
+      "subject_cx": 0.576,
+      "subject_cy": 0.413,
+      "subject_move": 0.006,
+      "tags": {
+        "subject": "yellow diagonal sawtooth stripes",
+        "place": null,
+        "size": "wide",
+        "tod": "day",
+        "light": "high-contrast flat yellow on black",
+        "mood": "energetic",
+        "colors": [
+          "yellow",
+          "black"
+        ],
+        "hero": 4,
+        "best": [
+          0.5,
+          5.5
+        ],
+        "flags": [],
+        "subject_x": 0.576
+      },
+      "reject": null
+    },
+    {
+      "id": "c04s1",
+      "file_id": "4e3f0a3fccc45db0499a",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c04_green_static.mp4",
+      "name": "c04_green_static.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-10T12:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.0,
+      "dur": 5.0,
+      "sharp": 449.8,
+      "coarse": 648.2,
+      "p99": 190.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "bright": 0.467,
+      "mean_rgb": [
+        99,
+        124,
+        143
+      ],
+      "dominant": [
+        "#3675bd",
+        "#ce8b7b",
+        "#1b7b35"
+      ],
+      "motion": {
+        "type": "push",
+        "dir": "in",
+        "speed": 0.002,
+        "shake": 0.002,
+        "div": 0.069
+      },
+      "subject_cx": 0.523,
+      "subject_cy": 0.544,
+      "subject_move": 0.039,
+      "tags": {
+        "subject": "blue-green Mandelbrot fractal zoom",
+        "place": null,
+        "size": "medium",
+        "tod": "golden",
+        "light": "smooth gradient glow, no directional light",
+        "mood": "epic",
+        "colors": [
+          "peach",
+          "aqua blue",
+          "green"
+        ],
+        "hero": 5,
+        "best": [
+          2.0,
+          5.0
+        ],
+        "flags": [
+          "opener",
+          "grid-friendly",
+          "behind-subject-friendly"
+        ],
+        "subject_x": 0.523
+      },
+      "reject": null
+    },
+    {
+      "id": "c05s1",
+      "file_id": "8ba351baea46a61e470c",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c05_cyan_pan_right.mp4",
+      "name": "c05_cyan_pan_right.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-11T13:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.0,
+      "dur": 5.0,
+      "sharp": 4736.4,
+      "coarse": 2791.1,
+      "p99": 96.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.205,
+      "bright": 0.109,
+      "mean_rgb": [
+        7,
+        35,
+        41
+      ],
+      "dominant": [
+        "#010a0f",
+        "#072c33",
+        "#115258"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "left",
+        "speed": 0.208,
+        "shake": 0.018,
+        "div": 0.001
+      },
+      "subject_cx": 0.467,
+      "subject_cy": 0.491,
+      "subject_move": 0.026,
+      "tags": {
+        "subject": "dark teal grainy noise texture",
+        "place": null,
+        "size": "wide",
+        "tod": "blue",
+        "light": "low, grainy, cool cast",
+        "mood": "moody",
+        "colors": [
+          "teal",
+          "black"
+        ],
+        "hero": 2,
+        "best": [
+          0.5,
+          4.5
+        ],
+        "flags": [
+          "motion-left"
+        ],
+        "subject_x": 0.467
+      },
+      "reject": null
+    },
+    {
+      "id": "c06s1",
+      "file_id": "68ca93de4cb891868cc8",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c06_blue_walk.mp4",
+      "name": "c06_blue_walk.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-11T14:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 6.0,
+      "dur": 6.0,
+      "sharp": 173.8,
+      "coarse": 314.9,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0086,
+      "clip_lo": 0.0054,
+      "bright": 0.469,
+      "mean_rgb": [
+        128,
+        115,
+        118
+      ],
+      "dominant": [
+        "#0a5e38",
+        "#d1a08f",
+        "#f441da"
+      ],
+      "motion": {
+        "type": "push",
+        "dir": "in",
+        "speed": 0.0,
+        "shake": 0.0,
+        "div": 0.137
+      },
+      "subject_cx": 0.523,
+      "subject_cy": 0.74,
+      "subject_move": 0.126,
+      "tags": {
+        "subject": "colour bars over greyscale gradient strip",
+        "place": null,
+        "size": "wide",
+        "tod": "day",
+        "light": "flat saturated bars fading to grey",
+        "mood": "playful",
+        "colors": [
+          "coral",
+          "magenta",
+          "grey"
+        ],
+        "hero": 3,
+        "best": [
+          0.5,
+          5.5
+        ],
+        "flags": [],
+        "subject_x": 0.523
+      },
+      "reject": null
+    },
+    {
+      "id": "c07s1",
+      "file_id": "14bf3e882df99013f0e7",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c07_purple_60fps.mp4",
+      "name": "c07_purple_60fps.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 60.0,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-11T15:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.0,
+      "dur": 4.0,
+      "sharp": 45.9,
+      "coarse": 99.9,
+      "p99": 101.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0442,
+      "bright": 0.198,
+      "mean_rgb": [
+        75,
+        24,
+        116
+      ],
+      "dominant": [
+        "#5f2700",
+        "#0111e5",
+        "#960de5"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.0,
+        "shake": 0.0,
+        "div": 0.0
+      },
+      "subject_cx": 0.611,
+      "subject_cy": 0.501,
+      "subject_move": 0.184,
+      "tags": {
+        "subject": "purple-blue bars with glowing red digit",
+        "place": null,
+        "size": "medium",
+        "tod": "blue",
+        "light": "dim, cool bars with a bright accent digit",
+        "mood": "moody",
+        "colors": [
+          "indigo",
+          "purple",
+          "brown"
+        ],
+        "hero": 4,
+        "best": [
+          2.0,
+          4.0
+        ],
+        "flags": [],
+        "subject_x": 0.611
+      },
+      "reject": null
+    },
+    {
+      "id": "c08s1",
+      "file_id": "7d0b22e37fc09c89f77c",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c08_magenta_hdr.mp4",
+      "name": "c08_magenta_hdr.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": "HLG",
+      "vfr": false,
+      "created": "2026-09-11T16:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.0,
+      "dur": 5.0,
+      "sharp": 1.1,
+      "coarse": 1.2,
+      "p99": 90.0,
+      "flat": true,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "bright": 0.211,
+      "mean_rgb": [
+        140,
+        0,
+        102
+      ],
+      "dominant": [
+        "#2d004a",
+        "#ee0079",
+        "#8c0073"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.0,
+        "shake": 0.0,
+        "div": -0.0
+      },
+      "subject_cx": 0.51,
+      "subject_cy": 0.498,
+      "subject_move": 0.056,
+      "tags": {
+        "subject": "pink and purple radial gradient bloom",
+        "place": null,
+        "size": "medium",
+        "tod": "night",
+        "light": "soft radial glow, dark surround",
+        "mood": "romantic",
+        "colors": [
+          "magenta",
+          "deep purple"
+        ],
+        "hero": 4,
+        "best": [
+          1.0,
+          4.0
+        ],
+        "flags": [
+          "grid-friendly",
+          "behind-subject-friendly"
+        ],
+        "subject_x": 0.51
+      },
+      "reject": null
+    },
+    {
+      "id": "c09s1",
+      "file_id": "67dfdcc9779fce596300",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c09_white_night.mp4",
+      "name": "c09_white_night.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-12T17:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.0,
+      "dur": 5.0,
+      "sharp": 501.5,
+      "coarse": 225.4,
+      "p99": 63.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.9407,
+      "bright": 0.024,
+      "mean_rgb": [
+        5,
+        4,
+        16
+      ],
+      "dominant": [
+        "#04030f",
+        "#161620",
+        "#2e2e35"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.0,
+        "shake": 0.0,
+        "div": 0.0
+      },
+      "subject_cx": 0.49,
+      "subject_cy": 0.422,
+      "subject_move": 0.034,
+      "tags": {
+        "subject": "near-black grainy night noise",
+        "place": null,
+        "size": "wide",
+        "tod": "night",
+        "light": "near-black, faint grain only",
+        "mood": "calm",
+        "colors": [
+          "black",
+          "navy"
+        ],
+        "hero": 2,
+        "best": [
+          0.5,
+          4.5
+        ],
+        "flags": [
+          "closer"
+        ],
+        "subject_x": 0.49
+      },
+      "reject": null
+    },
+    {
+      "id": "c10s1",
+      "file_id": "fd331ac9478fd86861b1",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c10_teal_tilt_down.mp4",
+      "name": "c10_teal_tilt_down.mp4",
+      "kind": "video",
+      "orientation": "portrait",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-12T18:15:00.000000Z",
+      "gps": null,
+      "src_w": 1080,
+      "src_h": 1920,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.0,
+      "dur": 5.0,
+      "sharp": 5.1,
+      "coarse": 16.8,
+      "p99": 108.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "bright": 0.239,
+      "mean_rgb": [
+        83,
+        37,
+        122
+      ],
+      "dominant": [
+        "#1a360a",
+        "#8829e4",
+        "#501889"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.008,
+        "shake": 0.017,
+        "div": -0.023
+      },
+      "subject_cx": 0.632,
+      "subject_cy": 0.582,
+      "subject_move": 0.014,
+      "tags": {
+        "subject": "green-to-purple-to-maroon gradient bands",
+        "place": null,
+        "size": "wide",
+        "tod": "night",
+        "light": "flat vertical gradient bands",
+        "mood": "moody",
+        "colors": [
+          "green",
+          "purple",
+          "maroon"
+        ],
+        "hero": 3,
+        "best": [
+          0.5,
+          4.5
+        ],
+        "flags": [],
+        "subject_x": 0.632
+      },
+      "reject": null
+    },
+    {
+      "id": "c11s1",
+      "file_id": "8ff5f1d2cc383545ee65",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c11_land_gold_pan.mp4",
+      "name": "c11_land_gold_pan.mp4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-12T19:15:00.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 6.0,
+      "dur": 6.0,
+      "sharp": 1.6,
+      "coarse": 3.0,
+      "p99": 155.0,
+      "flat": true,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "bright": 0.39,
+      "mean_rgb": [
+        142,
+        96,
+        0
+      ],
+      "dominant": [
+        "#875b00",
+        "#b47b00",
+        "#563900"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.0,
+        "shake": 0.0,
+        "div": 0.0
+      },
+      "subject_cx": 0.406,
+      "subject_cy": 0.337,
+      "subject_move": 0.259,
+      "tags": {
+        "subject": "warm gold radial gradient",
+        "place": null,
+        "size": "wide",
+        "tod": "golden",
+        "light": "warm even glow, no shadow detail",
+        "mood": "cosy",
+        "colors": [
+          "gold",
+          "amber"
+        ],
+        "hero": 4,
+        "best": [
+          0.5,
+          5.5
+        ],
+        "flags": [],
+        "subject_x": 0.406
+      },
+      "reject": null
+    },
+    {
+      "id": "c12s1",
+      "file_id": "4aad23eb5cc241b6a970",
+      "file": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage/c12_land_grey_static.mp4",
+      "name": "c12_land_grey_static.mp4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 30.0,
+      "hfr": false,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-12T20:15:00.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.0,
+      "dur": 5.0,
+      "sharp": 480.7,
+      "coarse": 1013.5,
+      "p99": 225.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "bright": 0.506,
+      "mean_rgb": [
+        137,
+        125,
+        126
+      ],
+      "dominant": [
+        "#aac1aa",
+        "#89475c",
+        "#19183e"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.0,
+        "shake": 0.001,
+        "div": -0.004
+      },
+      "subject_cx": 0.486,
+      "subject_cy": 0.438,
+      "subject_move": 0.053,
+      "tags": {
+        "subject": "pastel colour bars with moving pink rectangle",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "bright flat pastel panels",
+        "mood": "playful",
+        "colors": [
+          "mint",
+          "cream",
+          "mauve"
+        ],
+        "hero": 3,
+        "best": [
+          0.5,
+          4.5
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.486
+      },
+      "reject": null
+    }
+  ]
+}

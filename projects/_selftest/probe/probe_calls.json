@@ -1,0 +1,675 @@
+[
+ {
+  "tool": "resolve_control",
+  "action": "get_version",
+  "params": "",
+  "ms": 275
+ },
+ {
+  "tool": "project_manager",
+  "action": "get_current",
+  "params": "",
+  "ms": 108
+ },
+ {
+  "tool": "project_manager",
+  "action": "save",
+  "params": "",
+  "ms": 86
+ },
+ {
+  "tool": "project_manager",
+  "action": "list",
+  "params": "",
+  "ms": 151
+ },
+ {
+  "tool": "project_manager",
+  "action": "create",
+  "params": "{\"name\": \"zz-montage-probe\"}",
+  "ms": 456
+ },
+ {
+  "tool": "project_manager",
+  "action": "get_current",
+  "params": "",
+  "ms": 125
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineInputResMismatchBehavior\"}",
+  "ms": 173
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineResolutionWidth\", \"value\": \"1080\"}",
+  "ms": 141
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineResolutionWidth\"}",
+  "ms": 70
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineResolutionHeight\", \"value\": \"1920\"}",
+  "ms": 131
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineResolutionHeight\"}",
+  "ms": 186
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineFrameRate\", \"value\": \"30\"}",
+  "ms": 109
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineFrameRate\"}",
+  "ms": 123
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelinePlaybackFrameRate\", \"value\": \"30\"}",
+  "ms": 157,
+  "error": "success:false"
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelinePlaybackFrameRate\"}",
+  "ms": 156
+ },
+ {
+  "tool": "media_pool",
+  "action": "safe_import_media",
+  "params": "{\"paths\": [\"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\probe_a_30p.mp4\", \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\probe_b_30p.mp4\", \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\probe_c_60p.mp4\", \"C:\\\\Users\\\\Vector\\\\Movie...",
+  "ms": 1365
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"37374f25-95c7-4cac-9089-45311722ee63\", \"key\": \"FPS\"}",
+  "ms": 312
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"c8226789-d1d7-4f65-ab11-8435e134c9bf\", \"key\": \"FPS\"}",
+  "ms": 218
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"5d8917a9-8719-44ad-b8b2-3e40ac6a1ffa\", \"key\": \"FPS\"}",
+  "ms": 203
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"b61cc57a-73a2-45ac-827f-eec1d4b6ef22\", \"key\": \"FPS\"}",
+  "ms": 235
+ },
+ {
+  "tool": "media_pool",
+  "action": "create_timeline_from_clips",
+  "params": "{\"name\": \"zz probe tl\", \"if_exists\": \"fail\", \"clip_infos\": [{\"clip_id\": \"37374f25-95c7-4cac-9089-45311722ee63\", \"start_frame\": 0, \"end_frame\": 60, \"record_frame\": 0, \"track_index\": 1}, {\"clip_id\": \"c8226789-d1d7-4f65-ab11-8435e134c9bf\", \"start_frame\": 30, \"end_frame\": 90, \"record_frame\": 60, \"track_...",
+  "ms": 1113
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz probe tl\"}",
+  "ms": 471
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 281
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 1407
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"audio\", \"options\": {\"audioType\": \"stereo\"}}",
+  "ms": 423
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"c8226789-d1d7-4f65-ab11-8435e134c9bf\", \"start_frame\": 0, \"end_frame\": 30, \"record_frame\": 45, \"record_frame_mode\": \"relative\", \"track_index\": 2, \"media_type\": 1}]}",
+  "ms": 927
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"b61cc57a-73a2-45ac-827f-eec1d4b6ef22\", \"start_frame\": 0, \"end_frame\": 90, \"record_frame\": 15, \"record_frame_mode\": \"relative\", \"track_index\": 2, \"media_type\": 2}]}",
+  "ms": 781
+ },
+ {
+  "tool": "timeline",
+  "action": "probe_timeline_structure",
+  "params": "{\"track_types\": [\"video\", \"audio\"]}",
+  "ms": 1734
+ },
+ {
+  "tool": "timeline",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineResolutionWidth\"}",
+  "ms": 219
+ },
+ {
+  "tool": "timeline",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineResolutionHeight\"}",
+  "ms": 332
+ },
+ {
+  "tool": "timeline",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineFrameRate\"}",
+  "ms": 362
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz probe tl\"}",
+  "ms": 438
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 246
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0, \"ZoomX\": 1.35, \"ZoomY\": 1.35, \"Pan\": 120.0, \"Tilt\": -80.0}",
+  "ms": 579
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_crop",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0, \"CropLeft\": 20.0, \"CropRight\": 20.0}",
+  "ms": 485
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_composite",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0, \"Opacity\": 70.0, \"CompositeMode\": 6}",
+  "ms": 400
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0}",
+  "ms": 518
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_crop",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0}",
+  "ms": 295
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_composite",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0}",
+  "ms": 186
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"5d8917a9-8719-44ad-b8b2-3e40ac6a1ffa\", \"key\": \"FPS\"}",
+  "ms": 363
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "set_clip_property",
+  "params": "{\"clip_id\": \"5d8917a9-8719-44ad-b8b2-3e40ac6a1ffa\", \"key\": \"FPS\", \"value\": \"30\"}",
+  "ms": 389
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"5d8917a9-8719-44ad-b8b2-3e40ac6a1ffa\", \"key\": \"FPS\"}",
+  "ms": 295
+ },
+ {
+  "tool": "timeline_item",
+  "action": "add_transition",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0, \"options\": {\"TransitionType\": \"Cross Dissolve\", \"Duration\": 10}}",
+  "ms": 422,
+  "error": "Unknown transition options: Duration, TransitionType"
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz probe tl\"}",
+  "ms": 449
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 330
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz probe tl\"}",
+  "ms": 438
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 235
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_audio",
+  "params": "{\"track_type\": \"audio\", \"track_index\": 2, \"item_index\": 0, \"Volume\": -6.0}",
+  "ms": 499
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_audio",
+  "params": "{\"track_type\": \"audio\", \"track_index\": 2, \"item_index\": 0}",
+  "ms": 407
+ },
+ {
+  "tool": "timeline_item",
+  "action": "set_fades",
+  "params": "{\"track_type\": \"audio\", \"track_index\": 2, \"item_index\": 0, \"options\": {\"FadeIn\": 5, \"FadeOut\": 5}}",
+  "ms": 403,
+  "error": "SetFades requires DaVinci Resolve 21.1+"
+ },
+ {
+  "tool": "timeline",
+  "action": "safe_set_audio_properties",
+  "params": "{\"properties\": {\"Volume\": -6.0}, \"track_type\": \"audio\", \"track_index\": 1, \"item_index\": 0}",
+  "ms": 393,
+  "error": "success:false"
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz probe tl\"}",
+  "ms": 484
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 180
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "add",
+  "params": "{\"frame\": 30, \"color\": \"Blue\", \"name\": \"section\", \"note\": \"probe\", \"duration\": 1}",
+  "ms": 529
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "add",
+  "params": "{\"frame\": 50, \"color\": \"Red\", \"name\": \"degraded\", \"note\": \"probe\", \"duration\": 1}",
+  "ms": 534
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "get_all",
+  "params": "",
+  "ms": 208
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz probe tl\"}",
+  "ms": 467
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 421
+ },
+ {
+  "tool": "lut",
+  "action": "install",
+  "params": "{\"name\": \"zz_probe_identity.cube\", \"source\": \"LUT_3D_SIZE 2\\n0 0 0\\n1 0 0\\n0 1 0\\n1 1 0\\n0 0 1\\n1 0 1\\n0 1 1\\n1 1 1\\n\", \"overwrite\": true}",
+  "ms": 186
+ },
+ {
+  "tool": "project_settings",
+  "action": "refresh_luts",
+  "params": "",
+  "ms": 331
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0, \"source\": \"item\", \"node_index\": 1, \"lut_path\": \"MCP/zz_probe_identity.cube\"}",
+  "ms": 592
+ },
+ {
+  "tool": "graph",
+  "action": "get_lut",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0, \"source\": \"item\", \"node_index\": 1}",
+  "ms": 327
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 1, \"source\": \"item\", \"node_index\": 1, \"lut_path\": \"MCP/zz_probe_identity.cube\"}",
+  "ms": 504
+ },
+ {
+  "tool": "graph",
+  "action": "get_lut",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 1, \"source\": \"item\", \"node_index\": 1}",
+  "ms": 372
+ },
+ {
+  "tool": "lut",
+  "action": "remove",
+  "params": "{\"name\": \"zz_probe_identity.cube\"}",
+  "ms": 234
+ },
+ {
+  "tool": "media_pool",
+  "action": "import_timeline",
+  "params": "{\"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\probe_import.fcpxml\", \"options\": {\"timelineName\": \"zz fcpxml import\", \"importSourceClips\": true}}",
+  "ms": 706
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz fcpxml import\"}",
+  "ms": 502
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 246
+ },
+ {
+  "tool": "timeline",
+  "action": "probe_timeline_structure",
+  "params": "{\"track_types\": [\"video\", \"audio\"]}",
+  "ms": 1439
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0}",
+  "ms": 485
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_composite",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 2}",
+  "ms": 279
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "get_all",
+  "params": "",
+  "ms": 184
+ },
+ {
+  "tool": "timeline",
+  "action": "export_timeline_checked",
+  "params": "{\"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\roundtrip_fcpxml.fcpxml\", \"format\": \"FCPXML_1_10\", \"require_temp_path\": false}",
+  "ms": 409,
+  "error": "success:false"
+ },
+ {
+  "tool": "media_pool",
+  "action": "import_timeline",
+  "params": "{\"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\probe_import.otio\", \"options\": {\"timelineName\": \"zz otio import\", \"importSourceClips\": true}}",
+  "ms": 801
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz otio import\"}",
+  "ms": 518
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 235
+ },
+ {
+  "tool": "timeline",
+  "action": "probe_timeline_structure",
+  "params": "{\"track_types\": [\"video\", \"audio\"]}",
+  "ms": 898
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_transform",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0}",
+  "ms": 455
+ },
+ {
+  "tool": "timeline_item",
+  "action": "get_composite",
+  "params": "{\"track_type\": \"video\", \"track_index\": 1, \"item_index\": 2}",
+  "ms": 363
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "get_all",
+  "params": "",
+  "ms": 341
+ },
+ {
+  "tool": "timeline",
+  "action": "export_timeline_checked",
+  "params": "{\"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\roundtrip_otio.fcpxml\", \"format\": \"FCPXML_1_10\", \"require_temp_path\": false}",
+  "ms": 332,
+  "error": "success:false"
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"zz probe tl\"}",
+  "ms": 545
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 425
+ },
+ {
+  "tool": "render",
+  "action": "get_codecs",
+  "params": "{\"format\": \"mp4\"}",
+  "ms": 279
+ },
+ {
+  "tool": "render",
+  "action": "set_format_and_codec",
+  "params": "{\"format\": \"mp4\", \"codec\": \"H264\"}",
+  "ms": 596
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"SelectAllFrames\": true}}",
+  "ms": 377
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"TargetDir\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\render\"}}",
+  "ms": 202
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"CustomName\": \"probe_render\"}}",
+  "ms": 329
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"FormatWidth\": 1080}}",
+  "ms": 358
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"FormatHeight\": 1920}}",
+  "ms": 329
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"FrameRate\": 30}}",
+  "ms": 296
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"VideoQuality\": 20000}}",
+  "ms": 253,
+  "error": "success:false"
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"ExportVideo\": true}}",
+  "ms": 374
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"ExportAudio\": true}}",
+  "ms": 327
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"AudioCodec\": \"aac\"}}",
+  "ms": 248
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"AudioSampleRate\": 48000}}",
+  "ms": 358
+ },
+ {
+  "tool": "render",
+  "action": "set_settings",
+  "params": "{\"settings\": {\"AudioBitDepth\": 16}}",
+  "ms": 304
+ },
+ {
+  "tool": "render",
+  "action": "prepare_render_job",
+  "params": "{\"target_dir\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\render\", \"settings\": {\"SelectAllFrames\": true, \"TargetDir\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\render\", \"CustomName\": \"probe_render\", \"FormatWidth\": 1080, \"FormatHeight\": 1920, \"Fr...",
+  "ms": 571
+ },
+ {
+  "tool": "render",
+  "action": "start",
+  "params": "{\"job_ids\": [\"f45ea169-6bf2-4891-ac22-65660810cef1\"]}",
+  "ms": 452
+ },
+ {
+  "tool": "render",
+  "action": "is_rendering",
+  "params": "",
+  "ms": 274
+ },
+ {
+  "tool": "render",
+  "action": "get_job_status",
+  "params": "{\"job_id\": \"f45ea169-6bf2-4891-ac22-65660810cef1\"}",
+  "ms": 343
+ },
+ {
+  "tool": "render",
+  "action": "verify_output",
+  "params": "{\"job_id\": \"f45ea169-6bf2-4891-ac22-65660810cef1\", \"expected_frames\": 120}",
+  "ms": 566
+ },
+ {
+  "tool": "render",
+  "action": "delete_job",
+  "params": "{\"job_id\": \"f45ea169-6bf2-4891-ac22-65660810cef1\"}",
+  "ms": 312
+ },
+ {
+  "tool": "project_manager",
+  "action": "save",
+  "params": "",
+  "ms": 361
+ },
+ {
+  "tool": "project_manager",
+  "action": "export_project",
+  "params": "{\"name\": \"zz-montage-probe\", \"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\zz-montage-probe.drp\"}",
+  "ms": 449
+ },
+ {
+  "tool": "project_manager",
+  "action": "import_project",
+  "params": "{\"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\_selftest\\\\probe\\\\zz-montage-probe.drp\", \"name\": \"zz-montage-probe-drp\"}",
+  "ms": 1492
+ },
+ {
+  "tool": "project_manager",
+  "action": "save",
+  "params": "",
+  "ms": 299
+ },
+ {
+  "tool": "project_manager",
+  "action": "load",
+  "params": "{\"name\": \"New Project 1\"}",
+  "ms": 862
+ },
+ {
+  "tool": "project_manager",
+  "action": "delete",
+  "params": "{\"name\": \"zz-montage-probe-drp\", \"close_current\": true}",
+  "ms": 232
+ },
+ {
+  "tool": "project_manager",
+  "action": "delete",
+  "params": "{\"name\": \"zz-montage-probe\", \"close_current\": true}",
+  "ms": 236
+ },
+ {
+  "tool": "project_manager",
+  "action": "list",
+  "params": "",
+  "ms": 186
+ }
+]

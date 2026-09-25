@@ -1,0 +1,35 @@
+{
+  "duration": 24.0,
+  "fps": 30.0,
+  "cuts": 11,
+  "shot_len_s": {
+    "median": 2.0,
+    "p25": 1.65,
+    "p75": 2.0
+  },
+  "beat_alignment": {
+    "tempo": 120.0,
+    "cuts_on_beat": 0.82,
+    "cuts_on_downbeat": 0.73,
+    "mean_offset_frames": -0.16,
+    "median_beats_per_shot": 4.0
+  },
+  "flashes": 1,
+  "lab_mean": [
+    97.6,
+    144.9,
+    135.6
+  ],
+  "lab_std": [
+    59.7,
+    36.3,
+    42.7
+  ],
+  "static_ui_fraction": 0.0,
+  "screen_recording_hint": false,
+  "sheets": [
+    "C:/Users/Vector/Movies/video-editor/projects/selftest-lyrics-ref/reference/sheets/ref_01.jpg",
+    "C:/Users/Vector/Movies/video-editor/projects/selftest-lyrics-ref/reference/sheets/ref_02.jpg"
+  ],
+  "sheet_layout": "10 frames per row at 4 fps, rows in time order"
+}

@@ -1,0 +1,55 @@
+{
+  "source": "reference (draft: numbers only; model must complete from sheets)",
+  "cuts": {
+    "beats_per_shot": {
+      "intro": 4,
+      "verse": 8,
+      "build": 2,
+      "chorus": 4,
+      "drop": 4,
+      "outro": 4
+    },
+    "early_frames_on_hits": 0,
+    "stutter": false
+  },
+  "text": {
+    "approach": "lyrics",
+    "preset": "word-pop",
+    "y": 42,
+    "color": "#ffffff",
+    "accent": "#ffd400",
+    "behind_subject": false
+  },
+  "layouts": {
+    "grid_moments": 1
+  },
+  "transitions": {
+    "hard_cut_share": 0.9,
+    "flash_on_section_change": true,
+    "light_leak": false,
+    "whip": false,
+    "dissolve": false
+  },
+  "effects": {
+    "grain": 0.25,
+    "vignette": false,
+    "letterbox": false,
+    "punch_in_on_accents": true,
+    "speed_ramp": false
+  },
+  "grade": {
+    "look": "neutral-warm",
+    "warmth": 0.15,
+    "contrast": 0.1,
+    "saturation": 0.0
+  },
+  "sfx": {
+    "whoosh_on_section_changes": true,
+    "whoosh_per_cut": 0.0,
+    "riser_into_drop": true,
+    "impact_on_drop": true,
+    "ambience": 0.3
+  },
+  "hook": "strongest moving hero shot + hook text within 0.3 s",
+  "ending": "loop back to the opener"
+}

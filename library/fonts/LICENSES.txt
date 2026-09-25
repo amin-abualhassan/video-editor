@@ -1,0 +1,1 @@
+Fonts: Google Fonts, SIL OFL 1.1 (Permanent Marker: Apache 2.0) (free for commercial use). GSAP 3.14.2 (standard no-charge license).

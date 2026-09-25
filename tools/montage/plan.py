@@ -1,0 +1,650 @@
+"""M5: treatment + montage plan (plan/montage_vN.json is the single source of truth).
+
+  draft <job> [--version N]    build treatment.md + montage_vN.json from catalog.json, music.json,
+                               reference/style.json, options and content. Deterministic; the
+                               model reviews/edits it afterwards.
+  validate <job> [--version N] [--media]   schema + timing checks (exit 1 on errors). --media also
+                               checks that every media file exists and every range fits it (after M6).
+  shotlist <job> [--version N] one line per V1 shot (for the `review` option).
+
+Plan frames are TIMELINE frames at job fps, relative to timeline start. V1 items carry
+`source` (original file + seconds + speed); M6 adds `media` (working file) and `src_in/src_out`
+(working-file frames, out exclusive). Upper video tracks hold grid cells, text, flashes, grain,
+cutouts; A1 music, A2-A4 SFX, A5 natural sound / VO.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mcommon import FORMATS, LIBRARY, decide, job_path, latest, load_job, load_json, parse_rate, save_job, save_json  # noqa: E402
+
+LABEL_KEY = {"intro": "intro", "verse": "verse", "build": "build", "chorus": "chorus", "drop": "drop", "outro": "outro"}
+COMPOSITE = {"Normal": 0, "Add": 1, "Screen": 5, "Overlay": 6, "SoftLight": 8}
+
+
+# ---------------------------------------------------------------- helpers
+
+def content_texts(job: dict) -> dict:
+    c = job["inputs"].get("content")
+    out = {"hook": None, "lines": [], "vo": None, "lyrics_file": None}
+    if not c:
+        return out
+    if isinstance(c, dict) and c.get("file"):
+        p = Path(c["file"])
+        if p.suffix.lower() in (".wav", ".mp3", ".m4a", ".aac", ".flac"):
+            out["vo"] = str(p)
+            return out
+        txt = p.read_text(encoding="utf-8")
+        if p.stem.lower().startswith("lyrics"):
+            out["lyrics_file"] = str(p)
+            return out
+        c = txt
+    s = str(c)
+    parts = [x.strip() for x in s.replace("\n", ";").split(";") if x.strip()]
+    for p in parts:
+        if p.lower().startswith("hook="):
+            out["hook"] = p[5:].strip()
+        elif p.lower().startswith(("caption=", "quote=", "line=")):
+            out["lines"].append(p.split("=", 1)[1].strip())
+        elif not out["hook"] and len(p.split()) <= 8:
+            out["hook"] = p
+        else:
+            out["lines"].append(p)
+    return out
+
+
+def section_of(t: float, secs: list) -> str:
+    for s in secs:
+        if s["t0"] - 1e-3 <= t < s["t1"] - 1e-3:
+            return LABEL_KEY.get(s.get("label", "verse"), "verse")
+    return "verse"
+
+
+def shot_motion_energy(s: dict) -> float:
+    m = s["motion"]
+    base = {"static": 0.1, "push": 0.6, "pan": 0.55, "tilt": 0.5, "walk": 0.75, "shake": 0.8}.get(m["type"], 0.3)
+    return min(1.0, base + m.get("speed", 0) * 1.5)
+
+
+def usable_window(s: dict) -> tuple[float, float]:
+    t = s.get("tags") or {}
+    b = t.get("best")
+    if b and len(b) == 2 and b[1] > b[0]:
+        a, z = max(0.0, float(b[0])), min(s["dur"], float(b[1]))
+    else:
+        a, z = min(0.2, s["dur"] * 0.1), max(s["dur"] - 0.2, s["dur"] * 0.9)
+    return a, z
+
+
+# ---------------------------------------------------------------- draft
+
+def make_slots(music: dict, style: dict, F: int, D: int, factor: int, cap_s: float = 1e9) -> list[dict]:
+    beats = music["beats"]
+    secs = music.get("sections") or [{"t0": 0, "t1": music["section"]["duration"], "label": "verse"}]
+    bps_map = style["cuts"]["beats_per_shot"]
+    cuts = [0]
+    i = 0
+    while i < len(beats):
+        lab = section_of(beats[i], secs)
+        beat_s = 60 / music["tempo"]
+        bps = max(1, min(int(bps_map.get(lab, 2)) * factor, int(cap_s / beat_s)))
+        j = i + bps
+        # never run a shot across a section boundary: cut at the next section start
+        nxt = next((s["t0"] for s in secs if beats[i] + 1e-3 < s["t0"] < (beats[j] if j < len(beats) else 1e9) - 1e-3), None)
+        if nxt is not None:
+            j = min(range(len(beats)), key=lambda k: abs(beats[k] - nxt))
+        if j >= len(beats):
+            break
+        f = round(beats[j] * F)
+        if D - f < max(8, F // 3):
+            break
+        cuts.append(f)
+        i = j
+    cuts = sorted(set(c for c in cuts if 0 <= c < D)) + [D]
+    hits = {round((music.get("drop") or -9) * F)} | {round(a["t"] * F) for a in music.get("accents", []) if a["s"] >= 0.8}
+    early = int(style["cuts"].get("early_frames_on_hits", 0))
+    slots = []
+    for a, b in zip(cuts, cuts[1:]):
+        t = a / F
+        slots.append({"rec_in": a, "rec_out": b, "section": section_of(t + 1e-3, secs),
+                      "beat_frame": a, "hit": any(abs(a - h) <= 1 for h in hits)})
+    if early:
+        for k in range(1, len(slots)):
+            if slots[k]["hit"]:
+                slots[k]["rec_in"] -= early
+                slots[k - 1]["rec_out"] -= early
+    eb = music.get("energy_beat") or []
+    if eb:
+        lo, hi = min(eb), max(eb)
+        for s in slots:
+            idx = [k for k, t in enumerate(beats) if s["rec_in"] / F - 1e-3 <= t < s["rec_out"] / F - 1e-3]
+            e = sum(eb[k] for k in idx if k < len(eb)) / max(1, len(idx)) if idx else lo
+            s["energy"] = round((e - lo) / (hi - lo + 1e-9), 3)
+    return slots
+
+
+def assign_shots(slots: list, pool: list, F: int, order: str, jd: Path) -> list:
+    used: set[str] = set()
+    prev = None
+    ordered = sorted(pool, key=lambda s: (s.get("created") or "", s["name"], s["t0"]))
+    first = None
+    out = []
+    for k, sl in enumerate(slots):
+        need = (sl["rec_out"] - sl["rec_in"]) / F
+        cands = [s for s in ordered if s["id"] not in used]
+        if order == "story" and k > 0:
+            cands = cands[:5] or cands
+        best, pick = -1e18, None
+        for s in cands:
+            a, z = usable_window(s)
+            speed = 1.0
+            if need > z - a:
+                if s.get("hfr") and (z - a) * (s["fps"] / F) >= need:
+                    speed = F / s["fps"]
+                else:
+                    continue
+            t = s.get("tags") or {}
+            flags = set(t.get("flags") or [])
+            sc = float(t.get("hero") or 2)
+            sc -= 2.0 * abs(shot_motion_energy(s) - sl.get("energy", 0.5))
+            if k == 0:
+                sc += 3 * ("opener" in flags) + 1.5 * (s["motion"]["type"] != "static") + float(t.get("hero") or 2)
+                sc -= 4 * (s["bright"] < 0.08)
+            if k == len(slots) - 1:
+                sc += 3 * ("closer" in flags)
+                sc -= 4 * (s["bright"] < 0.08)   # a near-black last frame reads as an error and loops badly
+                if first:
+                    sc -= 2 * abs(s["bright"] - first["bright"])
+            if prev:
+                pt = prev.get("tags") or {}
+                if s["motion"]["dir"] != "none" and s["motion"]["dir"] == prev["motion"]["dir"]:
+                    sc += 0.5
+                if {s["motion"]["dir"], prev["motion"]["dir"]} in ({"left", "right"}, {"up", "down"}):
+                    sc -= 0.5
+                if t.get("size") and t.get("size") == pt.get("size"):
+                    sc -= 0.6
+                sc -= 2.0 * abs(s["bright"] - prev["bright"])
+                if t.get("subject") and t.get("subject") == pt.get("subject") and t.get("size") == pt.get("size"):
+                    sc -= 3
+            if speed < 1 and sl["section"] in ("intro", "build", "verse", "outro"):
+                sc += 0.5
+            if s["kind"] == "photo":
+                sc -= 0.3 if sl["section"] in ("intro", "verse", "outro", "build") else 1.0
+            if sc > best:
+                best, pick = sc, (s, speed)
+        if not pick:
+            raise SystemExit(f"no shot fits slot {k} ({need:.2f}s); too few usable shots")
+        s, speed = pick
+        used.add(s["id"])
+        a, z = usable_window(s)
+        src_need = need * (1 / speed if speed < 1 else 1)
+        src_need = need * speed if speed < 1 else need
+        start = a + max(0.0, ((z - a) - src_need) / 2)
+        out.append({**sl, "shot": s, "speed": speed, "t_in": round(start, 3), "t_out": round(start + src_need, 3)})
+        prev = s
+        first = first or s
+    return out
+
+
+def reframe(s: dict, W: int, H: int) -> dict:
+    if s["kind"] == "photo":  # baked in M6: cover crop at the subject + slow push-in
+        return {"mode": "photo", "cx": float((s.get("tags") or {}).get("subject_x", s.get("subject_cx", 0.5)))}
+    sw, sh = s.get("src_w") or W, s.get("src_h") or H
+    src_ar, tl_ar = sw / sh, W / H
+    if abs(src_ar - tl_ar) < 0.02:
+        return {"mode": "none"}
+    cx = (s.get("tags") or {}).get("subject_x", s.get("subject_cx", 0.5))
+    if s.get("subject_move", 0) > 0.08:
+        return {"mode": "tracked", "cx": cx}
+    # Resolve default "scale entire image to fit": fitted width = W if src wider than tall... compute cover zoom
+    fit = min(W / sw, H / sh)
+    cover = max(W / sw, H / sh)
+    zoom = cover / fit
+    shown_w = sw * cover
+    pan = (0.5 - float(cx)) * shown_w
+    lim = (shown_w - W) / 2
+    return {"mode": "static", "cx": round(float(cx), 3), "zoom": round(zoom, 4),
+            "pan": round(max(-lim, min(lim, pan)), 1), "tilt": 0.0}
+
+
+def pick_sfx(kind: str) -> str | None:
+    order = [LIBRARY / "sfx", LIBRARY / "sfx" / "hyperframes", LIBRARY / "sfx" / "generated"]
+    pats = {"whoosh": ["whoosh"], "riser": ["riser"], "impact": ["impact"], "wind": ["wind", "ambience", "ambient"]}[kind]
+    for d in order:
+        if not d.exists():
+            continue
+        fs = sorted(p for p in d.iterdir() if p.is_file() and p.suffix.lower() in (".wav", ".mp3", ".m4a", ".flac")
+                    and any(x in p.stem.lower() for x in pats))
+        if fs:
+            return fs[0].as_posix()
+    return None
+
+
+def audio_len(p: str) -> float:
+    import subprocess
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 1.0
+
+
+def cmd_draft(jd: Path, v: int | None, order_opt: str | None = None, pace: int = 1) -> int:
+    job = load_job(jd)
+    F = int(parse_rate(job["fps"]))
+    W, H = FORMATS[job["options"].get("format") or "reel"]
+    music = load_json(jd / "music" / "music.json")
+    style = load_json(jd / "reference" / "style.json")
+    cat = load_json(jd / "catalog.json")["shots"]
+    pool = [s for s in cat if not s.get("reject") and s["kind"] in ("video", "photo")]
+    cat_by_id = {s["id"]: s for s in cat}
+    D = round(music["section"]["duration"] * F)
+    # density: slow the cutting until the unique shots cover the slots (never repeat shots)
+    import statistics
+    wins = sorted(usable_window(s)[1] - usable_window(s)[0] for s in pool)
+    cap_s = max(1.0, wins[int(0.7 * (len(wins) - 1))] if wins else 4.0)   # a slot must fit most shots' best windows
+    factor = max(1, int(pace))
+    while True:
+        slots = make_slots(music, style, F, D, factor, cap_s)
+        if len(slots) <= len(pool) or factor >= 8:
+            break
+        factor *= 2
+    if factor > max(1, int(pace)):
+        decide(jd, "M5", f"only {len(pool)} usable shots: beats-per-shot x{factor} so no shot repeats ({len(slots)} cuts)")
+    order = order_opt or job["options"].get("order") or "story"
+    v1 = assign_shots(slots, pool, F, order, jd)
+    items_v1 = []
+    for k, it in enumerate(v1):
+        s = it["shot"]
+        rf = reframe(s, W, H)
+        items_v1.append({"id": f"v{k + 1:02d}", "shot": s["id"], "rec_in": it["rec_in"], "rec_out": it["rec_out"],
+                         "section": it["section"], "hit": it["hit"],
+                         "source": {"file": s.get("file") or s["name"], "name": s["name"], "shot_t0": s["t0"],
+                                    "t_in": round(s["t0"] + it["t_in"], 3), "t_out": round(s["t0"] + it["t_out"], 3),
+                                    "speed": it["speed"], "hdr": s.get("hdr"), "vfr": s.get("vfr"), "fps": s.get("fps"),
+                                    "photo": s["kind"] == "photo"},
+                         "reframe": rf, "zoom": 1.0, "why": f"{(s.get('tags') or {}).get('subject', s['name'])}; hero {(s.get('tags') or {}).get('hero')}"})
+    # punch-ins on accents (split the shot; 2nd part zoomed) - at most 3, only inside slots >= 1 s
+    punches = 0
+    if style["effects"].get("punch_in_on_accents"):
+        accents = sorted(music.get("accents", []), key=lambda a: -a["s"])
+        beat_frames = {round(b * F) for b in music["beats"]}
+        for a in accents:
+            if punches >= 3:
+                break
+            f = round(a["t"] * F)
+            if f not in beat_frames and all(abs(f - b) > 1 for b in beat_frames):
+                continue
+            for k, it in enumerate(items_v1):
+                if not it["source"].get("photo") and it["rec_in"] + F <= f <= it["rec_out"] - F // 2 and "punch_of" not in it and not any(x.get("punch_of") == it["id"] for x in items_v1):
+                    frac = (f - it["rec_in"]) / (it["rec_out"] - it["rec_in"])
+                    src = it["source"]
+                    split_t = round(src["t_in"] + (src["t_out"] - src["t_in"]) * frac, 4)
+                    second = json.loads(json.dumps(it))
+                    second.update({"id": it["id"] + "p", "rec_in": f, "zoom": 1.15, "punch_of": it["id"], "hit": True,
+                                   "why": "punch-in on accent"})
+                    second["source"]["t_in"] = split_t
+                    it["rec_out"] = f
+                    it["source"]["t_out"] = split_t
+                    items_v1.insert(k + 1, second)
+                    punches += 1
+                    break
+    # stutter: one half-beat repeat in the drop, when the style asks for it
+    if style["cuts"].get("stutter") and music.get("drop") is not None:
+        half = round(60 / music["tempo"] / 2 * F)
+        for k, it in enumerate(items_v1):
+            if it["section"] in ("drop", "chorus") and it["rec_out"] - it["rec_in"] >= 2 * half + 4 and "punch_of" not in it \
+                    and not it["source"].get("photo"):
+                a = it["rec_in"]
+                second = json.loads(json.dumps(it))
+                second.update({"id": it["id"] + "s", "rec_in": a + half, "stutter_of": it["id"], "why": "deliberate stutter (repeat)"})
+                it["rec_out"] = a + half
+                it["source"]["t_out"] = round(it["source"]["t_in"] + half / F * it["source"]["speed"], 4)
+                items_v1.insert(k + 1, second)
+                break
+    tracks: dict[str, list] = {"V1": items_v1}
+    upper: list[dict] = []
+    markers = []
+    degraded = []
+    secs = music.get("sections") or []
+    sec_cuts = sorted({round(s["t0"] * F) for s in secs if 0 < s["t0"] * F < D - 5})
+    for f in sec_cuts:
+        lab = next((s["label"] for s in secs if abs(round(s["t0"] * F) - f) <= 1), "section")
+        markers.append({"frame": f, "color": "Blue", "name": lab, "note": f"section: {lab}"})
+    # flashes on section changes
+    if style["transitions"].get("flash_on_section_change"):
+        for f in sec_cuts:
+            upper.append({"kind": "flash", "rec_in": max(0, f - 2), "rec_out": f + 4, "composite": "Add", "opacity": 85,
+                          "regen": {"tool": "prepare_media", "what": "flash", "frames": 6}})
+    # light leaks from library/overlays (Screen) on section changes; letterbox / vignette overlays; unsupported -> degrade
+    tr, fx = style["transitions"], style["effects"]
+    leaks = sorted(p for p in (LIBRARY / "overlays").glob("*") if p.suffix.lower() in (".mp4", ".mov", ".webm", ".mkv"))
+    if tr.get("light_leak"):
+        if leaks:
+            for k, f in enumerate(sec_cuts):
+                L = min(round(0.8 * F), D - max(0, f - round(0.2 * F)))
+                a = max(0, f - round(0.2 * F))
+                upper.append({"kind": "leak", "rec_in": a, "rec_out": a + L, "composite": "Screen", "opacity": 90,
+                              "overlay_file": leaks[k % len(leaks)].as_posix(), "regen": {"tool": "prepare_media", "what": "leak"}})
+        else:
+            degraded.append({"what": "light leaks", "why": "library/overlays/ is empty; flash on section changes instead"})
+            if not tr.get("flash_on_section_change"):
+                for f in sec_cuts:
+                    upper.append({"kind": "flash", "rec_in": max(0, f - 2), "rec_out": f + 4, "composite": "Add", "opacity": 85,
+                                  "regen": {"tool": "prepare_media", "what": "flash", "frames": 6}})
+    for key, what, simpler in (("dissolve", "dissolves", "hard cuts (API has no transitions on free 21.0.4; FCPXML route not built)"),
+                               ("whip", "whip transitions", "hard cuts + whoosh"), ("zoom", "zoom transitions", "hard cuts + punch-in")):
+        if tr.get(key):
+            degraded.append({"what": what, "why": simpler})
+    if fx.get("speed_ramp"):
+        degraded.append({"what": "speed ramps", "why": "no keyframes/retime API on free 21.0.4; constant speed (slow-mo from HFR only)"})
+    if fx.get("letterbox"):
+        upper.append({"kind": "letterbox", "rec_in": 0, "rec_out": D, "composite": "Normal", "opacity": 100,
+                      "regen": {"tool": "prepare_media", "what": "letterbox", "aspect": fx.get("letterbox_aspect")}})
+    if fx.get("vignette"):
+        upper.append({"kind": "vignette", "rec_in": 0, "rec_out": D, "composite": "Normal", "opacity": 100,
+                      "regen": {"tool": "prepare_media", "what": "vignette", "strength": float(fx.get("vignette_strength", 0.5))}})
+    # grid moment: 2x2 static grid of portrait shots appearing on successive beats
+    grid_n = int(style["layouts"].get("grid_moments", 0))
+    port = [s for s in pool if s.get("orientation") == "portrait" and s["kind"] == "video"]
+    if grid_n and len(port) >= 4:
+        gf = [s for s in port if "grid-friendly" in ((s.get("tags") or {}).get("flags") or [])]
+        cells_src = (gf + [s for s in port if s not in gf])[:4]
+        cands = [it for it in items_v1 if it["section"] in ("chorus", "drop") and it["rec_out"] - it["rec_in"] >= 4 * round(60 / music["tempo"] * F) * 0.95
+                 and "punch_of" not in it and "stutter_of" not in it]
+        if cands:
+            host = cands[len(cands) // 2]
+            beat = round(60 / music["tempo"] * F)
+            for c, s in enumerate(cells_src):
+                a = host["rec_in"] + c * beat
+                aa, zz = usable_window(s)
+                need = (host["rec_out"] - a) / F
+                if zz - aa < need:
+                    continue
+                t_in = s["t0"] + aa + max(0, ((zz - aa) - need) / 2)
+                upper.append({"kind": "grid_cell", "shot": s["id"], "rec_in": a, "rec_out": host["rec_out"],
+                              "source": {"file": s.get("file") or s["name"], "name": s["name"], "t_in": round(t_in, 3),
+                                         "t_out": round(t_in + need, 3), "speed": 1.0, "hdr": s.get("hdr"), "vfr": s.get("vfr"), "fps": s.get("fps")},
+                              "transform": {"ZoomX": 0.5, "ZoomY": 0.5, "Pan": [-W / 4, W / 4, -W / 4, W / 4][c],
+                                            "Tilt": [H / 4, H / 4, -H / 4, -H / 4][c]}, "composite": "Normal", "opacity": 100})
+            markers.append({"frame": host["rec_in"], "color": "Purple", "name": "grid", "note": "2x2 grid, cells on successive beats"})
+        else:
+            degraded.append({"what": "grid moment", "why": "no chorus/drop shot long enough (4 beats)"})
+    elif grid_n:
+        degraded.append({"what": "grid moment", "why": "fewer than 4 usable portrait shots"})
+    # text
+    ct = content_texts(job)
+    text_mode = style["text"].get("approach", "minimal")
+    texts = []
+    tstyle = style["text"]
+    beat_s = 60 / music["tempo"]
+    if text_mode != "none" and ct["hook"]:
+        words = ct["hook"].split()
+        end = min(D, round((music["downbeats"][2] if len(music["downbeats"]) > 2 else 3.0) * F))
+        times = [round(0.1 + k * beat_s / 2, 3) for k in range(len(words))]
+        texts.append({"id": "t01", "role": "hook", "text": ct["hook"], "preset": tstyle.get("preset", "word-pop"),
+                      "rec_in": 0, "rec_out": max(end, round((times[-1] + 1.0) * F)), "y": tstyle.get("y", 42),
+                      "times": times, "behind_subject": False})
+    if text_mode in ("full", "minimal") and ct["lines"]:
+        slots_t = [s for s in music["downbeats"] if s > (texts[-1]["rec_out"] / F if texts else 0) + 1][:: 4]
+        for n, (line, t0) in enumerate(zip(ct["lines"][: (1 if text_mode == "minimal" else 99)], slots_t), 2):
+            a = round(t0 * F)
+            texts.append({"id": f"t{n:02d}", "role": "line", "text": line, "preset": "stagger" if len(line.split()) > 3 else "slam",
+                          "rec_in": a, "rec_out": min(D, a + round(4 * beat_s * F)), "y": tstyle.get("y", 42), "times": None,
+                          "behind_subject": False})
+    if text_mode == "lyrics" and (jd / "music" / "lyrics.json").exists():
+        ly = load_json(jd / "music" / "lyrics.json")
+        for n, ph in enumerate(ly.get("phrases", []), len(texts) + 1):
+            a, b = round(ph["t0"] * F), min(D, round(ph["t1"] * F) + 6)
+            texts.append({"id": f"t{n:02d}", "role": "lyric", "text": ph["text"], "preset": "word-color", "rec_in": a, "rec_out": b,
+                          "y": tstyle.get("y", 42), "times": [round(w["t"] - ph["t0"], 3) for w in ph["words"]], "behind_subject": False})
+    if tstyle.get("behind_subject") and texts:
+        placed = 0
+        for t in sorted(texts, key=lambda x: (x["role"] != "hook", x["rec_in"])):
+            if placed >= 2:
+                break
+            host = next((it for it in items_v1 if it["rec_in"] <= t["rec_in"] < it["rec_out"] - F // 2
+                         and not it["source"].get("photo")
+                         and {"behind-subject-friendly", "people"} <= set(((cat_by_id.get(it["shot"]) or {}).get("tags") or {}).get("flags") or [])),
+                        None)
+            if not host:
+                continue
+            t["behind_subject"] = True
+            t["rec_out"] = min(t["rec_out"], host["rec_out"])
+            upper.append({"kind": "cutout", "host": host["id"], "rec_in": t["rec_in"], "rec_out": t["rec_out"], "composite": "Normal",
+                          "opacity": 100, "regen": {"tool": "prepare_media", "what": "cutout (hyperframes remove-background)",
+                                                    "source_range": [host["source"]["name"], host["source"]["t_in"], host["source"]["t_out"]]}})
+            placed += 1
+        if not placed:
+            degraded.append({"what": "text behind subject", "why": "no people shot tagged behind-subject-friendly under a text event; text in front"})
+    for t in texts:
+        markers.append({"frame": t["rec_in"], "color": "Green", "name": f"text {t['id']}", "note": t["text"][:60]})
+        upper.append({"kind": "text", "text_id": t["id"], "rec_in": t["rec_in"], "rec_out": t["rec_out"], "composite": "Normal",
+                      "opacity": 100, "lane": "text_behind" if t["behind_subject"] else "text",
+                      "regen": {"tool": "text_render", "preset": t["preset"], "text": t["text"], "y": t["y"], "times": t["times"]}})
+    # grain overlay
+    g = float(style["effects"].get("grain", 0))
+    if g > 0:
+        upper.append({"kind": "grain", "rec_in": 0, "rec_out": D, "composite": "Overlay", "opacity": round(min(60, 20 + g * 60)),
+                      "regen": {"tool": "prepare_media", "what": "grain", "strength": g}})
+    # allocate upper tracks: cells, text, flash, grain (each kind stacks upward, no overlaps per track)
+    order_k = ["grid_cell", "text_behind", "cutout", "text", "flash", "leak", "vignette", "grain", "letterbox"]   # cutout sits above the text it hides
+    vt = 2
+    for kind in order_k:
+        items = sorted([u for u in upper if u.get("lane", u["kind"]) == kind], key=lambda u: u["rec_in"])
+        lanes: list[list] = []
+        for u in items:
+            for lane in lanes:
+                if lane[-1]["rec_out"] <= u["rec_in"]:
+                    lane.append(u)
+                    break
+            else:
+                lanes.append([u])
+        for lane in lanes:
+            tracks[f"V{vt}"] = lane
+            vt += 1
+    n = 0
+    for tk in sorted(tracks):
+        if tk == "V1":
+            continue
+        for u in tracks[tk]:
+            n += 1
+            u["id"] = u.get("id") or f"u{n:02d}"
+    # audio
+    A: dict[str, list] = {"A1": [{"id": "music", "kind": "music", "rec_in": 0, "rec_out": D, "file": (jd / "music" / "section.wav").as_posix(),
+                                  "src_in": 0, "volume_db": None, "target_peak_dbfs": -6.0}]}
+    sfx = []
+    wh = pick_sfx("whoosh")
+    if style["sfx"].get("whoosh_on_section_changes") and wh:
+        L = audio_len(wh)
+        for f in sec_cuts:
+            a = max(0, f - round(L / 2 * F))
+            sfx.append({"kind": "whoosh", "file": wh, "rec_in": a, "rec_out": min(D, a + round(L * F)), "rel_db": -9})
+    ri = pick_sfx("riser")
+    if style["sfx"].get("riser_into_drop") and ri and music.get("drop"):
+        L = min(audio_len(ri), music["drop"])
+        a = round((music["drop"] - L) * F)
+        sfx.append({"kind": "riser", "file": ri, "rec_in": max(0, a), "rec_out": round(music["drop"] * F), "rel_db": -10,
+                    "src_offset_s": round(max(0.0, audio_len(ri) - L), 3)})
+    im = pick_sfx("impact")
+    if style["sfx"].get("impact_on_drop") and im and music.get("drop"):
+        a = round(music["drop"] * F)
+        sfx.append({"kind": "impact", "file": im, "rec_in": a, "rec_out": min(D, a + round(min(1.2, audio_len(im)) * F)), "rel_db": -8})
+    lanes = []
+    for s in sorted(sfx, key=lambda x: x["rec_in"]):
+        for lane in lanes:
+            if lane[-1]["rec_out"] <= s["rec_in"]:
+                lane.append(s)
+                break
+        else:
+            lanes.append([s])
+    for k, lane in enumerate(lanes[:2]):
+        A[f"A{k + 2}"] = lane
+    amb = float(style["sfx"].get("ambience", 0))
+    wind = pick_sfx("wind")
+    if amb > 0 and wind:
+        A["A4"] = [{"kind": "ambience", "file": wind, "rec_in": 0, "rec_out": min(D, round(audio_len(wind) * F)), "rel_db": -22}]
+    vo = ct["vo"]
+    if vo:
+        A["A5"] = [{"kind": "vo", "file": vo, "rec_in": round(0.3 * F), "rec_out": min(D, round((0.3 + audio_len(vo)) * F)), "rel_db": 0,
+                    "duck_music_db": -10}]
+    k = 0
+    for tk in A:
+        for it in A[tk]:
+            k += 1
+            it.setdefault("id", f"a{k:02d}")
+            it.setdefault("src_in", 0)
+    for d in degraded:
+        markers.append({"frame": 0, "color": "Red", "name": "degraded", "note": f"{d['what']}: {d['why']}"})
+        decide(jd, "M5", f"degraded {d['what']}: {d['why']}")
+    v = v or latest(jd / "plan", "montage", ".json") + 1
+    plan = {"version": v, "job": job["job"], "format": job["options"].get("format") or "reel", "width": W, "height": H,
+            "fps": str(F), "duration_frames": D, "music_section": music["section"], "tempo": music["tempo"],
+            "tracks": tracks, "audio": A, "texts": texts, "markers": sorted(markers, key=lambda m: m["frame"]),
+            "lut": None, "degraded": degraded, "style": {"source": style["source"], "early_frames": style["cuts"].get("early_frames_on_hits", 0)}}
+    pd = jd / "plan"
+    save_json(pd / f"montage_v{v}.json", plan)
+    tr = [f"# Treatment v{v}: {job['job']}", "",
+          f"- **Concept:** {job['inputs'].get('brief') or 'montage'}; order {order}.",
+          f"- **Format:** {plan['format']} {W}x{H} @ {F} fps, {D / F:.1f} s.",
+          f"- **Song section:** {music['section']['start']:.2f}-{music['section']['end']:.2f} s ({music['section']['why']}); {music['tempo']:.1f} BPM.",
+          f"- **Arc:** hook ({items_v1[0]['why']}) -> build -> peak at the drop ({music.get('drop')} s) -> resolve/loop into the opener.",
+          f"- **Cutting:** {len([i for i in items_v1])} V1 items, {len(items_v1) - 1} cuts; beats/shot x{factor} of style; "
+          f"{punches} punch-in(s); stutter {'yes' if any('stutter_of' in i for i in items_v1) else 'no'}.",
+          f"- **Text:** {text_mode}; {len(texts)} event(s).",
+          f"- **Effects:** flashes {sum(1 for u in upper if u['kind'] == 'flash')}, grid {'yes' if any(u['kind'] == 'grid_cell' for u in upper) else 'no'}, grain {g}.",
+          f"- **Grade:** {style['grade'].get('look')}; one LUT on V1.",
+          f"- **SFX:** {', '.join(s['kind'] for s in sfx) or 'none'}{'; ambience bed' if 'A4' in A else ''}."]
+    if degraded:
+        tr.append("- **Degraded:** " + "; ".join(f"{d['what']} ({d['why']})" for d in degraded))
+    (pd / "treatment.md").write_text("\n".join(tr) + "\n", encoding="utf-8")
+    job["plan_version"] = v
+    job["stage"] = "M5"
+    save_job(jd, job)
+    print("\n".join(tr))
+    return v
+
+
+# ---------------------------------------------------------------- validate
+
+def cmd_validate(jd: Path, v: int | None, media: bool) -> int:
+    v = v or latest(jd / "plan", "montage", ".json")
+    p = load_json(jd / "plan" / f"montage_v{v}.json")
+    F, D = int(parse_rate(p["fps"])), p["duration_frames"]
+    errs, warns = [], []
+    V1 = sorted(p["tracks"]["V1"], key=lambda x: x["rec_in"])
+    if not V1 or V1[0]["rec_in"] != 0 or V1[-1]["rec_out"] != D:
+        errs.append(f"V1 must cover 0..{D}")
+    for a, b in zip(V1, V1[1:]):
+        if a["rec_out"] != b["rec_in"]:
+            errs.append(f"V1 gap/overlap between {a['id']} and {b['id']}")
+        if a["shot"] == b["shot"] and not (b.get("punch_of") or b.get("stutter_of")):
+            errs.append(f"jump cut / repeat: {a['id']} -> {b['id']} same shot")
+    seen = {}
+    for it in V1:
+        if it["rec_out"] - it["rec_in"] < 6:
+            errs.append(f"{it['id']} shorter than 6 frames")
+        if it["shot"] in seen and not (it.get("punch_of") or it.get("stutter_of")):
+            errs.append(f"shot {it['shot']} repeated ({seen[it['shot']]}, {it['id']})")
+        seen.setdefault(it["shot"], it["id"])
+    # beat sync
+    music = load_json(jd / "music" / "music.json")
+    bf = [round(b * F) for b in music["beats"]]
+    hb = [round((a + b) / 2 * F) for a, b in zip(music["beats"], music["beats"][1:])]  # half-beats (stutters)
+    early = p["style"].get("early_frames", 0)
+    devs = []
+    for it in V1[1:]:
+        grid = bf + hb if it.get("stutter_of") else bf
+        d = min(abs(it["rec_in"] - f) for f in grid)
+        d_e = min(abs(it["rec_in"] + early - f) for f in grid) if early else d
+        devs.append(min(d, d_e))
+    if devs and max(devs) > 1:
+        errs.append(f"cut off-beat by {max(devs)} frames")
+    for tk, items in p["tracks"].items():
+        if tk == "V1":
+            continue
+        its = sorted(items, key=lambda x: x["rec_in"])
+        for a, b in zip(its, its[1:]):
+            if a["rec_out"] > b["rec_in"]:
+                errs.append(f"{tk}: overlap {a['id']} / {b['id']}")
+        for u in its:
+            if u["rec_in"] < 0 or u["rec_out"] > D or u["rec_out"] <= u["rec_in"]:
+                errs.append(f"{tk}:{u['id']} out of range")
+    for tk, items in p["audio"].items():
+        if tk not in ("A1", "A2", "A3", "A4", "A5"):
+            errs.append(f"audio track {tk} not allowed")
+        its = sorted(items, key=lambda x: x["rec_in"])
+        for a, b in zip(its, its[1:]):
+            if a["rec_out"] > b["rec_in"]:
+                errs.append(f"{tk}: overlap {a['id']} / {b['id']}")
+    for t in p["texts"]:
+        if not 18 <= float(t["y"]) <= 66:
+            warns.append(f"text {t['id']} y={t['y']}% near the IG UI (keep 18-66%)")
+    if media:
+        import subprocess
+        for tk, items in list(p["tracks"].items()) + list(p["audio"].items()):
+            for it in items:
+                m = it.get("media") or it.get("file")
+                if not m or not Path(m).exists():
+                    errs.append(f"{tk}:{it['id']} media missing: {m}")
+                    continue
+                if tk.startswith("V") and "src_in" in it:
+                    r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
+                                        "stream=nb_read_packets", "-of", "csv=p=0", m], capture_output=True, text=True)
+                    try:
+                        nb = int(r.stdout.strip().split(",")[0])
+                    except ValueError:
+                        nb = None
+                    if nb is not None and it["src_out"] > nb:
+                        errs.append(f"{tk}:{it['id']} src_out {it['src_out']} > {nb} frames in {Path(m).name}")
+                    if it["src_out"] - it["src_in"] != it["rec_out"] - it["rec_in"]:
+                        errs.append(f"{tk}:{it['id']} source length != record length")
+    res = {"version": v, "errors": errs, "warnings": warns, "v1_items": len(V1), "cuts": len(V1) - 1,
+           "max_cut_offbeat_frames": max(devs) if devs else 0, "tracks": sorted(p["tracks"]), "audio": sorted(p["audio"])}
+    print(json.dumps(res))
+    return 1 if errs else 0
+
+
+def cmd_shotlist(jd: Path, v: int | None) -> None:
+    v = v or latest(jd / "plan", "montage", ".json")
+    p = load_json(jd / "plan" / f"montage_v{v}.json")
+    F = int(parse_rate(p["fps"]))
+    for it in p["tracks"]["V1"]:
+        s = it["source"]
+        print(f"{it['id']:5} {it['rec_in'] / F:6.2f}-{it['rec_out'] / F:6.2f}s  {it['section']:6} {it['shot']:6} "
+              f"{s['name'][:26]:26} src {s['t_in']:.2f}-{s['t_out']:.2f}{' slow x' + str(round(1 / s['speed'], 1)) if s['speed'] < 1 else ''}"
+              f"{' zoom ' + str(it['zoom']) if it['zoom'] != 1 else ''}  {it['why'][:50]}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    d = sub.add_parser("draft")
+    d.add_argument("job")
+    d.add_argument("--version", type=int)
+    d.add_argument("--order", choices=["story", "vibe"], help="override the job's order (variants)")
+    d.add_argument("--pace", type=int, default=1, help="multiply beats per shot (2 = cut half as often; variants)")
+    vv = sub.add_parser("validate")
+    vv.add_argument("job")
+    vv.add_argument("--version", type=int)
+    vv.add_argument("--media", action="store_true")
+    s = sub.add_parser("shotlist")
+    s.add_argument("job")
+    s.add_argument("--version", type=int)
+    a = ap.parse_args()
+    jd = job_path(a.job)
+    if a.cmd == "draft":
+        cmd_draft(jd, a.version, a.order, a.pace)
+    elif a.cmd == "validate":
+        sys.exit(cmd_validate(jd, a.version, a.media))
+    else:
+        cmd_shotlist(jd, a.version)
+
+
+if __name__ == "__main__":
+    main()

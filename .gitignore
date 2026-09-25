@@ -1,0 +1,31 @@
+# media & heavy artifacts: never versioned
+raw/
+renders/
+outputs/
+*.mov
+*.mp4
+*.m4v
+*.mxf
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.png
+*.jpg
+!config/brand/**/*.png
+!config/brand/**/*.jpg
+transcript/energy*.npy
+transcript/energy*.f32
+transcript/*.npz
+frames/
+# python / node
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+# local-only
+.claude/settings.local.json
+
+# montage working files (regenerable from the plan) and Resolve project exports
+media/
+*.drp
