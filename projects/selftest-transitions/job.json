@@ -1,0 +1,46 @@
+{
+  "job": "selftest-transitions",
+  "kind": "montage",
+  "stage": "M7",
+  "created": "2026-09-25T06:57:12",
+  "inputs": {
+    "footage": "C:/Users/Vector/Movies/video-editor/projects/_selftest/inputs/footage",
+    "music": "C:\\Users\\Vector\\Movies\\video-editor\\projects\\_selftest\\inputs\\music\\selftest_120bpm.wav",
+    "reference": null,
+    "brief": "synthetic self-test 3: every transition type",
+    "content": "hook=Transitions"
+  },
+  "options": {
+    "format": "reel",
+    "length": null,
+    "section": null,
+    "fps": null,
+    "text": "minimal",
+    "order": "vibe",
+    "variants": 1,
+    "review": false,
+    "ig_sound": false
+  },
+  "fps": "30",
+  "resolution": null,
+  "plan_version": 2,
+  "resolve": {
+    "project": "selftest-transitions",
+    "timelines": [
+      "selftest-transitions — montage v1",
+      "selftest-transitions — montage v2"
+    ]
+  },
+  "done": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7"
+  ],
+  "updated": "2026-09-25T07:22:52",
+  "plan_reviewed": 2,
+  "visual_qa": 2
+}

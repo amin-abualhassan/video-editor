@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "inserts": [
+    {
+      "id": "u01",
+      "kind": "smoothleft",
+      "rec": [
+        145,
+        155
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 150,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 58.8,
+      "last_frame_psnr_vs_B": 28.8,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u02",
+      "kind": "smoothright",
+      "rec": [
+        295,
+        305
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 300,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 30.2,
+      "last_frame_psnr_vs_B": 36.5,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u03",
+      "kind": "zoomin",
+      "rec": [
+        355,
+        365
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 360,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 36.7,
+      "last_frame_psnr_vs_B": 45.5,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u04",
+      "kind": "hblur",
+      "rec": [
+        415,
+        425
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 420,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 46.5,
+      "last_frame_psnr_vs_B": 59.3,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u05",
+      "kind": "whip",
+      "rec": [
+        475,
+        485
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 480,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 58.8,
+      "last_frame_psnr_vs_B": 61.6,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u07",
+      "kind": "smoothright",
+      "rec": [
+        595,
+        605
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 600,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 36.6,
+      "last_frame_psnr_vs_B": 53.9,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u08",
+      "kind": "zoomin",
+      "rec": [
+        655,
+        665
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 660,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 52.4,
+      "last_frame_psnr_vs_B": 50.4,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    }
+  ]
+}

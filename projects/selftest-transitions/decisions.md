@@ -1,0 +1,27 @@
+# Decisions: selftest-transitions
+
+- [M1] project fps 30: shared by 58s of footage (families {"30": 58}); HFR clips kept as slow-mo candidates
+- [M3] song section 6.00-29.99s of selftest_120bpm.wav (12 bars from 6.00s, drop at 10.00s into the section (build into drop)), tempo 120.0 BPM via beat_this
+- [M4] no reference: style from brief + 120.0 BPM music (beats/shot drop 1, text minimal)
+- [M4 test] style edited: every cut a transition (10 types round-robin), speed ramp on; grid/stutter/punch/flash/grain off
+- [M5] only 14 usable shots: beats-per-shot x4 so no shot repeats (9 cuts)
+- [M5] only 14 usable shots: beats-per-shot x4 so no shot repeats (9 cuts)
+- [M6] audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -1.6 dB, trim -1.0 dB -> pre-mix -14.7 LUFS, TP -1.2 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M6] audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -1.6 dB, trim -1.0 dB -> pre-mix -14.7 LUFS, TP -1.2 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M8] loudness still off after track levels: single +2.50 dB gain on the deliverable audio (video copied)
+- [M7] build attempt 1 failed; retrying
+- [M8] render bitrate above 30 Mbps (Resolve refuses quality settings): video re-encoded to ~22 Mbps, audio copied
+- [M8] loudness still off after track levels: single +2.50 dB gain on the deliverable audio (video copied)
+- [M7] build attempt 1 failed; retrying
+- [M8] render bitrate above 30 Mbps (Resolve refuses quality settings): video re-encoded to ~22 Mbps, audio copied
+- [M8] render bitrate above 30 Mbps (Resolve refuses quality settings): video re-encoded to ~22 Mbps, audio copied
+- [M5 test] v2: remaining blend types smoothleft/smoothright/zoomin/hblur + whip; ramp off
+- [M5] only 14 usable shots: beats-per-shot x4 so no shot repeats (9 cuts)
+- [M6] degraded u06 smoothleft: not enough handle for a 10-frame transition (v06 -> v07); hard cut instead
+- [M6] audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -1.6 dB, trim -1.0 dB -> pre-mix -14.7 LUFS, TP -1.2 dBTP
+- [M6] grade LUT: neutral-warm look (warmth 0.15, contrast 0.1, saturation 0.0)
+- [M8] render bitrate above 30 Mbps (Resolve refuses quality settings): video re-encoded to ~22 Mbps, audio copied
+- [M8] visual QA v1+v2: accepted (all 10 transition types + ramp checked on insert and render sheets; xfade zoomin pixelates for ~1 frame at its peak)
+- [cleanup] test Resolve project deleted after verification

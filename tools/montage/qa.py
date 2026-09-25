@@ -95,7 +95,9 @@ def cmd_check(jd: Path, v: int, file: str | None) -> int:
     freezes = detect(p, "freezedetect=n=-60dB:d=0.6", "freeze")
     dur = D / float(F)
     v1s = sorted(plan["tracks"]["V1"], key=lambda x: x["rec_in"])
-    flashes = [(u["rec_in"], u["rec_out"]) for tk, its in plan["tracks"].items() if tk != "V1" for u in its if u.get("kind") == "flash"]
+    flashes = [(u["rec_in"], u["rec_out"]) for tk, its in plan["tracks"].items() if tk != "V1" for u in its
+               if u.get("kind") == "flash" or (u.get("kind") == "transition" and u["regen"]["kind"] != "ramp")]
+    flashes += [(d["rec_in"], d["rec_out"]) for d in plan.get("v1_transitions", [])]   # real dissolves
     under_flash = [it["rec_in"] for it in v1s[1:] if any(a <= it["rec_in"] < b for a, b in flashes)]
     # stutters (same shot) and cuts under a flash overlay are not visible to scene detection: verified by the build readback
     cuts_plan = [it["rec_in"] for it in v1s[1:] if not it.get("stutter_of") and it["rec_in"] not in under_flash]
@@ -120,7 +122,7 @@ def cmd_check(jd: Path, v: int, file: str | None) -> int:
         else:
             missing.append(c)
     sync = {"planned_cuts": len(cuts_plan), "stutter_cuts_by_readback": sum(1 for it in v1s if it.get("stutter_of")),
-            "flash_cuts_by_readback": len(under_flash),
+            "flash_or_transition_cuts_by_readback": len(under_flash),
             "matched": len(offs), "missing": missing, "detected_total": len(det_all), "overlay_edges_ignored": len(det_all) - len(det),
             "mean_offset": round(float(np.mean(offs)), 2) if offs else None, "max_abs_offset": int(max(map(abs, offs))) if offs else None}
     if offs and max(map(abs, offs)) > 1:
@@ -182,7 +184,7 @@ def cmd_gain(jd: Path, v: int, db: float, file: str | None) -> int:
     job = load_job(jd)
     p = Path(file or jd / "outputs" / f"{job['job']}_v{v}.mp4")
     tmp = p.with_name(p.stem + "_gain.mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-map", "0", "-c:v", "copy", "-af", f"volume={db}dB",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy", "-af", f"volume={db}dB",
                     "-c:a", "aac", "-b:a", "320k", "-ar", "48000", str(tmp)], check=True)
     tmp.replace(p)
     print(json.dumps({"ok": True, "gain_db": db, "file": p.as_posix(), "loudness": loudness(str(p))}))

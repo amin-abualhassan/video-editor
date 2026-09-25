@@ -115,8 +115,20 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
 - **What's built:**
   - Via the API: hard cuts on beats, punch-ins (splits), stutters, 2×2 grids, slow-mo from HFR, reframes (static Zoom/Pan or a baked tracked crop), and photos (Ken Burns clips).
   - As overlays: text (6 presets), text behind the subject (matted cutout track), flashes, light leaks (`library/overlays/`), grain, letterbox and vignette.
-  - A LUT per V1 item, and baked audio levels.
-- **Not built (they degrade and get logged):** dissolves, whip/zoom transitions and speed ramps. These would need a generated FCPXML (the import keeps dissolves and keyframes), which doesn't exist yet.
+  - A LUT per V1 item (and on transition inserts), and baked audio levels.
+- **Transitions** (`tools/montage/transitions.py`; style `transitions.types`, `hard_cut_share`, `frames`):
+  - **Real cross dissolves:** V1 is built from a generated FCPXML (`resolve/v1_vN.fcpxml`, imported with `importSourceClips: true`). The build verifies every V1 clip's File Path, and falls back to the API with hard cuts if any is wrong.
+    - That import makes A1 mono, so the build swaps in a stereo A1 (`delete_track` needs the MCP confirm token: `R.call(..., confirm=True)`).
+    - The imported timeline starts at frame 0.
+    - A dissolve's neighbours read back `source_end` extended by up to the dissolve length; `source_start` stays exact.
+  - **Pre-rendered inserts** on a transition lane just above V1, with the hard cut kept on V1 underneath. Each is centred on the cut and listed in the plan with its regen params:
+    - xfade blends: fade, fadeblack, fadewhite, smoothleft/right, zoomin, hblur;
+    - whip: 5+5 frames translated in the catalog motion direction, with `dblur`;
+    - zoom: scale-up with a zoom blur;
+    - ramp: a 50/60/120 fps source only, by variable-speed frame selection (1× to 0.5×), covering the whole V1 item. Its edges keep hard cuts.
+  - Each insert starts on A's exact frame and ends on B's, using the working files' 1 s handles. Not enough handle means a hard cut, logged.
+  - ffmpeg's `zoomin` pixelates for about a frame at its peak; prefer `zoom`.
+  - Verify with `transitions.py test <job>` (insert frames, boundaries, contact sheet) and `--render` (the final render aligns at offset 0 with each insert; dissolve blend check).
 
 ## Resolve MCP troubleshooting (walk once, don't loop)
 1. Resolve is closed, or no project is open.

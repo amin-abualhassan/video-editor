@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "inserts": [
+    {
+      "id": "u01",
+      "kind": "whip",
+      "rec": [
+        295,
+        305
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 300,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 35.5,
+      "last_frame_psnr_vs_B": 42.3,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u02",
+      "kind": "zoom",
+      "rec": [
+        355,
+        365
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 360,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 39.4,
+      "last_frame_psnr_vs_B": 45.8,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u03",
+      "kind": "fade",
+      "rec": [
+        415,
+        425
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 420,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 46.5,
+      "last_frame_psnr_vs_B": 59.3,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u04",
+      "kind": "ramp",
+      "rec": [
+        480,
+        540
+      ],
+      "frames": 60,
+      "frames_ok": true,
+      "planned": [
+        480,
+        540
+      ],
+      "boundary_ok": true,
+      "first_frame_psnr_vs_v1": 46.0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u05",
+      "kind": "fadeblack",
+      "rec": [
+        595,
+        605
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 600,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 35.9,
+      "last_frame_psnr_vs_B": 52.4,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "u06",
+      "kind": "fadewhite",
+      "rec": [
+        655,
+        665
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 660,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 52.4,
+      "last_frame_psnr_vs_B": 50.5,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    }
+  ]
+}

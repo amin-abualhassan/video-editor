@@ -226,9 +226,13 @@ outputs/         <job>_vN.mp4, <job>_vN_nomusic.mp4, cover_vN.jpg, caption.txt
   - Static: stacked tracks with per-item Zoom/Position, cells starting on successive beats.
   - Animated: a pre-rendered HyperFrames insert on an upper track, above the untouched source clips.
 - **Transitions:**
-  - Real transitions via the API or an FCPXML import, if the probe showed that works.
-  - Otherwise, flashes, light leaks and film burns become overlay clips (from `library/overlays/` or HyperFrames) with Screen or Add composite.
-  - Whips and zooms become short pre-rendered inserts, only where the style calls for them.
+  - Cross dissolves are real Resolve transitions: V1 comes from a generated FCPXML import (verified in the probe).
+  - Every other transition is a pre-rendered insert on a transition track above V1, with the hard cut kept on V1 underneath. Each insert covers N frames centred on the cut, at timeline resolution and fps, and is listed in the plan:
+    - blends: ffmpeg xfade (fade, fadeblack, fadewhite, smoothleft/right, zoomin, hblur) between the two working files;
+    - whip pans: the last and first 4–6 frames of each shot, translated in the catalog's motion direction, with `dblur`;
+    - zoom transitions: A scales up with a zoom blur into B.
+  - Speed ramps come only from 50/60/120 fps sources, by variable-speed frame selection into a CFR insert, never interpolated. Normal-fps clips keep constant speed, logged.
+  - Flashes, light leaks and film burns are overlay clips (`library/overlays/` or generated) with Screen or Add composite.
 - **Punch-ins:** split the shot at the accent and give the second part a higher Zoom. No keyframes needed.
 - **Film look:**
   - grain as a full-length Overlay or Soft Light overlay;

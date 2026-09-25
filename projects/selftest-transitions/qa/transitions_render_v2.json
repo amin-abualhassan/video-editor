@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "id": "u01",
+      "kind": "smoothleft",
+      "rec": [
+        145,
+        155
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 31.7,
+      "margin_db": 14.0,
+      "ok": true
+    },
+    {
+      "id": "u02",
+      "kind": "smoothright",
+      "rec": [
+        295,
+        305
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 29.4,
+      "margin_db": 15.3,
+      "ok": true
+    },
+    {
+      "id": "u03",
+      "kind": "zoomin",
+      "rec": [
+        355,
+        365
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 42.5,
+      "margin_db": 28.0,
+      "ok": true
+    },
+    {
+      "id": "u04",
+      "kind": "hblur",
+      "rec": [
+        415,
+        425
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 46.1,
+      "margin_db": 20.4,
+      "ok": true
+    },
+    {
+      "id": "u05",
+      "kind": "whip",
+      "rec": [
+        475,
+        485
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 47.0,
+      "margin_db": 27.8,
+      "ok": true
+    },
+    {
+      "id": "u07",
+      "kind": "smoothright",
+      "rec": [
+        595,
+        605
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 26.9,
+      "margin_db": 9.7,
+      "ok": true
+    },
+    {
+      "id": "u08",
+      "kind": "zoomin",
+      "rec": [
+        655,
+        665
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 45.9,
+      "margin_db": 26.8,
+      "ok": true
+    }
+  ]
+}

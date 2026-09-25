@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.9">
+  <resources>
+    <format id="r1" name="FFVideoFormatRateUndefined" frameDuration="1/30s" width="1080" height="1920"/>
+    <effect id="r2" name="Cross Dissolve" uid="FxPlug:4731E73A-8DAC-4113-9A30-AE85B1761265"/>
+    <asset id="r3" name="v01_253fc574cb79" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v01_253fc574cb79.mp4" start="0s" duration="179/30s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r4" name="v02_7697ad4f1aaf" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v02_7697ad4f1aaf.mp4" start="0s" duration="179/30s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r5" name="v03_17e93e7e4673" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v03_17e93e7e4673.mp4" start="0s" duration="104/30s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r6" name="v04_47f9dbd8e7de" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v04_47f9dbd8e7de.mp4" start="0s" duration="120/30s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r7" name="v05_be4567012afd" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v05_be4567012afd.mp4" start="0s" duration="120/30s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r8" name="v06_618c267dc358" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v06_618c267dc358.mp4" start="0s" duration="90/30s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r9" name="v07_5016098adaff" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v07_5016098adaff.mp4" start="0s" duration="120/30s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r10" name="v08_690edf84745f" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v08_690edf84745f.mp4" start="0s" duration="120/30s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r11" name="v09_0c46647cae17" src="file:///C:/Users/Vector/Movies/video-editor/projects/selftest-transitions/media/v09_0c46647cae17.mp4" start="0s" duration="120/30s" hasVideo="1" hasAudio="0" format="r1"/>
+  </resources>
+  <library>
+    <event name="selftest-transitions — montage v1">
+      <project name="selftest-transitions — montage v1">
+        <sequence format="r1" duration="720/30s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip ref="r3" offset="0/30s" name="v01_253fc574cb79" start="15/30s" duration="150/30s" format="r1" tcFormat="NDF"/>
+            <transition name="Cross Dissolve" offset="144/30s" duration="12/30s"><filter-video ref="r2" name="Cross Dissolve"/></transition>
+            <asset-clip ref="r4" offset="150/30s" name="v02_7697ad4f1aaf" start="15/30s" duration="150/30s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r5" offset="300/30s" name="v03_17e93e7e4673" start="30/30s" duration="60/30s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r6" offset="360/30s" name="v04_47f9dbd8e7de" start="30/30s" duration="60/30s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r7" offset="420/30s" name="v05_be4567012afd" start="30/30s" duration="60/30s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r8" offset="480/30s" name="v06_618c267dc358" start="30/30s" duration="60/30s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r9" offset="540/30s" name="v07_5016098adaff" start="30/30s" duration="60/30s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r10" offset="600/30s" name="v08_690edf84745f" start="30/30s" duration="60/30s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r11" offset="660/30s" name="v09_0c46647cae17" start="30/30s" duration="60/30s" format="r1" tcFormat="NDF"/>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

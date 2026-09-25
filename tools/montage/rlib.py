@@ -39,10 +39,16 @@ class _R:
             self._S = server
         return self._S
 
-    def call(self, tool: str, action: str, params: dict | None = None, ok_false: bool = False):
+    def call(self, tool: str, action: str, params: dict | None = None, ok_false: bool = False, confirm: bool = False):
+        """confirm=True: if the MCP answers CONFIRMATION_REQUIRED (destructive-op guard), re-call once with its
+        confirm_token. Use only on objects this run created itself."""
         fn = getattr(self.S, tool)
         t0 = time.time()
         out = fn(action, params or {})
+        if confirm:
+            res0 = out.get("result", out) if isinstance(out, dict) else out
+            if isinstance(res0, dict) and res0.get("status") == "confirmation_required" and res0.get("confirm_token"):
+                out = fn(action, {**(params or {}), "confirm_token": res0["confirm_token"]})
         if hasattr(out, "__await__"):
             import asyncio
             out = asyncio.run(out)

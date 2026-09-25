@@ -377,6 +377,8 @@ def main() -> None:
                     plan["degraded"].append({"what": "text behind subject", "why": f"matte failed twice ({str(e)[:120]}); text in front"})
                     plan["markers"].append({"frame": it["rec_in"], "color": "Red", "name": "degraded", "note": "text behind subject -> in front"})
                     decide(jd, "M6", f"degraded {it['id']}: text behind subject -> text in front ({str(e)[:100]})")
+            elif it["kind"] == "transition":
+                pass  # rendered after all V1 working files exist (below)
             elif it["kind"] in ("letterbox", "vignette"):
                 it.update({"media": overlay_clip(jd, it["kind"], F, W, H, it["rec_out"] - it["rec_in"], it["regen"]),
                            "src_in": 0, "src_out": it["rec_out"] - it["rec_in"]})
@@ -389,6 +391,23 @@ def main() -> None:
             elif it["kind"] == "grain":
                 it.update({"media": grain_clip(jd, F, W, H, it["rec_out"] - it["rec_in"], it["regen"]["strength"]),
                            "src_in": 0, "src_out": it["rec_out"] - it["rec_in"]})
+    # transition inserts need both neighbours' working files (with handles) and final transforms
+    import transitions as trn
+    for tk, items in plan["tracks"].items():
+        for it in items:
+            if it.get("kind") != "transition":
+                continue
+            for attempt in (1, 2):
+                try:
+                    it.update(trn.render(jd, plan, it, F, W, H))
+                    break
+                except Exception as e:  # noqa: BLE001 - enhancement: degrade to the hard cut after two failures
+                    if attempt == 2:
+                        it["drop"] = True
+                        kind = it["regen"]["kind"]
+                        plan["degraded"].append({"what": f"{kind} transition {it['id']}", "why": f"{str(e)[:140]}; hard cut"})
+                        plan["markers"].append({"frame": it["rec_in"], "color": "Red", "name": "degraded", "note": f"{kind} -> hard cut"})
+                        decide(jd, "M6", f"degraded {it['id']} {kind}: {str(e)[:100]}; hard cut instead")
     for tk in list(plan["tracks"]):
         plan["tracks"][tk] = [x for x in plan["tracks"][tk] if not x.get("drop")]
         if not plan["tracks"][tk]:

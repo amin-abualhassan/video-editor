@@ -1,0 +1,8 @@
+- Source: brief.
+- Cutting: drop/chorus 1-1 beat(s) per shot, verses 2, intro/outro 4; 0 frame(s) early on hits; stutters off.
+- Text: minimal (word-pop), behind subject no.
+- Transitions: 90% hard cuts; flash on section changes yes.
+- Effects: grain 0.25, punch-ins on accents yes, grids 1.
+- Grade: neutral-warm (warmth 0.15, contrast 0.1).
+- SFX: whooshes on section changes, riser into the drop yes, impact on the drop yes, ambience 0.3.
+- Hook: strongest moving hero shot + hook text within 0.3 s. Ending: loop back to the opener.

@@ -337,12 +337,6 @@ def cmd_draft(jd: Path, v: int | None, order_opt: str | None = None, pace: int =
                 for f in sec_cuts:
                     upper.append({"kind": "flash", "rec_in": max(0, f - 2), "rec_out": f + 4, "composite": "Add", "opacity": 85,
                                   "regen": {"tool": "prepare_media", "what": "flash", "frames": 6}})
-    for key, what, simpler in (("dissolve", "dissolves", "hard cuts (API has no transitions on free 21.0.4; FCPXML route not built)"),
-                               ("whip", "whip transitions", "hard cuts + whoosh"), ("zoom", "zoom transitions", "hard cuts + punch-in")):
-        if tr.get(key):
-            degraded.append({"what": what, "why": simpler})
-    if fx.get("speed_ramp"):
-        degraded.append({"what": "speed ramps", "why": "no keyframes/retime API on free 21.0.4; constant speed (slow-mo from HFR only)"})
     if fx.get("letterbox"):
         upper.append({"kind": "letterbox", "rec_in": 0, "rec_out": D, "composite": "Normal", "opacity": 100,
                       "regen": {"tool": "prepare_media", "what": "letterbox", "aspect": fx.get("letterbox_aspect")}})
@@ -377,6 +371,68 @@ def cmd_draft(jd: Path, v: int | None, order_opt: str | None = None, pace: int =
             degraded.append({"what": "grid moment", "why": "no chorus/drop shot long enough (4 beats)"})
     elif grid_n:
         degraded.append({"what": "grid moment", "why": "fewer than 4 usable portrait shots"})
+    ramp_item = None
+    if fx.get("speed_ramp"):
+        hfr = [it for it in items_v1 if (it["source"].get("fps") or 0) >= 48 and not it["source"].get("photo")
+               and (it.get("reframe") or {}).get("mode") != "tracked" and not it.get("punch_of") and not it.get("stutter_of")]
+        if hfr:
+            it = ramp_item = max(hfr, key=lambda x: (x["section"] in ("drop", "chorus"), x.get("hit", False), x["rec_out"] - x["rec_in"]))
+            upper.append({"kind": "transition", "lane": "transition", "rec_in": it["rec_in"], "rec_out": it["rec_out"],
+                          "composite": "Normal", "opacity": 100,
+                          "regen": {"tool": "transitions", "kind": "ramp", "item": it["id"], "source_fps": it["source"]["fps"]}})
+            markers.append({"frame": it["rec_in"], "color": "Cyan", "name": "speed ramp", "note": f"{it['id']} from {it['source']['fps']:.0f} fps"})
+        else:
+            degraded.append({"what": "speed ramps", "why": "no 50/60/120 fps shot to ramp; constant speed (no interpolation)"})
+    # transitions: real dissolves on V1 (FCPXML import) + pre-rendered inserts on the transition lane above V1
+    v1_transitions, whoosh_cuts = [], []
+    ttypes = list(tr.get("types") or [])
+    if not ttypes:
+        ttypes = (["dissolve"] if tr.get("dissolve") else []) + (["whip"] if tr.get("whip") else []) + \
+                 (["zoom"] if tr.get("zoom") else []) + list(tr.get("blends") or [])
+    if ttypes:
+        frames_for = {"dissolve": 12, "whip": 10, "zoom": 10, **{b: 10 for b in ("fade", "fadeblack", "fadewhite", "smoothleft",
+                                                                                   "smoothright", "zoomin", "hblur")}}
+        frames_for.update(tr.get("frames") or {})
+        grid_host = next((m["frame"] for m in markers if m["name"] == "grid"), None)
+        host_item = next((it for it in items_v1 if it["rec_in"] == grid_host), None)
+        cuts = []
+        for A, B in zip(items_v1, items_v1[1:]):
+            if B.get("punch_of") or B.get("stutter_of") or A.get("stutter_of"):
+                continue
+            if host_item and B["rec_in"] in (host_item["rec_in"], host_item["rec_out"]):
+                continue
+            if ramp_item and B["rec_in"] in (ramp_item["rec_in"], ramp_item["rec_out"]):
+                continue  # a ramped shot keeps hard cuts: an insert would show un-ramped frames beside ramped ones
+            cuts.append((A, B))
+        near_sec = lambda ab: any(abs(ab[1]["rec_in"] - s_) <= 1 for s_ in sec_cuts)  # noqa: E731
+        prio = [ab for ab in cuts if near_sec(ab)]
+        rest = [ab for ab in cuts if not near_sec(ab)]
+        n_want = max(len(prio), round((1 - float(tr.get("hard_cut_share", 0.9))) * len(cuts)))
+        k = max(0, n_want - len(prio))
+        chosen = prio[:n_want] + (rest[:: max(1, len(rest) // k)][:k] if k else [])
+        for n, (A, B) in enumerate(sorted(chosen, key=lambda ab: ab[1]["rec_in"])):
+            kind = ttypes[n % len(ttypes)]
+            N = int(frames_for.get(kind, 10))
+            c = B["rec_in"]
+            if min(A["rec_out"] - A["rec_in"], B["rec_out"] - B["rec_in"]) < N // 2 + 3:
+                continue
+            if kind == "dissolve":
+                v1_transitions.append({"kind": "dissolve", "a": A["id"], "b": B["id"], "cut": c, "frames": N,
+                                       "rec_in": c - N // 2, "rec_out": c - N // 2 + N})
+            else:
+                sa = cat_by_id.get(A["shot"]) or {}
+                flags = ((sa.get("tags") or {}).get("flags") or [])
+                d = next((f.split("-")[1] for f in flags if f.startswith("motion-")), None) or sa.get("motion", {}).get("dir") or "left"
+                d = d if d in ("left", "right", "up", "down") else "left"
+                upper.append({"kind": "transition", "lane": "transition", "rec_in": c - N // 2, "rec_out": c - N // 2 + N,
+                              "composite": "Normal", "opacity": 100,
+                              "regen": {"tool": "transitions", "kind": kind, "a": A["id"], "b": B["id"], "cut": c, "frames": N,
+                                        **({"direction": d} if kind == "whip" else {})}})
+                if kind in ("whip", "zoom"):
+                    whoosh_cuts.append(c)
+            # a flash on the same cut is redundant under a transition
+            upper[:] = [u for u in upper if not (u["kind"] == "flash" and u["rec_in"] <= c < u["rec_out"])]
+            markers.append({"frame": c, "color": "Cyan", "name": f"transition {kind}", "note": f"{A['id']} -> {B['id']}, {N} frames"})
     # text
     ct = content_texts(job)
     text_mode = style["text"].get("approach", "minimal")
@@ -433,7 +489,7 @@ def cmd_draft(jd: Path, v: int | None, order_opt: str | None = None, pace: int =
         upper.append({"kind": "grain", "rec_in": 0, "rec_out": D, "composite": "Overlay", "opacity": round(min(60, 20 + g * 60)),
                       "regen": {"tool": "prepare_media", "what": "grain", "strength": g}})
     # allocate upper tracks: cells, text, flash, grain (each kind stacks upward, no overlaps per track)
-    order_k = ["grid_cell", "text_behind", "cutout", "text", "flash", "leak", "vignette", "grain", "letterbox"]   # cutout sits above the text it hides
+    order_k = ["transition", "grid_cell", "text_behind", "cutout", "text", "flash", "leak", "vignette", "grain", "letterbox"]   # cutout sits above the text it hides
     vt = 2
     for kind in order_k:
         items = sorted([u for u in upper if u.get("lane", u["kind"]) == kind], key=lambda u: u["rec_in"])
@@ -462,7 +518,7 @@ def cmd_draft(jd: Path, v: int | None, order_opt: str | None = None, pace: int =
     wh = pick_sfx("whoosh")
     if style["sfx"].get("whoosh_on_section_changes") and wh:
         L = audio_len(wh)
-        for f in sec_cuts:
+        for f in sorted(set(sec_cuts) | set(whoosh_cuts)):
             a = max(0, f - round(L / 2 * F))
             sfx.append({"kind": "whoosh", "file": wh, "rec_in": a, "rec_out": min(D, a + round(L * F)), "rel_db": -9})
     ri = pick_sfx("riser")
@@ -505,7 +561,7 @@ def cmd_draft(jd: Path, v: int | None, order_opt: str | None = None, pace: int =
     v = v or latest(jd / "plan", "montage", ".json") + 1
     plan = {"version": v, "job": job["job"], "format": job["options"].get("format") or "reel", "width": W, "height": H,
             "fps": str(F), "duration_frames": D, "music_section": music["section"], "tempo": music["tempo"],
-            "tracks": tracks, "audio": A, "texts": texts, "markers": sorted(markers, key=lambda m: m["frame"]),
+            "tracks": tracks, "v1_transitions": v1_transitions, "audio": A, "texts": texts, "markers": sorted(markers, key=lambda m: m["frame"]),
             "lut": None, "degraded": degraded, "style": {"source": style["source"], "early_frames": style["cuts"].get("early_frames_on_hits", 0)}}
     pd = jd / "plan"
     save_json(pd / f"montage_v{v}.json", plan)
@@ -575,6 +631,25 @@ def cmd_validate(jd: Path, v: int | None, media: bool) -> int:
         for u in its:
             if u["rec_in"] < 0 or u["rec_out"] > D or u["rec_out"] <= u["rec_in"]:
                 errs.append(f"{tk}:{u['id']} out of range")
+    v1_by_id = {it["id"]: it for it in V1}
+    for tk, items in p["tracks"].items():
+        for u in items:
+            if u.get("kind") != "transition":
+                continue
+            rg = u["regen"]
+            if rg["kind"] == "ramp":
+                it = v1_by_id.get(rg["item"])
+                if not it or (u["rec_in"], u["rec_out"]) != (it["rec_in"], it["rec_out"]):
+                    errs.append(f"{tk}:{u['id']} ramp must cover its V1 item exactly")
+            else:
+                A, B = v1_by_id.get(rg["a"]), v1_by_id.get(rg["b"])
+                N = u["rec_out"] - u["rec_in"]
+                if not A or not B or A["rec_out"] != B["rec_in"] or u["rec_in"] != B["rec_in"] - N // 2:
+                    errs.append(f"{tk}:{u['id']} insert not centred on the {rg.get('a')}->{rg.get('b')} cut")
+    for d in p.get("v1_transitions", []):
+        A, B = v1_by_id.get(d["a"]), v1_by_id.get(d["b"])
+        if not A or not B or A["rec_out"] != B["rec_in"] or d["cut"] != B["rec_in"]:
+            errs.append(f"dissolve {d['a']}->{d['b']} does not sit on a V1 cut")
     for tk, items in p["audio"].items():
         if tk not in ("A1", "A2", "A3", "A4", "A5"):
             errs.append(f"audio track {tk} not allowed")

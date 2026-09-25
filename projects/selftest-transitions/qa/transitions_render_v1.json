@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "id": "u01",
+      "kind": "whip",
+      "rec": [
+        295,
+        305
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 40.8,
+      "margin_db": 26.1,
+      "ok": true
+    },
+    {
+      "id": "u02",
+      "kind": "zoom",
+      "rec": [
+        355,
+        365
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 42.0,
+      "margin_db": 26.9,
+      "ok": true
+    },
+    {
+      "id": "u03",
+      "kind": "fade",
+      "rec": [
+        415,
+        425
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 45.4,
+      "margin_db": 19.3,
+      "ok": true
+    },
+    {
+      "id": "u04",
+      "kind": "ramp",
+      "rec": [
+        480,
+        540
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 44.1,
+      "margin_db": 21.3,
+      "ok": true
+    },
+    {
+      "id": "u05",
+      "kind": "fadeblack",
+      "rec": [
+        595,
+        605
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 41.8,
+      "margin_db": 20.5,
+      "ok": true
+    },
+    {
+      "id": "u06",
+      "kind": "fadewhite",
+      "rec": [
+        655,
+        665
+      ],
+      "best_offset": 0,
+      "psnr_at_0": 44.5,
+      "margin_db": 24.3,
+      "ok": true
+    },
+    {
+      "id": "dissolve v01->v02",
+      "kind": "dissolve (real)",
+      "rec": [
+        144,
+        156
+      ],
+      "before_vs_A": 38.3,
+      "after_vs_B": 21.8,
+      "mid_vs_blend": 25.6,
+      "mid_vs_A": 11.7,
+      "mid_vs_B": 13.8,
+      "before_offset": 0,
+      "before_margin_db": 0.1,
+      "after_offset": 0,
+      "after_margin_db": 10.2,
+      "ok": true
+    }
+  ]
+}
