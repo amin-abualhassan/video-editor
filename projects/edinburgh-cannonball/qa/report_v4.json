@@ -1,0 +1,45 @@
+{
+  "version": 4,
+  "file": "projects/edinburgh-cannonball/qa/_render/qa_lowres.mp4",
+  "file_check": {
+    "width": 960,
+    "height": 540,
+    "fps": "24/1",
+    "frames": 654,
+    "expected_frames": 654,
+    "audio": true,
+    "audio_sr": "48000",
+    "video_bitrate_mbps": 13.1,
+    "codec": "h264"
+  },
+  "loudness": {
+    "integrated": -16.4,
+    "true_peak": -5.4,
+    "lra": 2.5
+  },
+  "loudness_fix_db": 2.4,
+  "black": [],
+  "dark_shots": [],
+  "freeze": [],
+  "sync": {
+    "planned_cuts": 45,
+    "stutter_cuts_by_readback": 0,
+    "flash_or_transition_cuts_by_readback": 4,
+    "matched": 45,
+    "missing": [],
+    "detected_total": 48,
+    "overlay_edges_ignored": 2,
+    "mean_offset": 0.0,
+    "max_abs_offset": 0
+  },
+  "sheets": [
+    "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/qa/sheet_v4_1.jpg",
+    "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/qa/sheet_v4_2.jpg"
+  ],
+  "problems": [
+    "resolution 960x540",
+    "loudness -16.4 LUFS / TP -5.4 dBTP (fix +2.40 dB)"
+  ],
+  "ok": false,
+  "safe_area": "text y kept within 18-66% by the plan validator; check faces/text overlap on the sheets"
+}

@@ -155,7 +155,7 @@ def working_file(jd: Path, it: dict, F: int, W: int, H: int) -> dict:
     a, b = t_in - h_in, t_out + h_out
     rf = it.get("reframe") or {"mode": "none"}
     tracked = rf.get("mode") == "tracked"
-    key = params_hash(src, round(a, 3), round(b, 3), speed, F, bool(s.get("hdr")), tracked, W, H, 4, STAB, GRADE_MATCH.get(it.get("shot")))
+    key = params_hash(src, round(a, 3), round(b, 3), speed, F, bool(s.get("hdr")), tracked, W, H, 4, STAB, GRADE_MATCH.get(it.get("parent") or it.get("shot")))
     out = jd / "media" / f"{it['id']}_{key}.mp4"
     chain = []
     if s.get("hdr"):
@@ -163,7 +163,7 @@ def working_file(jd: Path, it: dict, F: int, W: int, H: int) -> dict:
     stab = STAB.get("mode") == "vidstab"
     if stab:
         chain.append("__VIDSTAB__")
-    gm = GRADE_MATCH.get(it.get("shot"))
+    gm = GRADE_MATCH.get(it.get("parent") or it.get("shot"))
     if gm:
         chain.append(f"colorchannelmixer=rr={gm[0]:.4f}:gg={gm[1]:.4f}:bb={gm[2]:.4f}")
     if speed < 1 and (s.get("fps") or 0) > 45:
@@ -322,6 +322,15 @@ def make_lut(jd: Path, v: int, style: dict, frames_bgr: list) -> str:
         y = L + (y - L) * (1 + sat)
         out = y
         desc = f"neutral-warm look (warmth {w}, contrast {c}, saturation {sat})"
+        if look == "edinburgh":  # overcast old town: slate-cool shadows, warm sandstone highlights, a little muted and filmic
+            L0 = L[:, 0]
+            sh, hi = (1 - L0) ** 2, L0 ** 2
+            y = (1 - c) * rgb + c * sig(rgb)
+            y = 0.02 + 0.97 * y  # soft lifted blacks, highlights rolled a touch
+            y = y + np.stack([-0.022 * sh + 0.020 * hi, -0.004 * sh + 0.008 * hi, 0.020 * sh - 0.018 * hi], axis=1)
+            L1 = (0.2126 * y[:, 0] + 0.7152 * y[:, 1] + 0.0722 * y[:, 2])[:, None]
+            out = L1 + (y - L1) * (1 + sat)
+            desc = f"edinburgh look (contrast {c}, saturation {sat}, slate shadows / warm highlights, lifted blacks)"
     out = np.clip(out, 0, 1)
     p = jd / "media" / f"grade_v{v}.cube"
     with open(p, "w", encoding="ascii", newline="\n") as f:
@@ -350,7 +359,8 @@ def main() -> None:
         STAB.update({"mode": "vidstab", **(job["options"].get("stab_params") or {})})
     if job["options"].get("grade_match"):
         nums = {x["id"]: x for x in load_json(jd / "catalog" / "numbers.json")["shots"]}
-        used = [it["shot"] for tk in plan["tracks"].values() for it in tk if "source" in it and it.get("shot") in nums]
+        used = [it.get("parent") or it["shot"] for tk in plan["tracks"].values() for it in tk if "source" in it
+                and (it.get("parent") or it.get("shot")) in nums]
         if used:
             import statistics
             med = [statistics.median(nums[u]["mean_rgb"][c] for u in used) for c in range(3)]

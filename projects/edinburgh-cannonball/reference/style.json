@@ -13,22 +13,30 @@
     "stutter": false,
     "mode": "drums",
     "drum_min_s": {
-      "intro": 0.8,
-      "verse": 0.8,
-      "build": 0.4,
-      "chorus": 0.4,
-      "drop": 0.4,
-      "outro": 0.8
+      "intro": 0.85,
+      "verse": 0.85,
+      "build": 0.3,
+      "chorus": 0.28,
+      "drop": 0.28,
+      "outro": 0.42
     },
     "drum_max_s": {
-      "intro": 1.7,
-      "verse": 1.7,
-      "build": 1.3,
-      "chorus": 1.3,
-      "drop": 1.3,
-      "outro": 1.7
+      "intro": 1.3,
+      "verse": 1.3,
+      "build": 0.9,
+      "chorus": 0.9,
+      "drop": 0.9,
+      "outro": 1.0
     },
-    "accent_min": 0.25
+    "accent_min": 0.12,
+    "use_hats": true,
+    "hat_min": 0.12,
+    "subshots": true,
+    "subshot_spacing_s": 1.2,
+    "subshots_max": 4,
+    "cut_cost": 0.25,
+    "take_gap": 8,
+    "subshots_per_take": 2
   },
   "text": {
     "approach": "minimal",
@@ -69,10 +77,10 @@
     "speed_ramp": false
   },
   "grade": {
-    "look": "clean cinematic, slightly cool shadows",
+    "look": "edinburgh",
     "warmth": 0.05,
-    "contrast": 0.08,
-    "saturation": 0.0
+    "contrast": 0.12,
+    "saturation": -0.12
   },
   "sfx": {
     "whoosh_on_section_changes": false,

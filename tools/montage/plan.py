@@ -84,38 +84,69 @@ def usable_window(s: dict) -> tuple[float, float]:
 # ---------------------------------------------------------------- draft
 
 def drum_cuts(music: dict, style: dict, F: int, D: int, factor: int) -> list[int]:
-    """Cut frames on real drum accents: every kick/snare (strength >= accent_min) that is at least the section's minimum
-    shot length after the previous cut (when two compete, the stronger wins); gaps longer than the maximum are filled
-    on the drum-fitted beat grid; where there are no drums (a quiet intro) cuts fall on that grid too. The drop is a cut."""
-    acc_min = float(style["cuts"].get("accent_min", 0.25))
-    hits = sorted([h for h in (music.get("drums") or []) if h["s"] >= acc_min], key=lambda h: h["t"])
-    secs = music.get("sections") or []
-    mn_map = style["cuts"].get("drum_min_s", {"intro": 0.8, "verse": 0.8, "build": 0.6, "chorus": 0.4, "drop": 0.4, "outro": 0.8})
-    mx_map = style["cuts"].get("drum_max_s", {"intro": 1.7, "verse": 1.7, "build": 1.3, "chorus": 1.3, "drop": 1.3, "outro": 1.7})
+    """Cut frames on real drum hits, chosen globally (dynamic programming) rather than greedily: candidates are kicks and
+    snares (weight 1 + strength), hi-hats if `use_hats` (0.3 + 0.7 x strength) and the drum-fitted grid (0.2: below the cut cost, so only to fill gaps
+    with no hits, e.g. a drumless intro). Consecutive cuts are the section's drum_min_s..drum_max_s apart; each cut costs
+    `cut_cost`, so the path takes the strongest hits and never locks onto an off-beat phase. The drop is a forced cut."""
+    cfg = style["cuts"]
+    acc_min, cost = float(cfg.get("accent_min", 0.25)), float(cfg.get("cut_cost", 0.25))
+    cand = {}
+
+    def add(t, w, kind):
+        k = round(t * F)
+        if 0 < k < D and w > cand.get(k, (0, ""))[0]:
+            cand[k] = (w, kind)
     g = music.get("drum_grid")
-    beats = music["beats"]
+    if g:
+        for k in range(int(D / F / g["unit"]) + 2):
+            add(g["phase"] + k * g["unit"], 0.2, "grid")
+    for b_ in music["beats"]:
+        add(b_, 0.2, "grid")
+    if cfg.get("use_hats"):
+        for h in music.get("hats") or []:
+            if h["s"] >= float(cfg.get("hat_min", 0.15)):
+                add(h["t"], 0.3 + 0.7 * h["s"], "hat")
+    for h in music.get("drums") or []:
+        if h["s"] >= acc_min:
+            add(h["t"], 1.0 + h["s"], h.get("kind", "hit"))
     drop = music.get("drop")
-    dur = D / F
-    cuts, last = [0.0], 0.0
-    while True:
-        lab = section_of(last + 1e-3, secs)
-        mn, mx = mn_map.get(lab, 0.7) * factor, mx_map.get(lab, 1.3) * factor
-        cand = [h for h in hits if last + mn <= h["t"] <= last + mx]
-        if drop is not None and last + mn <= drop <= last + mx:
-            dh = [h for h in hits if abs(h["t"] - drop) < 0.08]
-            nxt = max(dh, key=lambda h: h["s"])["t"] if dh else min(beats, key=lambda b_: abs(b_ - drop))  # else the grid beat
-        elif cand:
-            first = cand[0]["t"]
-            near = [h for h in cand if h["t"] - first < mn]          # accents too close to each other: keep the strongest
-            nxt = max(near, key=lambda h: (h["s"], -h["t"]))["t"]
-        else:  # no accent in reach: next beat of the drum-fitted grid
-            bts = [b for b in beats if last + mn <= b <= last + mx]
-            nxt = bts[0] if bts else last + mx
-        if dur - nxt < max(0.35, mn * 0.8):
-            break
-        cuts.append(nxt)
-        last = nxt
-    return sorted({round(t * F) for t in cuts if 0 <= round(t * F) < D})
+    drop_f = None
+    if drop is not None:
+        near = [k for k in cand if abs(k / F - drop) < 0.08 and cand[k][1] != "grid"]
+        drop_f = max(near, key=lambda k: cand[k][0]) if near else min(cand, key=lambda k: abs(k / F - drop))
+    secs = music.get("sections") or []
+    mn_map = cfg.get("drum_min_s", {"intro": 0.8, "verse": 0.8, "build": 0.6, "chorus": 0.4, "drop": 0.4, "outro": 0.8})
+    mx_map = cfg.get("drum_max_s", {"intro": 1.7, "verse": 1.7, "build": 1.3, "chorus": 1.3, "drop": 1.3, "outro": 1.7})
+
+    def lim(k):
+        lab = section_of(k / F + 1e-3, secs)
+        return round(mn_map.get(lab, 0.7) * factor * F), round(mx_map.get(lab, 1.3) * factor * F)
+    nodes = [0] + sorted(cand) + [D]
+    best = {0: (0.0, None)}
+    for j in nodes[1:]:
+        opts = []
+        for i in nodes:
+            if i >= j:
+                break
+            if i not in best:
+                continue
+            mn, mx = lim(i)
+            if j == D:
+                mn = max(round(0.35 * F), round(mn * 0.8))
+            if not (mn <= j - i <= mx):
+                continue
+            if drop_f is not None and i < drop_f < j:
+                continue  # never jump over the drop
+            opts.append((best[i][0] + (0 if j == D else cand[j][0] - cost), i))
+        if opts:
+            best[j] = max(opts)
+    if D not in best:
+        raise ValueError("drum_cuts: no cut path satisfies drum_min_s/drum_max_s")
+    out, k = [], best[D][1]
+    while k:
+        out.append(k)
+        k = best[k][1]
+    return [0] + sorted(out)
 
 
 def make_slots(music: dict, style: dict, F: int, D: int, factor: int, cap_s: float = 1e9) -> list[dict]:
@@ -177,7 +208,8 @@ def make_slots(music: dict, style: dict, F: int, D: int, factor: int, cap_s: flo
     return slots
 
 
-def assign_shots(slots: list, pool: list, F: int, order: str, jd: Path, slowmo: bool = False) -> list:
+def assign_shots(slots: list, pool: list, F: int, order: str, jd: Path, slowmo: bool = False,
+                 take_gap: int = 6, per_take: int = 3) -> list:
     used: set[str] = set()
     prev = None
     ordered = sorted(pool, key=lambda s: (s.get("created") or "", s["name"], s["t0"]))
@@ -186,8 +218,11 @@ def assign_shots(slots: list, pool: list, F: int, order: str, jd: Path, slowmo: 
     for k, sl in enumerate(slots):
         need = (sl["rec_out"] - sl["rec_in"]) / F
         cands = [s for s in ordered if s["id"] not in used]
-        if order == "story" and k > 0:
-            cands = cands[:5] or cands
+        if order == "story" and k > 0:  # chronological: the next 5 unused TAKES (sub-shots of one take count once)
+            seen = {o["shot"].get("parent", o["shot"]["id"]) for o in out}
+            fresh = [c for c in cands if c.get("parent", c["id"]) not in seen]  # new takes first, second moments last
+            nxt = list(dict.fromkeys(c.get("parent", c["id"]) for c in (fresh or cands)))[:5]
+            cands = [c for c in cands if c.get("parent", c["id"]) in nxt] or cands
         best, pick = -1e18, None
         for s in cands:
             a, z = usable_window(s)
@@ -224,6 +259,13 @@ def assign_shots(slots: list, pool: list, F: int, order: str, jd: Path, slowmo: 
                 sc -= 2.0 * abs(s["bright"] - prev["bright"])
                 if t.get("subject") and t.get("subject") == pt.get("subject") and t.get("size") == pt.get("size"):
                     sc -= 3
+                if s.get("parent", s["id"]) == prev.get("parent", prev["id"]):
+                    continue  # never two moments of the same take back to back (jump cut)
+                recent = [o["shot"].get("parent", o["shot"]["id"]) for o in out[-take_gap:]]
+                if s.get("parent", s["id"]) in recent:
+                    sc -= 6  # a take coming back within a few shots reads as A-B-A ping-pong
+                elif any(o["shot"].get("parent", o["shot"]["id"]) == s.get("parent", s["id"]) for o in out):
+                    sc -= 2  # prefer a fresh take over a second moment of one already seen
             if speed < 1 and sl["section"] in ("intro", "build", "verse", "outro"):
                 sc += 0.5
             if s["kind"] == "photo":
@@ -239,6 +281,8 @@ def assign_shots(slots: list, pool: list, F: int, order: str, jd: Path, slowmo: 
         src_need = need * speed if speed < 1 else need
         start = a + max(0.0, ((z - a) - src_need) / 2)
         out.append({**sl, "shot": s, "speed": speed, "t_in": round(start, 3), "t_out": round(start + src_need, 3)})
+        used.update({x["id"] for x in pool if x.get("parent") and x.get("parent") == s.get("parent") and
+                     sum(1 for o in out if o["shot"].get("parent") == s.get("parent")) >= per_take})  # moments per take
         prev = s
         first = first or s
     return out
@@ -297,6 +341,22 @@ def cmd_draft(jd: Path, v: int | None, order_opt: str | None = None, pace: int =
     pool = [s for s in cat if not s.get("reject") and s["kind"] in ("video", "photo")
             and "reject" not in ((s.get("tags") or {}).get("flags") or []) and ((s.get("tags") or {}).get("hero") or 2) > 1]
     cat_by_id = {s["id"]: s for s in cat}
+    if style["cuts"].get("subshots"):  # fast pacing: distinct moments of long takes become separate shots
+        spacing = float(style["cuts"].get("subshot_spacing_s", 1.2))
+        extra = []
+        for s in pool:
+            a, z = usable_window(s)
+            n = min(int(style["cuts"].get("subshots_max", 4)), int((z - a) // spacing))
+            if n < 2:
+                continue
+            for k in range(n):
+                c = a + (k + 0.5) * (z - a) / n
+                t = dict(s.get("tags") or {})
+                t["best"] = [round(max(a, c - 0.5), 3), round(min(z, c + 0.5), 3)]
+                extra.append({**s, "id": f"{s['id']}_{k + 1}", "parent": s["id"], "tags": t})
+                cat_by_id[extra[-1]["id"]] = extra[-1]
+        parents = {e["parent"] for e in extra}
+        pool = [s for s in pool if s["id"] not in parents] + extra
     D = round(music["section"]["duration"] * F)
     # density: slow the cutting until the unique shots cover the slots (never repeat shots)
     import statistics
@@ -314,12 +374,13 @@ def cmd_draft(jd: Path, v: int | None, order_opt: str | None = None, pace: int =
     if factor > max(1, int(pace)):
         decide(jd, "M5", f"only {len(pool)} usable shots: beats-per-shot x{factor} so no shot repeats ({len(slots)} cuts)")
     order = order_opt or job["options"].get("order") or "story"
-    v1 = assign_shots(slots, pool, F, order, jd, slowmo)
+    v1 = assign_shots(slots, pool, F, order, jd, slowmo, int(style["cuts"].get("take_gap", 6)),
+                      int(style["cuts"].get("subshots_per_take", 3)))
     items_v1 = []
     for k, it in enumerate(v1):
         s = it["shot"]
         rf = reframe(s, W, H)
-        items_v1.append({"id": f"v{k + 1:02d}", "shot": s["id"], "rec_in": it["rec_in"], "rec_out": it["rec_out"],
+        items_v1.append({"id": f"v{k + 1:02d}", "shot": s["id"], "parent": s.get("parent", s["id"]), "rec_in": it["rec_in"], "rec_out": it["rec_out"],
                          "section": it["section"], "hit": it["hit"],
                          "source": {"file": s.get("file") or s["name"], "name": s["name"], "shot_t0": s["t0"],
                                     "t_in": round(s["t0"] + it["t_in"], 3), "t_out": round(s["t0"] + it["t_out"], 3),
@@ -672,7 +733,7 @@ def cmd_validate(jd: Path, v: int | None, media: bool) -> int:
     for a, b in zip(V1, V1[1:]):
         if a["rec_out"] != b["rec_in"]:
             errs.append(f"V1 gap/overlap between {a['id']} and {b['id']}")
-        if a["shot"] == b["shot"] and not (b.get("punch_of") or b.get("stutter_of")):
+        if (a["shot"] == b["shot"] or (a.get("parent") and a.get("parent") == b.get("parent"))) and not (b.get("punch_of") or b.get("stutter_of")):
             errs.append(f"jump cut / repeat: {a['id']} -> {b['id']} same shot")
     seen = {}
     for it in V1:
@@ -683,7 +744,10 @@ def cmd_validate(jd: Path, v: int | None, media: bool) -> int:
         seen.setdefault(it["shot"], it["id"])
     # beat sync
     music = load_json(jd / "music" / "music.json")
-    bf = [round(b * F) for b in music["beats"]] + [round(h["t"] * F) for h in (music.get("drums") or [])]
+    bf = [round(b * F) for b in music["beats"]] + [round(h["t"] * F) for h in (music.get("drums") or []) + (music.get("hats") or [])]
+    g_ = music.get("drum_grid")
+    if g_:
+        bf += [round((g_["phase"] + k * g_["unit"]) * F) for k in range(int(D / F / g_["unit"]) + 2)]
     hb = [round((a + b) / 2 * F) for a, b in zip(music["beats"], music["beats"][1:])]  # half-beats (stutters)
     early = p["style"].get("early_frames", 0)
     devs = []

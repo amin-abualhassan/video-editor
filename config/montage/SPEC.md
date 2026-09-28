@@ -241,7 +241,7 @@ outputs/         <job>_vN.mp4, <job>_vN_nomusic.mp4, cover_vN.jpg, caption.txt
 - **Grade:**
   - One LUT on all V1 clips.
   - With a reference: a gentle 33³ `.cube` moving the footage's mean colour and contrast toward the reference (Lab statistics transfer on sampled frames). Subtle, with saturation limited.
-  - Without one: use `library/luts/`, or build a neutral-warm look.
+  - Without one: use `library/luts/`, or a built-in look (`grade.look`): `neutral-warm` (default), or `edinburgh` (overcast stone city: slate-cool shadows, warm sandstone highlights, lifted blacks, saturation −12%).
   - Put the LUT where Resolve can load it, and check it on stills first.
 - **SFX:**
   - Sources, in order: `library/sfx/`; the HyperFrames catalog only if it needs no cloud access or API key; otherwise synthesise a kit into `library/sfx/generated/` (whoosh, riser, impact, tick/glitch).

@@ -132,8 +132,12 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
 
 - **Beat sync, learned on edinburgh-cannonball** (2026-09-28): `beat_this` can lock onto the wrong grid on trap/half-time drums (81.7 BPM reported; the drums were 140.85).
   - `music_analyze` separates the Demucs drum stem, detects kick, snare and hat attacks, and fits the grid to the kicks and snares (`drum_grid`, residual in ms). When `beat_this` disagrees, the drum grid wins and the beats are rebuilt from it.
-  - Style `cuts.mode: "drums"` cuts on real kicks and snares (strength ≥ `accent_min`, shot length within `drum_min_s`/`drum_max_s`); drumless stretches cut on the grid; the drop snaps to the grid.
-  - Audit every cut against the accents or grid and keep it within 1 frame. **Hi-hats are never cut targets.**
+  - Style `cuts.mode: "drums"` picks cuts **globally (DP), never greedily**. A greedy cutter locked onto the off-beat 16th and skipped the loudest snares.
+    - Candidates: kicks and snares weigh 1+s; hats (with `use_hats`) 0.3+0.7s; grid points 0.2. Each cut costs `cut_cost` (0.25), so the grid is used only to fill gaps.
+    - Spacing is `drum_min_s`/`drum_max_s` per section. `drum_max_s` must be ≥ 3 grid units (≈0.64 s here), or the path can't change phase.
+  - Fast pacing: `use_hats` + `subshots`, which splits long takes into moments with a `parent`.
+    - "Story" order windows over the next 5 **fresh takes**. `take_gap` penalises reusing a take within N shots, and `subshots_per_take` caps moments per take. Without these, sub-shots ping-pong A-B-A.
+  - Audit every cut: within 1 frame of a real kick/snare/hat, or of the grid only in drumless stretches. Check the contact sheet for repeated takes.
 - **Media-pool source jobs:** `inputs.files` (paths analysed in place, read-only), `resolve.project` (the open project), options `bin_prefix` (new "Montage — …" bins), `timeline_name`, `markers: "red"`, `music_peak_db`.
 - **Slow motion from 120 fps:** `slowmo_all` conforms 1:1 with `setpts=N/(F*TB),fps=F`. Without the fps pin the file is 23.976 (119.88/5), and Resolve reads 1 s as frame 23.
   - Handles are 1 s of *timeline* time.

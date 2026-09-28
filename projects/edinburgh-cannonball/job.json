@@ -91,13 +91,14 @@
   },
   "fps": "24",
   "resolution": null,
-  "plan_version": 3,
+  "plan_version": 4,
   "resolve": {
     "project": "New Project 1",
     "timelines": [
       "Edinburgh — Cannonball v1",
       "Edinburgh — Cannonball v2",
-      "Edinburgh — Cannonball v3"
+      "Edinburgh — Cannonball v3",
+      "Edinburgh — Cannonball v4"
     ]
   },
   "done": [
@@ -109,6 +110,6 @@
     "M6",
     "M7"
   ],
-  "updated": "2026-09-28T22:15:25",
-  "plan_reviewed": 3
+  "updated": "2026-09-28T22:47:02",
+  "plan_reviewed": 4
 }

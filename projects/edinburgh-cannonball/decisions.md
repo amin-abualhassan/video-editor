@@ -34,3 +34,18 @@
 - [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 30 shots
 - [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -16.4 LUFS, TP -5.5
 - [M6] grade LUT: neutral-warm look (warmth 0.05, contrast 0.08, saturation 0.0)
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 32 shots
+- [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -16.4 LUFS, TP -5.5
+- [M6] grade LUT: neutral-warm look (warmth 0.05, contrast 0.08, saturation 0.0)
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 50 shots
+- [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -16.4 LUFS, TP -5.5
+- [M6] grade LUT: neutral-warm look (warmth 0.05, contrast 0.08, saturation 0.0)
+- [M5] v4 fast pacing: cuts chosen globally on kicks/snares/hats (DP), 50 shots avg 0.55 s, 45/49 cuts on a real hit (other 4 on the drum grid: 2 in the drumless intro); 50 distinct takes, no A-B-A
+- [M7] grade (user request): "edinburgh" look LUT (slate shadows, warm sandstone highlights, lifted blacks, sat -12%) on all V1 items + 2 inserts of v4, read back
