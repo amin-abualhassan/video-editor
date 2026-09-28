@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.9">
+  <resources>
+    <format id="r1" name="FFVideoFormatRateUndefined" frameDuration="1/24s" width="1920" height="1080"/>
+    <effect id="r2" name="Cross Dissolve" uid="FxPlug:4731E73A-8DAC-4113-9A30-AE85B1761265"/>
+    <asset id="r3" name="v01_27132384fa83" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v01_27132384fa83.mp4" start="0s" duration="72/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r4" name="v02_87d3889733a8" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v02_87d3889733a8.mp4" start="0s" duration="68/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r5" name="v03_cf2f84b75412" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v03_cf2f84b75412.mp4" start="0s" duration="89/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r6" name="v04_0fd3a8810c8d" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v04_0fd3a8810c8d.mp4" start="0s" duration="68/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r7" name="v05_e545dbe490f2" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v05_e545dbe490f2.mp4" start="0s" duration="79/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r8" name="v06_66c1935061ee" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v06_66c1935061ee.mp4" start="0s" duration="79/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r9" name="v07_4b06b3239e5c" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v07_4b06b3239e5c.mp4" start="0s" duration="68/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r10" name="v08_af315f90aca6" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v08_af315f90aca6.mp4" start="0s" duration="79/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r11" name="v09_196d2239fb26" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v09_196d2239fb26.mp4" start="0s" duration="64/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r12" name="v10_0547149ff910" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v10_0547149ff910.mp4" start="0s" duration="65/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r13" name="v11_0dca0401319a" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v11_0dca0401319a.mp4" start="0s" duration="68/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r14" name="v12_349b818b1ba7" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v12_349b818b1ba7.mp4" start="0s" duration="79/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r15" name="v13_c41e4d9c30d2" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v13_c41e4d9c30d2.mp4" start="0s" duration="59/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r16" name="v14_c14838c66ae9" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v14_c14838c66ae9.mp4" start="0s" duration="59/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r17" name="v15_d0fae3e7e85d" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v15_d0fae3e7e85d.mp4" start="0s" duration="79/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r18" name="v16_d7cb2cc1c381" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v16_d7cb2cc1c381.mp4" start="0s" duration="79/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r19" name="v17_0dc15e2ac4dd" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v17_0dc15e2ac4dd.mp4" start="0s" duration="64/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r20" name="v18_60afd5bd371a" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v18_60afd5bd371a.mp4" start="0s" duration="64/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r21" name="v19_96212ffee95e" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v19_96212ffee95e.mp4" start="0s" duration="70/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r22" name="v20_667099e1f0e1" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v20_667099e1f0e1.mp4" start="0s" duration="78/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r23" name="v21_24613d6aaf10" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v21_24613d6aaf10.mp4" start="0s" duration="60/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r24" name="v22_9e37a37afa78" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v22_9e37a37afa78.mp4" start="0s" duration="59/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r25" name="v23_8486be0c2de3" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v23_8486be0c2de3.mp4" start="0s" duration="79/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r26" name="v24_7b3191c2fa4b" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v24_7b3191c2fa4b.mp4" start="0s" duration="78/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r27" name="v25_ff33acb4ba90" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v25_ff33acb4ba90.mp4" start="0s" duration="65/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r28" name="v26_9c35258a1c9e" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v26_9c35258a1c9e.mp4" start="0s" duration="64/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r29" name="v27_242bc6734350" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v27_242bc6734350.mp4" start="0s" duration="68/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r30" name="v28_87420fece206" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v28_87420fece206.mp4" start="0s" duration="79/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r31" name="v29_07fe33128bfb" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v29_07fe33128bfb.mp4" start="0s" duration="59/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r32" name="v30_097efdedabd9" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v30_097efdedabd9.mp4" start="0s" duration="66/24s" hasVideo="1" hasAudio="0" format="r1"/>
+  </resources>
+  <library>
+    <event name="Edinburgh — Cannonball v3">
+      <project name="Edinburgh — Cannonball v3">
+        <sequence format="r1" duration="654/24s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip ref="r3" offset="0/24s" name="v01_27132384fa83" start="24/24s" duration="23/24s" format="r1" tcFormat="NDF"/>
+            <transition name="Cross Dissolve" offset="17/24s" duration="12/24s"><filter-video ref="r2" name="Cross Dissolve"/></transition>
+            <asset-clip ref="r4" offset="23/24s" name="v02_87d3889733a8" start="24/24s" duration="20/24s" format="r1" tcFormat="NDF"/>
+            <transition name="Cross Dissolve" offset="37/24s" duration="12/24s"><filter-video ref="r2" name="Cross Dissolve"/></transition>
+            <asset-clip ref="r5" offset="43/24s" name="v03_cf2f84b75412" start="24/24s" duration="41/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r6" offset="84/24s" name="v04_0fd3a8810c8d" start="24/24s" duration="20/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r7" offset="104/24s" name="v05_e545dbe490f2" start="24/24s" duration="31/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r8" offset="135/24s" name="v06_66c1935061ee" start="24/24s" duration="31/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r9" offset="166/24s" name="v07_4b06b3239e5c" start="24/24s" duration="20/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r10" offset="186/24s" name="v08_af315f90aca6" start="24/24s" duration="31/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r11" offset="217/24s" name="v09_196d2239fb26" start="24/24s" duration="15/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r12" offset="232/24s" name="v10_0547149ff910" start="24/24s" duration="16/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r13" offset="248/24s" name="v11_0dca0401319a" start="24/24s" duration="20/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r14" offset="268/24s" name="v12_349b818b1ba7" start="24/24s" duration="31/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r15" offset="299/24s" name="v13_c41e4d9c30d2" start="24/24s" duration="10/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r16" offset="309/24s" name="v14_c14838c66ae9" start="24/24s" duration="10/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r17" offset="319/24s" name="v15_d0fae3e7e85d" start="24/24s" duration="31/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r18" offset="350/24s" name="v16_d7cb2cc1c381" start="24/24s" duration="31/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r19" offset="381/24s" name="v17_0dc15e2ac4dd" start="24/24s" duration="15/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r20" offset="396/24s" name="v18_60afd5bd371a" start="24/24s" duration="15/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r21" offset="411/24s" name="v19_96212ffee95e" start="24/24s" duration="21/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r22" offset="432/24s" name="v20_667099e1f0e1" start="24/24s" duration="30/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r23" offset="462/24s" name="v21_24613d6aaf10" start="24/24s" duration="11/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r24" offset="473/24s" name="v22_9e37a37afa78" start="24/24s" duration="10/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r25" offset="483/24s" name="v23_8486be0c2de3" start="24/24s" duration="31/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r26" offset="514/24s" name="v24_7b3191c2fa4b" start="24/24s" duration="30/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r27" offset="544/24s" name="v25_ff33acb4ba90" start="24/24s" duration="16/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r28" offset="560/24s" name="v26_9c35258a1c9e" start="24/24s" duration="15/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r29" offset="575/24s" name="v27_242bc6734350" start="24/24s" duration="20/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r30" offset="595/24s" name="v28_87420fece206" start="24/24s" duration="31/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r31" offset="626/24s" name="v29_07fe33128bfb" start="24/24s" duration="10/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r32" offset="636/24s" name="v30_097efdedabd9" start="24/24s" duration="18/24s" format="r1" tcFormat="NDF"/>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

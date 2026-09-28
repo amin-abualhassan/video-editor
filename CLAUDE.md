@@ -11,7 +11,7 @@ This file is the source of truth. Keep it short and current: fix stale lines rat
 - `python` is 3.12 (not `python3`). Node 24 and npx, Git, and FFmpeg/ffprobe are installed. Venv interpreters live at `<venv>/Scripts/python.exe`.
 - Set `PYTHONUTF8=1` in every script, wrapper and MCP env. Otherwise cp1252 crashes on characters like ✓ and →.
 - GPU: RTX 5080 Laptop (Blackwell, sm_120), 16 GB, driver 591.44 (CUDA 13.1). Blackwell needs torch wheels built for CUDA 12.8 or later.
-- Disk C: about 23 GB free (2026-09-25, after the WhisperX + montage envs and models). Montage M1/M6 stop below 10 GB free. Check free space before large renders or intermediates.
+- Disk C: about 18 GB free (2026-09-28). Montage M1/M6 stop below 10 GB free. Check free space before large renders or intermediates.
 - **Resolve: free edition 21.0.4, pinned.** Never update it and never suggest updating (21.1 drops free-edition scripting). Studio-only features are unavailable: external scripting, noise reduction, voice isolation, most AI tools, output above UHD. Never plan around them.
 - Resolve MCP: `C:/Users/Vector/davinci-resolve-mcp` (samuelgursky). It reaches Resolve only through the **in-app bridge**, which the user starts each session with Workspace ▸ Scripts ▸ resolve_bridge. Never re-clone it and never switch it to external scripting.
 
@@ -129,6 +129,16 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
   - Each insert starts on A's exact frame and ends on B's, using the working files' 1 s handles. Not enough handle means a hard cut, logged.
   - ffmpeg's `zoomin` pixelates for about a frame at its peak; prefer `zoom`.
   - Verify with `transitions.py test <job>` (insert frames, boundaries, contact sheet) and `--render` (the final render aligns at offset 0 with each insert; dissolve blend check).
+
+- **Beat sync, learned on edinburgh-cannonball** (2026-09-28): `beat_this` can lock onto the wrong grid on trap/half-time drums (81.7 BPM reported; the drums were 140.85).
+  - `music_analyze` separates the Demucs drum stem, detects kick, snare and hat attacks, and fits the grid to the kicks and snares (`drum_grid`, residual in ms). When `beat_this` disagrees, the drum grid wins and the beats are rebuilt from it.
+  - Style `cuts.mode: "drums"` cuts on real kicks and snares (strength ≥ `accent_min`, shot length within `drum_min_s`/`drum_max_s`); drumless stretches cut on the grid; the drop snaps to the grid.
+  - Audit every cut against the accents or grid and keep it within 1 frame. **Hi-hats are never cut targets.**
+- **Media-pool source jobs:** `inputs.files` (paths analysed in place, read-only), `resolve.project` (the open project), options `bin_prefix` (new "Montage — …" bins), `timeline_name`, `markers: "red"`, `music_peak_db`.
+- **Slow motion from 120 fps:** `slowmo_all` conforms 1:1 with `setpts=N/(F*TB),fps=F`. Without the fps pin the file is 23.976 (119.88/5), and Resolve reads 1 s as frame 23.
+  - Handles are 1 s of *timeline* time.
+  - Pool clips can also be conformed with `SetClipProperty("FPS", "24")` (readback: frames unchanged, duration ×5).
+- **Stabilisation:** the MCP's `Stabilize()` takes no parameters and gives no readback, so use `stabilize: "vidstab"` working files (two-pass, zoom 7%, maxshift 60, maxangle 0.02) and check them with `tools/montage/stab_check.py`.
 
 ## Resolve MCP troubleshooting (walk once, don't loop)
 1. Resolve is closed, or no project is open.

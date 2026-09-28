@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "inserts": [
+    {
+      "id": "tr1",
+      "kind": "whip",
+      "rec": [
+        159,
+        169
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 164,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 40.2,
+      "last_frame_psnr_vs_B": 43.1,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    },
+    {
+      "id": "tr2",
+      "kind": "zoom",
+      "rec": [
+        620,
+        630
+      ],
+      "frames": 10,
+      "frames_ok": true,
+      "cut": 625,
+      "boundary_ok": true,
+      "first_frame_psnr_vs_A": 44.0,
+      "last_frame_psnr_vs_B": 44.5,
+      "first_best_offset": 0,
+      "last_best_offset": 0,
+      "continuity_ok": true
+    }
+  ]
+}

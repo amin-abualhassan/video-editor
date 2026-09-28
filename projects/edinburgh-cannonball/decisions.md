@@ -1,0 +1,36 @@
+# Decisions: edinburgh-cannonball
+
+- [setup] song was not in the media pool; imported C:/Users/Vector/Downloads/tempDownloads/LitheDonToliver-Cannonball.mp3 into bin 'Montage — Music' (user: import it)
+- [M4 input] footage is Rec.709 (Sony CaptureGammaEquation rec709-xvycc in C*M01.XML): not log, no conversion
+- [M1] project fps 24 (user option)
+- [M3] song section 13.73-40.96s of LitheDonToliver-Cannonball.mp3 (8 bars from 13.73s, drop at 6.88s into the section (build into drop)), tempo 81.7 BPM via beat_this
+- [M4] no reference: style from brief + 81.74 BPM music (beats/shot drop 2, text minimal)
+- [M4] style from the brief: 4 beats/shot before the drop, 2 after; <=2 dissolves (calm), <=2 whips/zooms (hits); title EDINBURGH; no grain/flash/punch-ins/ramps
+- [M6] media pool: 56 clips conformed 119.88 -> 24 fps via clip FPS property; readback: frames unchanged, durations x4.999-5.0
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5 review] opener -> c08s1 (bagpiper, Royal Mile: movement + clear subject); last two slots merged into the closer c52s1 (Dugald Stewart Monument) so the reel loops; final 10-frame shot removed
+- [M5 review] transitions by taste: dissolve on the calm verse->build cut and into the closer (loop), one whip on the drop with its whoosh; the planner's whip at 3.3 s and zoom removed
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 18 shots
+- [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -16.3 LUFS, TP -3.8
+- [M6] grade LUT: neutral-warm look (warmth 0.05, contrast 0.08, saturation 0.0)
+- [M7] build attempt 1 failed; retrying
+- [M7] build 1 read back V1 sources 1 frame early: working files were 23.976 fps (setpts conform without fps pin). Fixed (fps=24 after the 1:1 conform), own failed timeline deleted, rebuilt
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 18 shots
+- [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -16.3 LUFS, TP -3.8
+- [M6] grade LUT: neutral-warm look (warmth 0.05, contrast 0.08, saturation 0.0)
+- [user note] shots too long; cut on the faster drum hits instead of the 82 BPM beat -> style cuts.mode=drums (strongest percussive hit within 0.7-1.4 s before the drop, 0.45-0.85 s after), plan v2
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5 review v2] opener c08s1 (bagpiper), closer c52s1 (monument, loops); v2 cuts on drum hits (beat grid where the intro has no drums)
+- [M5 review v2] whip on the drop cut, zoom on the strongest drum hit in the back half, 2 dissolves in the drumless intro; short whoosh on each (-12 dB rel); riser = last 2.5 s before the drop
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 39 shots
+- [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -16.4 LUFS, TP -5.4
+- [M6] grade LUT: neutral-warm look (warmth 0.05, contrast 0.08, saturation 0.0)
+- [M3] beat_this tempo 81.7 BPM does not match the drum grid 140.8 BPM (fit residual 7.3 ms): beats rebuilt from the drums
+- [M3] song section 13.73-40.96s of LitheDonToliver-Cannonball.mp3 (8 bars from 13.73s, drop at 6.88s into the section (build into drop)), tempo 81.7 BPM via beat_this
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [user note 2] cuts were off the drums (median 292 ms from the nearest kick/snare): beat_this locked to 81.7 BPM; the drums say 140.85 BPM (fit residual 7 ms). Rebuilt: Demucs drum stem -> kick/snare onsets -> drum-fitted grid; v3 cuts on real kicks/snares (grid where drumless); audit max 33 ms, <1 frame
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 30 shots
+- [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -16.4 LUFS, TP -5.5
+- [M6] grade LUT: neutral-warm look (warmth 0.05, contrast 0.08, saturation 0.0)

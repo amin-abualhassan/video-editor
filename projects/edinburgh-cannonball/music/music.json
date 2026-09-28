@@ -1,0 +1,2895 @@
+{
+  "source": "C:\\Users\\Vector\\Downloads\\tempDownloads\\LitheDonToliver-Cannonball.mp3",
+  "engine": "beat_this",
+  "tempo": 140.85,
+  "beat_interval": 0.734,
+  "track_duration": 139.807,
+  "section": {
+    "start": 13.7302,
+    "end": 40.9614,
+    "duration": 27.2312,
+    "bars": 8,
+    "why": "8 bars from 13.73s, drop at 6.88s into the section (build into drop)",
+    "fade_out": 1.0
+  },
+  "beats": [
+    0.0921,
+    0.5181,
+    0.9441,
+    1.3701,
+    1.7961,
+    2.2221,
+    2.6481,
+    3.0741,
+    3.5001,
+    3.9261,
+    4.3521,
+    4.7781,
+    5.2041,
+    5.6301,
+    6.0561,
+    6.4821,
+    6.9081,
+    7.3341,
+    7.7601,
+    8.1861,
+    8.6121,
+    9.0381,
+    9.4641,
+    9.8901,
+    10.3161,
+    10.7421,
+    11.1681,
+    11.5941,
+    12.0201,
+    12.4461,
+    12.8721,
+    13.2981,
+    13.7241,
+    14.1501,
+    14.5761,
+    15.0021,
+    15.4281,
+    15.8541,
+    16.2801,
+    16.7061,
+    17.1321,
+    17.5581,
+    17.9841,
+    18.4101,
+    18.8361,
+    19.2621,
+    19.6881,
+    20.1141,
+    20.5401,
+    20.9661,
+    21.3921,
+    21.8181,
+    22.2441,
+    22.6701,
+    23.0961,
+    23.5221,
+    23.9481,
+    24.3741,
+    24.8001,
+    25.2261,
+    25.6521,
+    26.0781,
+    26.5041,
+    26.9301
+  ],
+  "downbeats": [
+    0.0,
+    3.483,
+    6.8833,
+    10.2865,
+    13.694,
+    17.1001,
+    20.5004,
+    23.9035,
+    26.0311
+  ],
+  "energy_beat": [
+    -11.5,
+    -12.1,
+    -12.5,
+    -13.8,
+    -6.0,
+    -14.3,
+    -8.1,
+    -10.5,
+    -6.1,
+    -14.1,
+    -8.1,
+    -10.5,
+    -5.9,
+    -12.0,
+    -13.6,
+    -13.7,
+    -5.4,
+    -8.7,
+    -12.6,
+    -5.0,
+    -7.3,
+    -11.9,
+    -7.9,
+    -10.3,
+    -6.1,
+    -13.6,
+    -8.2,
+    -10.4,
+    -6.3,
+    -13.0,
+    -7.9,
+    -8.4,
+    -14.5,
+    -4.9,
+    -7.6,
+    -12.2,
+    -15.7,
+    -16.8,
+    -5.3,
+    -8.4,
+    -12.8
+  ],
+  "accents": [
+    {
+      "t": 4.358,
+      "s": 1.0
+    },
+    {
+      "t": 4.985,
+      "s": 0.531
+    },
+    {
+      "t": 5.217,
+      "s": 0.475
+    },
+    {
+      "t": 5.635,
+      "s": 0.973
+    },
+    {
+      "t": 7.772,
+      "s": 0.669
+    },
+    {
+      "t": 8.399,
+      "s": 0.58
+    },
+    {
+      "t": 8.608,
+      "s": 0.471
+    },
+    {
+      "t": 8.817,
+      "s": 0.523
+    },
+    {
+      "t": 9.049,
+      "s": 0.434
+    },
+    {
+      "t": 18.406,
+      "s": 0.48
+    },
+    {
+      "t": 19.266,
+      "s": 0.482
+    },
+    {
+      "t": 23.306,
+      "s": 0.62
+    },
+    {
+      "t": 24.792,
+      "s": 0.569
+    },
+    {
+      "t": 26.069,
+      "s": 0.701
+    }
+  ],
+  "drop": 6.8828,
+  "sections": [
+    {
+      "t0": 0.0,
+      "t1": 3.483,
+      "bars": 2,
+      "energy": -11.9,
+      "level": "low",
+      "label": "verse"
+    },
+    {
+      "t0": 3.483,
+      "t1": 6.883,
+      "bars": 1,
+      "energy": -8.8,
+      "level": "mid",
+      "label": "build"
+    },
+    {
+      "t0": 6.883,
+      "t1": 27.231,
+      "bars": 11,
+      "energy": -8.6,
+      "level": "high",
+      "label": "drop"
+    }
+  ],
+  "full_sections": [
+    {
+      "t0": 0.06,
+      "t1": 3.5,
+      "bars": 1,
+      "energy": -25.4,
+      "level": "low",
+      "label": "intro"
+    },
+    {
+      "t0": 3.5,
+      "t1": 10.3822,
+      "bars": 2,
+      "energy": -14.4,
+      "level": "low",
+      "label": "verse"
+    },
+    {
+      "t0": 10.3822,
+      "t1": 17.2132,
+      "bars": 2,
+      "energy": -11.9,
+      "level": "low",
+      "label": "verse"
+    },
+    {
+      "t0": 17.2132,
+      "t1": 20.6135,
+      "bars": 1,
+      "energy": -8.8,
+      "level": "mid",
+      "label": "build"
+    },
+    {
+      "t0": 20.6135,
+      "t1": 54.6307,
+      "bars": 11,
+      "energy": -8.6,
+      "level": "high",
+      "label": "drop"
+    },
+    {
+      "t0": 54.6307,
+      "t1": 58.06,
+      "bars": 1,
+      "energy": -18.0,
+      "level": "low",
+      "label": "verse"
+    },
+    {
+      "t0": 58.06,
+      "t1": 112.5442,
+      "bars": 18,
+      "energy": -9.2,
+      "level": "mid",
+      "label": "verse"
+    },
+    {
+      "t0": 112.5442,
+      "t1": 139.80739229024942,
+      "bars": 9,
+      "energy": -14.9,
+      "level": "low",
+      "label": "outro"
+    }
+  ],
+  "full_drop": 20.613,
+  "audiomap": {
+    "key_moments": [
+      {
+        "t": 106,
+        "kind": "SURGE",
+        "delta": 0.75
+      },
+      {
+        "t": 65,
+        "kind": "SURGE",
+        "delta": 0.73
+      },
+      {
+        "t": 33,
+        "kind": "SURGE",
+        "delta": 0.72
+      },
+      {
+        "t": 23,
+        "kind": "SURGE",
+        "delta": 0.69
+      },
+      {
+        "t": 39,
+        "kind": "DROP",
+        "delta": -0.68
+      },
+      {
+        "t": 22,
+        "kind": "DROP",
+        "delta": -0.67
+      },
+      {
+        "t": 34,
+        "kind": "DROP",
+        "delta": -0.65
+      },
+      {
+        "t": 40,
+        "kind": "SURGE",
+        "delta": 0.65
+      }
+    ],
+    "energy_phases": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "level": "VOID",
+        "energy": 0.07,
+        "feel": {
+          "character": "sparse",
+          "bands": []
+        },
+        "onsets": 1,
+        "onsetRate": 0.2,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 4.0,
+        "end": 7.0,
+        "level": "LOW",
+        "energy": 0.27,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "bass",
+            "low_mid",
+            "sub"
+          ]
+        },
+        "onsets": 2,
+        "onsetRate": 0.7,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 7.0,
+        "end": 8.0,
+        "level": "MEDIUM",
+        "energy": 0.4,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "bass",
+            "low_mid",
+            "sub"
+          ]
+        },
+        "onsets": 0,
+        "onsetRate": 0.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 8.0,
+        "end": 11.0,
+        "level": "LOW",
+        "energy": 0.32,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "bass",
+            "low_mid"
+          ]
+        },
+        "onsets": 0,
+        "onsetRate": 0.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 11.0,
+        "end": 12.0,
+        "level": "MEDIUM",
+        "energy": 0.42,
+        "feel": {
+          "character": "warm",
+          "bands": [
+            "low_mid",
+            "bass"
+          ]
+        },
+        "onsets": 0,
+        "onsetRate": 0.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 12.0,
+        "end": 13.0,
+        "level": "LOW",
+        "energy": 0.37,
+        "feel": {
+          "character": "warm",
+          "bands": [
+            "low_mid",
+            "bass"
+          ]
+        },
+        "onsets": 1,
+        "onsetRate": 1.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 13.0,
+        "end": 15.0,
+        "level": "MEDIUM",
+        "energy": 0.42,
+        "feel": {
+          "character": "warm",
+          "bands": [
+            "low_mid",
+            "bass",
+            "mid"
+          ]
+        },
+        "onsets": 0,
+        "onsetRate": 0.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 15.0,
+        "end": 17.0,
+        "level": "LOW",
+        "energy": 0.38,
+        "feel": {
+          "character": "warm",
+          "bands": [
+            "low_mid",
+            "bass",
+            "mid"
+          ]
+        },
+        "onsets": 1,
+        "onsetRate": 0.5,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 17.0,
+        "end": 19.0,
+        "level": "MEDIUM",
+        "energy": 0.46,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 7,
+        "onsetRate": 3.5,
+        "rolls": [
+          {
+            "start": 17.856,
+            "end": 18.367,
+            "kind": "accel-roll",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [],
+        "density": "dense"
+      },
+      {
+        "start": 19.0,
+        "end": 20.0,
+        "level": "VOID",
+        "energy": 0.18,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 20.0,
+        "end": 21.0,
+        "level": "MEDIUM",
+        "energy": 0.56,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 21.0,
+        "end": 22.0,
+        "level": "HIGH",
+        "energy": 0.84,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 22.0,
+        "end": 23.0,
+        "level": "VOID",
+        "energy": 0.17,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 23.0,
+        "end": 24.0,
+        "level": "HIGH",
+        "energy": 0.87,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 24.0,
+        "end": 26.0,
+        "level": "MEDIUM",
+        "energy": 0.49,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 8,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "medium"
+      },
+      {
+        "start": 26.0,
+        "end": 27.0,
+        "level": "LOW",
+        "energy": 0.3,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 27.0,
+        "end": 28.0,
+        "level": "MEDIUM",
+        "energy": 0.43,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 28.0,
+        "end": 29.0,
+        "level": "HIGH",
+        "energy": 0.69,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "mid"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 29.0,
+        "end": 30.0,
+        "level": "LOW",
+        "energy": 0.33,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 30.0,
+        "end": 32.0,
+        "level": "HIGH",
+        "energy": 0.82,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 8,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "medium"
+      },
+      {
+        "start": 32.0,
+        "end": 33.0,
+        "level": "LOW",
+        "energy": 0.28,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass",
+            "mid"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 33.0,
+        "end": 34.0,
+        "level": "HIGH",
+        "energy": 1.0,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [
+          {
+            "start": 33.599,
+            "end": 34.389,
+            "kind": "accel-roll",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 34.0,
+        "end": 35.0,
+        "level": "LOW",
+        "energy": 0.35,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [
+          {
+            "start": 33.599,
+            "end": 34.389,
+            "kind": "accel-roll",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 35.0,
+        "end": 36.0,
+        "level": "MEDIUM",
+        "energy": 0.55,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "mid"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 36.0,
+        "end": 37.0,
+        "level": "LOW",
+        "energy": 0.31,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 37.0,
+        "end": 38.0,
+        "level": "MEDIUM",
+        "energy": 0.62,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 38.0,
+        "end": 39.0,
+        "level": "HIGH",
+        "energy": 0.89,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 39.0,
+        "end": 40.0,
+        "level": "LOW",
+        "energy": 0.2,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 40.0,
+        "end": 41.0,
+        "level": "HIGH",
+        "energy": 0.86,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 41.0,
+        "end": 42.0,
+        "level": "LOW",
+        "energy": 0.34,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 42.0,
+        "end": 43.0,
+        "level": "MEDIUM",
+        "energy": 0.44,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "mid",
+            "bass"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 43.0,
+        "end": 44.0,
+        "level": "LOW",
+        "energy": 0.25,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 44.0,
+        "end": 45.0,
+        "level": "MEDIUM",
+        "energy": 0.45,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 45.0,
+        "end": 46.0,
+        "level": "HIGH",
+        "energy": 0.73,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "low_mid"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 46.0,
+        "end": 47.0,
+        "level": "LOW",
+        "energy": 0.2,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 47.0,
+        "end": 49.0,
+        "level": "HIGH",
+        "energy": 0.84,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 6,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "medium"
+      },
+      {
+        "start": 49.0,
+        "end": 50.0,
+        "level": "LOW",
+        "energy": 0.32,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "mid",
+            "low_mid",
+            "bass"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 50.0,
+        "end": 51.0,
+        "level": "HIGH",
+        "energy": 0.93,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 51.0,
+        "end": 52.0,
+        "level": "LOW",
+        "energy": 0.33,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 52.0,
+        "end": 53.0,
+        "level": "MEDIUM",
+        "energy": 0.56,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "low_mid"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 53.0,
+        "end": 54.0,
+        "level": "LOW",
+        "energy": 0.29,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 54.0,
+        "end": 55.0,
+        "level": "MEDIUM",
+        "energy": 0.59,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 55.0,
+        "end": 56.0,
+        "level": "VOID",
+        "energy": 0.17,
+        "feel": {
+          "character": "warm",
+          "bands": [
+            "low_mid",
+            "bass",
+            "mid",
+            "presence"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 56.0,
+        "end": 58.0,
+        "level": "LOW",
+        "energy": 0.23,
+        "feel": {
+          "character": "warm",
+          "bands": [
+            "low_mid",
+            "mid",
+            "bass",
+            "presence"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 2.5,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 58.0,
+        "end": 59.0,
+        "level": "VOID",
+        "energy": 0.01,
+        "feel": {
+          "character": "sparse",
+          "bands": []
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 59.0,
+        "end": 60.0,
+        "level": "MEDIUM",
+        "energy": 0.45,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 60.0,
+        "end": 61.0,
+        "level": "LOW",
+        "energy": 0.25,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 61.0,
+        "end": 62.0,
+        "level": "MEDIUM",
+        "energy": 0.47,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 2,
+        "onsetRate": 2.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 62.0,
+        "end": 63.0,
+        "level": "HIGH",
+        "energy": 0.71,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 63.0,
+        "end": 65.0,
+        "level": "VOID",
+        "energy": 0.16,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass",
+            "low_mid"
+          ]
+        },
+        "onsets": 6,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 65.0,
+        "end": 66.0,
+        "level": "HIGH",
+        "energy": 0.88,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 66.0,
+        "end": 67.0,
+        "level": "LOW",
+        "energy": 0.3,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 67.0,
+        "end": 68.0,
+        "level": "HIGH",
+        "energy": 0.81,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 68.0,
+        "end": 69.0,
+        "level": "LOW",
+        "energy": 0.36,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 69.0,
+        "end": 70.0,
+        "level": "MEDIUM",
+        "energy": 0.58,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 70.0,
+        "end": 71.0,
+        "level": "LOW",
+        "energy": 0.3,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 71.0,
+        "end": 73.0,
+        "level": "HIGH",
+        "energy": 0.79,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 8,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "medium"
+      },
+      {
+        "start": 73.0,
+        "end": 74.0,
+        "level": "LOW",
+        "energy": 0.26,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 74.0,
+        "end": 75.0,
+        "level": "HIGH",
+        "energy": 0.82,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 75.0,
+        "end": 76.0,
+        "level": "LOW",
+        "energy": 0.31,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 76.0,
+        "end": 77.0,
+        "level": "MEDIUM",
+        "energy": 0.48,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "mid"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 77.0,
+        "end": 78.0,
+        "level": "LOW",
+        "energy": 0.27,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 78.0,
+        "end": 79.0,
+        "level": "MEDIUM",
+        "energy": 0.44,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 79.0,
+        "end": 80.0,
+        "level": "HIGH",
+        "energy": 0.78,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [
+          {
+            "start": 79.97,
+            "end": 80.364,
+            "kind": "fill",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 80.0,
+        "end": 81.0,
+        "level": "LOW",
+        "energy": 0.3,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [
+          {
+            "start": 79.97,
+            "end": 80.364,
+            "kind": "fill",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 81.0,
+        "end": 83.0,
+        "level": "HIGH",
+        "energy": 0.82,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 7,
+        "onsetRate": 3.5,
+        "rolls": [],
+        "hardStops": [],
+        "density": "medium"
+      },
+      {
+        "start": 83.0,
+        "end": 84.0,
+        "level": "LOW",
+        "energy": 0.33,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "low_mid"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 84.0,
+        "end": 85.0,
+        "level": "MEDIUM",
+        "energy": 0.59,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [
+          85
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 85.0,
+        "end": 86.0,
+        "level": "LOW",
+        "energy": 0.33,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 2,
+        "onsetRate": 2.0,
+        "rolls": [
+          {
+            "start": 85.937,
+            "end": 86.936,
+            "kind": "fill",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [
+          85
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 86.0,
+        "end": 87.0,
+        "level": "MEDIUM",
+        "energy": 0.6,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 6,
+        "onsetRate": 6.0,
+        "rolls": [
+          {
+            "start": 85.937,
+            "end": 86.936,
+            "kind": "fill",
+            "drum": "hihat"
+          }
+        ],
+        "hardStops": [
+          87
+        ],
+        "density": "dense"
+      },
+      {
+        "start": 87.0,
+        "end": 88.0,
+        "level": "LOW",
+        "energy": 0.33,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          87
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 88.0,
+        "end": 89.0,
+        "level": "MEDIUM",
+        "energy": 0.6,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 89.0,
+        "end": 90.0,
+        "level": "HIGH",
+        "energy": 0.9,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          90
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 90.0,
+        "end": 91.0,
+        "level": "LOW",
+        "energy": 0.3,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          90
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 91.0,
+        "end": 92.0,
+        "level": "HIGH",
+        "energy": 0.84,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          92
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 92.0,
+        "end": 93.0,
+        "level": "LOW",
+        "energy": 0.23,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [
+          92
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 93.0,
+        "end": 94.0,
+        "level": "MEDIUM",
+        "energy": 0.52,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "low_mid"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 94.0,
+        "end": 95.0,
+        "level": "LOW",
+        "energy": 0.26,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 2,
+        "onsetRate": 2.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 95.0,
+        "end": 96.0,
+        "level": "MEDIUM",
+        "energy": 0.51,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 96.0,
+        "end": 97.0,
+        "level": "HIGH",
+        "energy": 0.75,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 5,
+        "onsetRate": 5.0,
+        "rolls": [],
+        "hardStops": [
+          97
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 97.0,
+        "end": 98.0,
+        "level": "LOW",
+        "energy": 0.3,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          97
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 98.0,
+        "end": 100.0,
+        "level": "HIGH",
+        "energy": 0.83,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 8,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          100
+        ],
+        "density": "medium"
+      },
+      {
+        "start": 100.0,
+        "end": 102.0,
+        "level": "LOW",
+        "energy": 0.32,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 6,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [
+          100
+        ],
+        "density": "medium"
+      },
+      {
+        "start": 102.0,
+        "end": 104.0,
+        "level": "MEDIUM",
+        "energy": 0.5,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 7,
+        "onsetRate": 3.5,
+        "rolls": [],
+        "hardStops": [
+          104
+        ],
+        "density": "medium"
+      },
+      {
+        "start": 104.0,
+        "end": 105.0,
+        "level": "LOW",
+        "energy": 0.24,
+        "feel": {
+          "character": "sparse",
+          "bands": [
+            "bass",
+            "low_mid",
+            "mid"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          104
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 105.0,
+        "end": 106.0,
+        "level": "VOID",
+        "energy": 0.17,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 2,
+        "onsetRate": 2.0,
+        "rolls": [],
+        "hardStops": [],
+        "density": "sparse"
+      },
+      {
+        "start": 106.0,
+        "end": 107.0,
+        "level": "HIGH",
+        "energy": 0.91,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          107
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 107.0,
+        "end": 108.0,
+        "level": "LOW",
+        "energy": 0.31,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub",
+            "bass"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          107
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 108.0,
+        "end": 109.0,
+        "level": "HIGH",
+        "energy": 0.82,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          109
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 109.0,
+        "end": 110.0,
+        "level": "LOW",
+        "energy": 0.34,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 3,
+        "onsetRate": 3.0,
+        "rolls": [],
+        "hardStops": [
+          109
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 110.0,
+        "end": 111.0,
+        "level": "MEDIUM",
+        "energy": 0.59,
+        "feel": {
+          "character": "heavy",
+          "bands": [
+            "sub"
+          ]
+        },
+        "onsets": 4,
+        "onsetRate": 4.0,
+        "rolls": [],
+        "hardStops": [
+          111
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 111.0,
+        "end": 113.0,
+        "level": "VOID",
+        "energy": 0.04,
+        "feel": {
+          "character": "sparse",
+          "bands": []
+        },
+        "onsets": 1,
+        "onsetRate": 0.5,
+        "rolls": [],
+        "hardStops": [
+          111
+        ],
+        "density": "sparse"
+      },
+      {
+        "start": 113.0,
+        "end": 139.8,
+        "level": "LOW",
+        "energy": 0.29,
+        "feel": {
+          "character": "warm",
+          "bands": [
+            "low_mid",
+            "bass",
+            "mid"
+          ]
+        },
+        "onsets": 14,
+        "onsetRate": 0.5,
+        "rolls": [],
+        "hardStops": [],
+        "density": "medium"
+      }
+    ],
+    "bpm": 143.6
+  },
+  "kicks": [
+    {
+      "t": 3.49,
+      "s": 0.446
+    },
+    {
+      "t": 4.344,
+      "s": 0.048
+    },
+    {
+      "t": 5.622,
+      "s": 0.527
+    },
+    {
+      "t": 6.932,
+      "s": 0.057
+    },
+    {
+      "t": 7.756,
+      "s": 0.044
+    },
+    {
+      "t": 9.034,
+      "s": 1.0
+    },
+    {
+      "t": 9.672,
+      "s": 0.036
+    },
+    {
+      "t": 10.314,
+      "s": 0.611
+    },
+    {
+      "t": 11.168,
+      "s": 0.041
+    },
+    {
+      "t": 12.476,
+      "s": 0.132
+    },
+    {
+      "t": 13.758,
+      "s": 0.051
+    },
+    {
+      "t": 14.578,
+      "s": 0.043
+    },
+    {
+      "t": 15.886,
+      "s": 0.064
+    },
+    {
+      "t": 16.496,
+      "s": 0.045
+    },
+    {
+      "t": 17.168,
+      "s": 0.084
+    },
+    {
+      "t": 17.99,
+      "s": 0.025
+    },
+    {
+      "t": 19.3,
+      "s": 0.063
+    },
+    {
+      "t": 21.404,
+      "s": 0.044
+    },
+    {
+      "t": 22.688,
+      "s": 0.029
+    },
+    {
+      "t": 23.32,
+      "s": 0.035
+    },
+    {
+      "t": 24.816,
+      "s": 0.055
+    }
+  ],
+  "snares": [
+    {
+      "t": 3.492,
+      "s": 0.755
+    },
+    {
+      "t": 4.342,
+      "s": 0.865
+    },
+    {
+      "t": 5.182,
+      "s": 0.139
+    },
+    {
+      "t": 5.396,
+      "s": 0.626
+    },
+    {
+      "t": 5.622,
+      "s": 1.0
+    },
+    {
+      "t": 6.904,
+      "s": 0.165
+    },
+    {
+      "t": 7.754,
+      "s": 0.921
+    },
+    {
+      "t": 9.034,
+      "s": 0.955
+    },
+    {
+      "t": 9.674,
+      "s": 0.791
+    },
+    {
+      "t": 10.316,
+      "s": 0.681
+    },
+    {
+      "t": 11.166,
+      "s": 0.774
+    },
+    {
+      "t": 12.446,
+      "s": 0.657
+    },
+    {
+      "t": 14.578,
+      "s": 0.856
+    },
+    {
+      "t": 15.858,
+      "s": 0.401
+    },
+    {
+      "t": 16.498,
+      "s": 0.814
+    },
+    {
+      "t": 17.14,
+      "s": 0.099
+    },
+    {
+      "t": 17.99,
+      "s": 0.807
+    },
+    {
+      "t": 19.27,
+      "s": 0.452
+    },
+    {
+      "t": 21.402,
+      "s": 0.844
+    },
+    {
+      "t": 22.682,
+      "s": 0.349
+    },
+    {
+      "t": 23.322,
+      "s": 0.748
+    },
+    {
+      "t": 24.812,
+      "s": 0.751
+    },
+    {
+      "t": 26.094,
+      "s": 0.399
+    }
+  ],
+  "hats": [
+    {
+      "t": 3.49,
+      "s": 0.526
+    },
+    {
+      "t": 3.536,
+      "s": 0.158
+    },
+    {
+      "t": 3.592,
+      "s": 0.151
+    },
+    {
+      "t": 4.134,
+      "s": 0.306
+    },
+    {
+      "t": 4.342,
+      "s": 0.896
+    },
+    {
+      "t": 4.562,
+      "s": 0.561
+    },
+    {
+      "t": 4.774,
+      "s": 0.535
+    },
+    {
+      "t": 4.988,
+      "s": 0.597
+    },
+    {
+      "t": 5.202,
+      "s": 0.559
+    },
+    {
+      "t": 5.622,
+      "s": 0.46
+    },
+    {
+      "t": 5.736,
+      "s": 0.128
+    },
+    {
+      "t": 5.842,
+      "s": 0.148
+    },
+    {
+      "t": 6.052,
+      "s": 0.36
+    },
+    {
+      "t": 6.268,
+      "s": 0.363
+    },
+    {
+      "t": 6.48,
+      "s": 0.564
+    },
+    {
+      "t": 6.694,
+      "s": 0.628
+    },
+    {
+      "t": 6.902,
+      "s": 0.493
+    },
+    {
+      "t": 6.976,
+      "s": 0.147
+    },
+    {
+      "t": 7.546,
+      "s": 0.436
+    },
+    {
+      "t": 7.752,
+      "s": 0.957
+    },
+    {
+      "t": 7.974,
+      "s": 0.582
+    },
+    {
+      "t": 8.184,
+      "s": 0.661
+    },
+    {
+      "t": 8.4,
+      "s": 0.621
+    },
+    {
+      "t": 8.612,
+      "s": 0.564
+    },
+    {
+      "t": 9.034,
+      "s": 0.435
+    },
+    {
+      "t": 9.106,
+      "s": 0.174
+    },
+    {
+      "t": 9.262,
+      "s": 0.171
+    },
+    {
+      "t": 9.464,
+      "s": 0.342
+    },
+    {
+      "t": 9.674,
+      "s": 0.871
+    },
+    {
+      "t": 9.892,
+      "s": 0.551
+    },
+    {
+      "t": 10.106,
+      "s": 0.574
+    },
+    {
+      "t": 10.314,
+      "s": 0.547
+    },
+    {
+      "t": 10.388,
+      "s": 0.144
+    },
+    {
+      "t": 10.958,
+      "s": 0.33
+    },
+    {
+      "t": 11.166,
+      "s": 0.823
+    },
+    {
+      "t": 11.386,
+      "s": 0.504
+    },
+    {
+      "t": 11.598,
+      "s": 0.551
+    },
+    {
+      "t": 11.812,
+      "s": 0.572
+    },
+    {
+      "t": 12.024,
+      "s": 0.567
+    },
+    {
+      "t": 12.446,
+      "s": 0.407
+    },
+    {
+      "t": 12.878,
+      "s": 0.358
+    },
+    {
+      "t": 13.092,
+      "s": 0.386
+    },
+    {
+      "t": 13.304,
+      "s": 0.566
+    },
+    {
+      "t": 13.518,
+      "s": 0.619
+    },
+    {
+      "t": 13.726,
+      "s": 0.468
+    },
+    {
+      "t": 13.774,
+      "s": 0.166
+    },
+    {
+      "t": 14.37,
+      "s": 0.465
+    },
+    {
+      "t": 14.578,
+      "s": 0.822
+    },
+    {
+      "t": 14.798,
+      "s": 0.57
+    },
+    {
+      "t": 15.01,
+      "s": 0.513
+    },
+    {
+      "t": 15.224,
+      "s": 0.59
+    },
+    {
+      "t": 15.436,
+      "s": 0.522
+    },
+    {
+      "t": 15.858,
+      "s": 0.466
+    },
+    {
+      "t": 16.29,
+      "s": 0.325
+    },
+    {
+      "t": 16.498,
+      "s": 0.902
+    },
+    {
+      "t": 16.716,
+      "s": 0.438
+    },
+    {
+      "t": 16.93,
+      "s": 0.698
+    },
+    {
+      "t": 17.138,
+      "s": 0.545
+    },
+    {
+      "t": 17.184,
+      "s": 0.199
+    },
+    {
+      "t": 17.782,
+      "s": 0.344
+    },
+    {
+      "t": 17.99,
+      "s": 0.929
+    },
+    {
+      "t": 18.21,
+      "s": 0.581
+    },
+    {
+      "t": 18.422,
+      "s": 0.642
+    },
+    {
+      "t": 18.636,
+      "s": 0.589
+    },
+    {
+      "t": 18.848,
+      "s": 0.537
+    },
+    {
+      "t": 19.27,
+      "s": 0.421
+    },
+    {
+      "t": 19.49,
+      "s": 0.145
+    },
+    {
+      "t": 19.702,
+      "s": 0.342
+    },
+    {
+      "t": 19.916,
+      "s": 0.375
+    },
+    {
+      "t": 20.128,
+      "s": 0.535
+    },
+    {
+      "t": 20.342,
+      "s": 0.633
+    },
+    {
+      "t": 20.55,
+      "s": 0.446
+    },
+    {
+      "t": 20.624,
+      "s": 0.128
+    },
+    {
+      "t": 21.194,
+      "s": 0.436
+    },
+    {
+      "t": 21.402,
+      "s": 1.0
+    },
+    {
+      "t": 21.62,
+      "s": 0.483
+    },
+    {
+      "t": 21.834,
+      "s": 0.52
+    },
+    {
+      "t": 22.048,
+      "s": 0.64
+    },
+    {
+      "t": 22.26,
+      "s": 0.612
+    },
+    {
+      "t": 22.682,
+      "s": 0.418
+    },
+    {
+      "t": 22.792,
+      "s": 0.136
+    },
+    {
+      "t": 23.114,
+      "s": 0.334
+    },
+    {
+      "t": 23.32,
+      "s": 0.88
+    },
+    {
+      "t": 23.54,
+      "s": 0.576
+    },
+    {
+      "t": 23.754,
+      "s": 0.646
+    },
+    {
+      "t": 23.962,
+      "s": 0.452
+    },
+    {
+      "t": 24.008,
+      "s": 0.143
+    },
+    {
+      "t": 24.606,
+      "s": 0.325
+    },
+    {
+      "t": 24.814,
+      "s": 0.89
+    },
+    {
+      "t": 25.034,
+      "s": 0.578
+    },
+    {
+      "t": 25.246,
+      "s": 0.659
+    },
+    {
+      "t": 25.46,
+      "s": 0.637
+    },
+    {
+      "t": 25.672,
+      "s": 0.542
+    },
+    {
+      "t": 26.094,
+      "s": 0.397
+    },
+    {
+      "t": 26.192,
+      "s": 0.142
+    },
+    {
+      "t": 26.524,
+      "s": 0.255
+    },
+    {
+      "t": 26.74,
+      "s": 0.19
+    },
+    {
+      "t": 26.952,
+      "s": 0.174
+    }
+  ],
+  "drum_grid": {
+    "unit": 0.213,
+    "phase": 0.0921,
+    "beat": 0.426,
+    "bar": 1.704,
+    "bpm": 140.85,
+    "residual_ms": 7.3
+  },
+  "drums": [
+    {
+      "t": 3.49,
+      "s": 0.446,
+      "kind": "kick"
+    },
+    {
+      "t": 3.492,
+      "s": 0.755,
+      "kind": "snare"
+    },
+    {
+      "t": 4.342,
+      "s": 0.865,
+      "kind": "snare"
+    },
+    {
+      "t": 4.344,
+      "s": 0.048,
+      "kind": "kick"
+    },
+    {
+      "t": 5.182,
+      "s": 0.139,
+      "kind": "snare"
+    },
+    {
+      "t": 5.396,
+      "s": 0.626,
+      "kind": "snare"
+    },
+    {
+      "t": 5.622,
+      "s": 0.527,
+      "kind": "kick"
+    },
+    {
+      "t": 5.622,
+      "s": 1.0,
+      "kind": "snare"
+    },
+    {
+      "t": 6.904,
+      "s": 0.165,
+      "kind": "snare"
+    },
+    {
+      "t": 6.932,
+      "s": 0.057,
+      "kind": "kick"
+    },
+    {
+      "t": 7.754,
+      "s": 0.921,
+      "kind": "snare"
+    },
+    {
+      "t": 7.756,
+      "s": 0.044,
+      "kind": "kick"
+    },
+    {
+      "t": 9.034,
+      "s": 1.0,
+      "kind": "kick"
+    },
+    {
+      "t": 9.034,
+      "s": 0.955,
+      "kind": "snare"
+    },
+    {
+      "t": 9.672,
+      "s": 0.036,
+      "kind": "kick"
+    },
+    {
+      "t": 9.674,
+      "s": 0.791,
+      "kind": "snare"
+    },
+    {
+      "t": 10.314,
+      "s": 0.611,
+      "kind": "kick"
+    },
+    {
+      "t": 10.316,
+      "s": 0.681,
+      "kind": "snare"
+    },
+    {
+      "t": 11.166,
+      "s": 0.774,
+      "kind": "snare"
+    },
+    {
+      "t": 11.168,
+      "s": 0.041,
+      "kind": "kick"
+    },
+    {
+      "t": 12.446,
+      "s": 0.657,
+      "kind": "snare"
+    },
+    {
+      "t": 12.476,
+      "s": 0.132,
+      "kind": "kick"
+    },
+    {
+      "t": 13.758,
+      "s": 0.051,
+      "kind": "kick"
+    },
+    {
+      "t": 14.578,
+      "s": 0.043,
+      "kind": "kick"
+    },
+    {
+      "t": 14.578,
+      "s": 0.856,
+      "kind": "snare"
+    },
+    {
+      "t": 15.858,
+      "s": 0.401,
+      "kind": "snare"
+    },
+    {
+      "t": 15.886,
+      "s": 0.064,
+      "kind": "kick"
+    },
+    {
+      "t": 16.496,
+      "s": 0.045,
+      "kind": "kick"
+    },
+    {
+      "t": 16.498,
+      "s": 0.814,
+      "kind": "snare"
+    },
+    {
+      "t": 17.14,
+      "s": 0.099,
+      "kind": "snare"
+    },
+    {
+      "t": 17.168,
+      "s": 0.084,
+      "kind": "kick"
+    },
+    {
+      "t": 17.99,
+      "s": 0.025,
+      "kind": "kick"
+    },
+    {
+      "t": 17.99,
+      "s": 0.807,
+      "kind": "snare"
+    },
+    {
+      "t": 19.27,
+      "s": 0.452,
+      "kind": "snare"
+    },
+    {
+      "t": 19.3,
+      "s": 0.063,
+      "kind": "kick"
+    },
+    {
+      "t": 21.402,
+      "s": 0.844,
+      "kind": "snare"
+    },
+    {
+      "t": 21.404,
+      "s": 0.044,
+      "kind": "kick"
+    },
+    {
+      "t": 22.682,
+      "s": 0.349,
+      "kind": "snare"
+    },
+    {
+      "t": 22.688,
+      "s": 0.029,
+      "kind": "kick"
+    },
+    {
+      "t": 23.32,
+      "s": 0.035,
+      "kind": "kick"
+    },
+    {
+      "t": 23.322,
+      "s": 0.748,
+      "kind": "snare"
+    },
+    {
+      "t": 24.812,
+      "s": 0.751,
+      "kind": "snare"
+    },
+    {
+      "t": 24.816,
+      "s": 0.055,
+      "kind": "kick"
+    },
+    {
+      "t": 26.094,
+      "s": 0.399,
+      "kind": "snare"
+    }
+  ],
+  "beat_this_beats": [
+    0.0,
+    0.8882,
+    1.7256,
+    2.5898,
+    3.483,
+    4.3349,
+    5.1679,
+    6.03,
+    6.8833,
+    7.7396,
+    8.5726,
+    9.4298,
+    10.2865,
+    11.1298,
+    11.5505,
+    11.9772,
+    12.4053,
+    12.8378,
+    13.2209,
+    13.694,
+    14.08,
+    14.5024,
+    15.3789,
+    16.2148,
+    17.1001,
+    17.9563,
+    18.7545,
+    19.647,
+    20.5004,
+    21.3566,
+    22.1896,
+    23.0357,
+    23.4698,
+    23.9035,
+    24.336,
+    24.7453,
+    25.1898,
+    25.6407,
+    26.0311,
+    26.4389,
+    26.8409
+  ]
+}

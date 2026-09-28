@@ -25,10 +25,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mcommon import (HF, audio_chain, decide, ensure_venv, ffmpeg, free_gb, job_path, latest, load_job, load_json, params_hash,  # noqa: E402
+from mcommon import (HF, audio_chain, decide, ensure_venv, ffmpeg, free_gb, run, job_path, latest, load_job, load_json, params_hash,  # noqa: E402
                      parse_rate, save_job, save_json)
 
 HANDLE = 1.0
+STAB: dict = {}          # job option stabilize=vidstab -> {"mode": "vidstab", ...}
+GRADE_MATCH: dict = {}   # shot id -> (r, g, b) gains that pull each shot toward the group median
 TONEMAP = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 
 
@@ -147,19 +149,29 @@ def working_file(jd: Path, it: dict, F: int, W: int, H: int) -> dict:
     fdur = float(info["format"]["duration"])
     speed = float(s.get("speed", 1.0))
     t_in, t_out = float(s["t_in"]), float(s["t_out"])
-    h_in = min(HANDLE, t_in)
-    h_out = min(HANDLE, max(0.0, fdur - t_out - 0.05))
+    hs = HANDLE * speed if (speed < 1 and (s.get("fps") or 0) > 45) else HANDLE   # conformed slow-mo: 1 s of TIMELINE handle
+    h_in = min(hs, t_in)
+    h_out = min(hs, max(0.0, fdur - t_out - 0.05))
     a, b = t_in - h_in, t_out + h_out
     rf = it.get("reframe") or {"mode": "none"}
     tracked = rf.get("mode") == "tracked"
-    key = params_hash(src, round(a, 3), round(b, 3), speed, F, bool(s.get("hdr")), tracked, W, H, 2)
+    key = params_hash(src, round(a, 3), round(b, 3), speed, F, bool(s.get("hdr")), tracked, W, H, 4, STAB, GRADE_MATCH.get(it.get("shot")))
     out = jd / "media" / f"{it['id']}_{key}.mp4"
     chain = []
     if s.get("hdr"):
         chain.append(TONEMAP)
-    if speed < 1:
-        chain.append(f"setpts={1 / speed:.6f}*PTS")
-    chain.append(f"fps={F}")
+    stab = STAB.get("mode") == "vidstab"
+    if stab:
+        chain.append("__VIDSTAB__")
+    gm = GRADE_MATCH.get(it.get("shot"))
+    if gm:
+        chain.append(f"colorchannelmixer=rr={gm[0]:.4f}:gg={gm[1]:.4f}:bb={gm[2]:.4f}")
+    if speed < 1 and (s.get("fps") or 0) > 45:
+        chain.append(f"setpts=N/({F}*TB),fps={F}")   # conform 1:1 (no retime/blend); fps pins the stream to exactly F (else 119.88/5 = 23.976)
+    else:
+        if speed < 1:
+            chain.append(f"setpts={1 / speed:.6f}*PTS")
+        chain.append(f"fps={F}")
     st = info["streams"][0]
     rot = 0
     for sd in st.get("side_data_list", []) or []:
@@ -184,7 +196,18 @@ def working_file(jd: Path, it: dict, F: int, W: int, H: int) -> dict:
     elif max(sw, sh) > 2 * max(W, H):
         chain.append(f"scale='if(gt(iw,ih),{2 * max(W, H)},-2)':'if(gt(iw,ih),-2,{2 * max(W, H)})':flags=lanczos")
     chain.append("format=yuv420p")
+    if not out.exists() and stab:
+        trf = out.with_suffix(".trf")
+        run(["ffmpeg", "-hide_banner", "-v", "error", "-y", "-ss", f"{a:.4f}", "-t", f"{b - a:.4f}", "-i", src, "-vf",
+             f"vidstabdetect=shakiness={STAB.get('shakiness', 6)}:accuracy=15:result={trf.name}", "-f", "null", "-"], cwd=str(out.parent))
+        vt = (f"vidstabtransform=input={trf.name}:smoothing={STAB.get('smoothing', 30)}:optzoom=0:zoom={STAB.get('zoom', 7)}:"
+              f"maxshift={STAB.get('maxshift', 60)}:maxangle={STAB.get('maxangle', 0.02)}:interpol=bicubic,unsharp=5:5:0.4:3:3:0.2")
+        chain = [vt if c == "__VIDSTAB__" else c for c in chain]
+        run(["ffmpeg", "-hide_banner", "-v", "error", "-y", "-ss", f"{a:.4f}", "-t", f"{b - a:.4f}", "-i", src, "-vf", ",".join(chain), "-an",
+             "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-g", str(max(1, F // 2)), "-bf", "0",
+             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", out.name], cwd=str(out.parent))
     if not out.exists():
+        chain = [c for c in chain if c != "__VIDSTAB__"]
         ffmpeg("-ss", f"{a:.4f}", "-t", f"{b - a:.4f}", "-i", src, "-vf", ",".join(chain), "-an",
                "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-g", str(max(1, F // 2)), "-bf", "0",
                "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", str(out))
@@ -323,15 +346,31 @@ def main() -> None:
     F, W, H, D = int(parse_rate(plan["fps"])), plan["width"], plan["height"], plan["duration_frames"]
     style = load_json(jd / "reference" / "style.json")
     (jd / "media").mkdir(exist_ok=True)
+    if job["options"].get("stabilize") == "vidstab":
+        STAB.update({"mode": "vidstab", **(job["options"].get("stab_params") or {})})
+    if job["options"].get("grade_match"):
+        nums = {x["id"]: x for x in load_json(jd / "catalog" / "numbers.json")["shots"]}
+        used = [it["shot"] for tk in plan["tracks"].values() for it in tk if "source" in it and it.get("shot") in nums]
+        if used:
+            import statistics
+            med = [statistics.median(nums[u]["mean_rgb"][c] for u in used) for c in range(3)]
+            for u in set(used):
+                m = nums[u]["mean_rgb"]
+                GRADE_MATCH[u] = tuple(max(0.92, min(1.08, (med[c] / max(1.0, m[c])) ** 0.5)) for c in range(3))
+            decide(jd, "M6", f"grade: per-shot colour match toward the group median (gains capped +-8%) on {len(set(used))} shots")
     est = sum((it["rec_out"] - it["rec_in"]) / F + 2 for tk in plan["tracks"].values() for it in tk if "source" in it) * 25e6 / 8 / 1e9
     if free_gb() - est < 10:
         print(f"DISK: ~{est:.1f} GB of working files would leave < 10 GB free")
         sys.exit(30)
-    # video pieces
+    # video pieces (working files built in parallel)
+    from concurrent.futures import ThreadPoolExecutor
+    src_items = [it for items in plan["tracks"].values() for it in items if "source" in it]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        built = dict(zip([id(x) for x in src_items], ex.map(lambda x: working_file(jd, x, F, W, H), src_items)))
     for tk, items in plan["tracks"].items():
         for it in items:
             if "source" in it:
-                it.update(working_file(jd, it, F, W, H))
+                it.update(built[id(it)])
                 if it.get("degraded"):
                     plan["degraded"].append({"what": f"{it['id']} reframe", "why": it["degraded"]})
                     decide(jd, "M6", f"degraded {it['id']}: {it['degraded']}")
@@ -354,7 +393,7 @@ def main() -> None:
                 rg = it["regen"]
                 dur = (it["rec_out"] - it["rec_in"]) / F
                 out = jd / "graphics" / f"text_{it['text_id']}_v{v}.mov"
-                over = {"y": rg.get("y", 42)}
+                over = {"y": rg.get("y", 42), **({"size": rg["size"]} if rg.get("size") else {})}
                 if rg.get("times"):
                     over["times"] = json.dumps(rg["times"])
                 r = subprocess.run([sys.executable, str(Path(__file__).with_name("text_render.py")), "--preset", rg["preset"],
@@ -443,7 +482,11 @@ def main() -> None:
     # loudness: the music is mastered with loudnorm (-14.5 LUFS, TP -2 dBTP; true-peak aware); SFX/ambience sit
     # at their planned level relative to a -6 dBFS music peak; then the whole planned mix is rendered offline and
     # measured. True peak over -1.2: SFX down first (max 6 dB), then a final trim on everything.
+    mpk = job["options"].get("music_peak_db")
     for it in plan["audio"].get("A1", []):
+        if it["kind"] == "music" and mpk is not None:
+            it["volume_db"] = round(float(mpk) - it["peak_dbfs"], 2)   # this job: music peaks at the requested level
+            continue
         if it["kind"] == "music":
             ml = premix({"audio": {"A1": [{**it, "volume_db": 0.0}]}}, F, D, jd)
             plr = (ml["true_peak"] - ml["integrated"]) if ml["integrated"] is not None else 0
@@ -453,21 +496,27 @@ def main() -> None:
             it["volume_db"] = 0.0
     lo = premix(plan, F, D, jd)
     sfx_cut = glob = 0.0
-    if lo["true_peak"] is not None and lo["true_peak"] > -1.2:
+    if mpk is not None:
+        plan["premix_loudness"] = {"mode": f"music peaks {mpk} dBFS (job option)", "result": lo}
+        decide(jd, "M6", f"audio: music peaks {mpk} dBFS as briefed (no loudness mastering); pre-mix {lo['integrated']} LUFS, TP {lo['true_peak']}")
+        lo = None
+    if lo is not None and lo["true_peak"] is not None and lo["true_peak"] > -1.2:
         sfx_cut = round(min(6.0, lo["true_peak"] + 1.5), 2)
         for items in plan["audio"].values():
             for it in items:
                 if it["kind"] != "music":
                     it["volume_db"] = round(it["volume_db"] - sfx_cut, 2)
         lo = premix(plan, F, D, jd)
-    if lo["integrated"] is not None and (lo["integrated"] > -13.0 or lo["true_peak"] > -1.2):
+    if lo is not None and lo["integrated"] is not None and (lo["integrated"] > -13.0 or lo["true_peak"] > -1.2):
         glob = round(max(lo["integrated"] + 14.0, lo["true_peak"] + 1.2), 2)
         for items in plan["audio"].values():
             for it in items:
                 it["post_db"] = round(-glob, 2)
         lo = premix(plan, F, D, jd)
-    plan["premix_loudness"] = {"sfx_cut_db": sfx_cut, "global_trim_db": -glob, "result": lo}
-    decide(jd, "M6", f"audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -{sfx_cut} dB, trim -{glob} dB -> "
+    if lo is not None:
+        plan["premix_loudness"] = {"sfx_cut_db": sfx_cut, "global_trim_db": -glob, "result": lo}
+    if lo is not None:
+      decide(jd, "M6", f"audio: music mastered to -14.5 LUFS / TP -2 (loudnorm); SFX -{sfx_cut} dB, trim -{glob} dB -> "
                      f"pre-mix {lo['integrated']} LUFS, TP {lo['true_peak']} dBTP")
     # LUT from V1 working-file frames
     import cv2

@@ -31,7 +31,10 @@ BINS = {"V1": "Footage", "grid_cell": "Footage", "text": "Graphics", "flash": "I
         "cutout": "Graphics", "insert": "Inserts", "transition": "Inserts", "leak": "Inserts", "letterbox": "Inserts", "vignette": "Inserts", "music": "Music", "vo": "Music", "sfx": "SFX"}
 
 
-def tl_name(job: str, v: int) -> str:
+def tl_name(job: str, v: int, opts: dict | None = None) -> str:
+    if opts and opts.get("timeline_name"):
+        n = opts["timeline_name"]
+        return n[:-3] + f" v{v}" if n.endswith(" v1") else n + (f" v{v}" if v > 1 else "")
     return f"{job} — montage v{v}"
 
 
@@ -174,12 +177,16 @@ def cmd_build(jd: Path, v: int) -> int:
     job = load_job(jd)
     plan = load_json(jd / "plan" / f"montage_v{v}.json")
     fps, W, H, D = str(plan["fps"]), plan["width"], plan["height"], plan["duration_frames"]
-    name = tl_name(job["job"], v)
+    name = tl_name(job["job"], v, job["options"])
     cap = caps()
+    pre = job["options"].get("bin_prefix")
+    if pre:  # this job: everything we create goes into new "Montage — …" bins in the open project
+        for k, b in list(BINS.items()):
+            BINS[k] = {"Footage": pre + "Working", "Music": pre + "Music"}.get(b, pre + b)
     log: list[str] = []
     report = {"version": v, "timeline": name, "project": job["job"], "ok": False, "log": log, "checks": []}
     try:
-        ensure_project(R, job["job"], fps, W, H, log)
+        ensure_project(R, job["resolve"].get("project") or job["job"], fps, W, H, log)
         tls = [t.get("name") if isinstance(t, dict) else t for t in R.call("timeline", "list").get("timelines", [])]
         if name in tls:
             raise RuntimeError(f"timeline '{name}' already exists; never overwrite (make v{v + 1})")
@@ -196,7 +203,7 @@ def cmd_build(jd: Path, v: int) -> int:
                 by_bin.setdefault(BINS["V1" if tk == "V1" else it.get("kind", "insert")], []).append(it["media"])
         for tk, items in plan["audio"].items():
             for it in items:
-                by_bin.setdefault("Music" if it["kind"] in ("music", "vo") else "SFX", []).append(it["resolve_media"])
+                by_bin.setdefault(BINS["music"] if it["kind"] in ("music", "vo") else BINS["sfx"], []).append(it["resolve_media"])
         ids = import_bins(R, by_bin, jd)
         log.append(f"imported/reused {len(ids)} media")
         # V1: real dissolves -> FCPXML import (probe: they survive), otherwise one create_timeline_from_clips
@@ -205,6 +212,8 @@ def cmd_build(jd: Path, v: int) -> int:
         v1_route = "api"
         if diss and (cap.get("timeline_import") or {}).get("fcpxml"):
             fx = write_v1_fcpxml(jd, plan, v, name)
+            root_name = R.call("media_pool", "get_root_folder").get("name") or "Master"
+            R.try_call("media_pool", "set_current_folder", {"path": f"{root_name}/{BINS['V1']}"})  # imported clips land in our bin
             ok, r = R.try_call("media_pool", "import_timeline", {"path": str(fx), "options": {
                 "timelineName": name, "importSourceClips": True, "sourceClipsPath": str(jd / "media")}})
             reason = None if ok else f"import failed: {str(r)[:160]}"
@@ -248,6 +257,7 @@ def cmd_build(jd: Path, v: int) -> int:
                 {"clip_id": ids[it["media"]], "start_frame": it["src_in"], "end_frame": it["src_out"], "record_frame": it["rec_in"],
                  "track_index": 1, "media_type": 1} for it in v1]})
         report["v1_route"] = v1_route
+        R.try_call("media_pool", "set_current_folder", {"path": R.call("media_pool", "get_root_folder").get("name") or "Master"})
         cur = R.use_timeline(name)
         if v1_route == "fcpxml":  # FCPXML import makes A1 mono (stereo music would fold down ~3 dB): swap in a stereo A1
             sub = R.call("timeline", "get_track_sub_type", {"track_type": "audio", "index": 1}).get("sub_type")
@@ -441,7 +451,7 @@ def cmd_render(jd: Path, v: int, nomusic: bool, suffix: str | None) -> int:
     from rlib import R
     job = load_job(jd)
     plan = load_json(jd / "plan" / f"montage_v{v}.json")
-    name = tl_name(job["job"], v)
+    name = tl_name(job["job"], v, job["options"])
     out_dir = jd / "outputs"
     out_dir.mkdir(exist_ok=True)
     custom = f"{job['job']}_v{v}{'_nomusic' if nomusic else ''}{suffix or ''}"

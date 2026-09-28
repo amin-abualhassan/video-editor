@@ -1,0 +1,3870 @@
+{
+  "shots": [
+    {
+      "id": "c01s1",
+      "file_id": "e37e53f3a60c4df208d5",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0062.MP4",
+      "name": "C0062.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T10:28:36.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 13.515,
+      "dur": 13.515,
+      "sharp": 1325.0,
+      "coarse": 2966.7,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0505,
+      "clip_lo": 0.0,
+      "bright": 0.581,
+      "mean_rgb": [
+        143,
+        147,
+        162
+      ],
+      "dominant": [
+        "#cfd5e4",
+        "#878a9b",
+        "#2c3240"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.017,
+        "shake": 0.084,
+        "div": 0.007
+      },
+      "subject_cx": 0.634,
+      "subject_cy": 0.509,
+      "subject_move": 0.028,
+      "tags": {
+        "subject": "two travellers walking away down Old Town street",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast daylight",
+        "mood": "calm",
+        "colors": [
+          "slate blue",
+          "stone grey"
+        ],
+        "hero": 2,
+        "best": [
+          3.5,
+          7.0
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.63
+      },
+      "reject": null
+    },
+    {
+      "id": "c02s1",
+      "file_id": "cb7734100f67ddf61e31",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0112.MP4",
+      "name": "C0112.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T10:52:05.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.005,
+      "dur": 5.005,
+      "sharp": 1395.4,
+      "coarse": 2840.4,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.2817,
+      "clip_lo": 0.0,
+      "bright": 0.69,
+      "mean_rgb": [
+        172,
+        176,
+        183
+      ],
+      "dominant": [
+        "#f2f3f5",
+        "#9aa1ab",
+        "#4a505d"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.028,
+        "shake": 0.068,
+        "div": 0.008
+      },
+      "subject_cx": 0.412,
+      "subject_cy": 0.506,
+      "subject_move": 0.052,
+      "tags": {
+        "subject": "bronze equestrian statue against Gothic building",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast, blown sky",
+        "mood": "epic",
+        "colors": [
+          "bronze",
+          "stone grey"
+        ],
+        "hero": 3,
+        "best": [
+          1.0,
+          3.5
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.41
+      },
+      "reject": null
+    },
+    {
+      "id": "c03s1",
+      "file_id": "cece487c4bfc42565272",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0118.MP4",
+      "name": "C0118.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T10:59:04.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.005,
+      "dur": 4.005,
+      "sharp": 970.1,
+      "coarse": 2422.2,
+      "p99": 244.0,
+      "flat": false,
+      "clip_hi": 0.0018,
+      "clip_lo": 0.5889,
+      "bright": 0.088,
+      "mean_rgb": [
+        24,
+        21,
+        22
+      ],
+      "dominant": [
+        "#070304",
+        "#3d3d3f",
+        "#b7ac81"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.012,
+        "shake": 0.039,
+        "div": -0.001
+      },
+      "subject_cx": 0.46,
+      "subject_cy": 0.223,
+      "subject_move": 0.014,
+      "tags": {
+        "subject": "archway strung with fairy lights, figures passing through",
+        "place": null,
+        "size": "wide",
+        "tod": "night",
+        "light": "warm string lights, deep shadow",
+        "mood": "moody",
+        "colors": [
+          "amber",
+          "black"
+        ],
+        "hero": 3,
+        "best": [
+          0.3,
+          2.8
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.46
+      },
+      "reject": null
+    },
+    {
+      "id": "c04s1",
+      "file_id": "b87761cfd18478259157",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0138.MP4",
+      "name": "C0138.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T11:11:09.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.505,
+      "dur": 3.505,
+      "sharp": 2392.7,
+      "coarse": 3890.6,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0131,
+      "clip_lo": 0.0001,
+      "bright": 0.544,
+      "mean_rgb": [
+        138,
+        140,
+        127
+      ],
+      "dominant": [
+        "#525233",
+        "#cfd3de",
+        "#929588"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.001,
+        "shake": 0.066,
+        "div": -0.01
+      },
+      "subject_cx": 0.66,
+      "subject_cy": 0.379,
+      "subject_move": 0.054,
+      "tags": {
+        "subject": "leaves framing a red cafe sign across the street",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "green",
+          "red"
+        ],
+        "hero": 2,
+        "best": [
+          0.5,
+          3.0
+        ],
+        "flags": [],
+        "subject_x": 0.66
+      },
+      "reject": null
+    },
+    {
+      "id": "c05s1",
+      "file_id": "1b7196b446639771f88e",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0149.MP4",
+      "name": "C0149.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T12:51:24.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 1999.4,
+      "coarse": 2095.7,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0527,
+      "clip_lo": 0.0,
+      "bright": 0.516,
+      "mean_rgb": [
+        127,
+        133,
+        134
+      ],
+      "dominant": [
+        "#4f4b49",
+        "#cdf0fd",
+        "#877e79"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.001,
+        "shake": 0.034,
+        "div": -0.0
+      },
+      "subject_cx": 0.491,
+      "subject_cy": 0.257,
+      "subject_move": 0.04,
+      "tags": {
+        "subject": "Edinburgh Castle ramparts against blue sky",
+        "place": "Edinburgh Castle",
+        "size": "wide",
+        "tod": "day",
+        "light": "bright sun, blue sky",
+        "mood": "epic",
+        "colors": [
+          "stone tan",
+          "sky blue"
+        ],
+        "hero": 4,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [
+          "behind-subject-friendly",
+          "grid-friendly"
+        ],
+        "subject_x": 0.49
+      },
+      "reject": null
+    },
+    {
+      "id": "c06s1",
+      "file_id": "a0455eb57e77342136cb",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0165.MP4",
+      "name": "C0165.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T13:02:25.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 6.51,
+      "dur": 6.51,
+      "sharp": 3622.1,
+      "coarse": 4171.0,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0182,
+      "clip_lo": 0.0,
+      "bright": 0.557,
+      "mean_rgb": [
+        139,
+        149,
+        112
+      ],
+      "dominant": [
+        "#5f6547",
+        "#95a573",
+        "#dbe5c9"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.01,
+        "shake": 0.023,
+        "div": 0.0
+      },
+      "subject_cx": 0.633,
+      "subject_cy": 0.338,
+      "subject_move": 0.032,
+      "tags": {
+        "subject": "obelisk gravestones under green trees",
+        "place": "Greyfriars Kirkyard, Edinburgh",
+        "size": "wide",
+        "tod": "day",
+        "light": "dappled shade",
+        "mood": "moody",
+        "colors": [
+          "green",
+          "grey stone"
+        ],
+        "hero": 3,
+        "best": [
+          1.5,
+          4.5
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.63
+      },
+      "reject": null
+    },
+    {
+      "id": "c07s1",
+      "file_id": "e02977ef1afd2a6b0dd4",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0171.MP4",
+      "name": "C0171.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T13:05:59.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 1102.3,
+      "coarse": 1405.9,
+      "p99": 254.0,
+      "flat": false,
+      "clip_hi": 0.0071,
+      "clip_lo": 0.0,
+      "bright": 0.697,
+      "mean_rgb": [
+        181,
+        175,
+        177
+      ],
+      "dominant": [
+        "#dbd6d8",
+        "#a9a3a4",
+        "#676266"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.016,
+        "shake": 0.071,
+        "div": -0.004
+      },
+      "subject_cx": 0.569,
+      "subject_cy": 0.271,
+      "subject_move": 0.04,
+      "tags": {
+        "subject": "gothic tracery window detail through railings",
+        "place": null,
+        "size": "close",
+        "tod": "day",
+        "light": "flat, slightly blown sky",
+        "mood": "calm",
+        "colors": [
+          "stone tan",
+          "sky white"
+        ],
+        "hero": 2,
+        "best": [
+          0.3,
+          2.7
+        ],
+        "flags": [],
+        "subject_x": 0.57
+      },
+      "reject": null
+    },
+    {
+      "id": "c08s1",
+      "file_id": "9c8555ea210c41e1851a",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0182.MP4",
+      "name": "C0182.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T13:21:52.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 2955.3,
+      "coarse": 4220.9,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0211,
+      "clip_lo": 0.0,
+      "bright": 0.45,
+      "mean_rgb": [
+        116,
+        113,
+        117
+      ],
+      "dominant": [
+        "#44434b",
+        "#8a8385",
+        "#dbd8da"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.024,
+        "shake": 0.057,
+        "div": -0.002
+      },
+      "subject_cx": 0.544,
+      "subject_cy": 0.571,
+      "subject_move": 0.05,
+      "tags": {
+        "subject": "kilted bagpiper busking on the street",
+        "place": "Royal Mile, Edinburgh",
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "energetic",
+        "colors": [
+          "tartan red",
+          "stone grey"
+        ],
+        "hero": 3,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [
+          "opener",
+          "people"
+        ],
+        "subject_x": 0.54
+      },
+      "reject": null
+    },
+    {
+      "id": "c09s1",
+      "file_id": "e23fbc0006d860557a83",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0184.MP4",
+      "name": "C0184.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T13:24:49.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 3228.1,
+      "coarse": 4184.8,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0488,
+      "clip_lo": 0.0,
+      "bright": 0.484,
+      "mean_rgb": [
+        122,
+        128,
+        102
+      ],
+      "dominant": [
+        "#34362a",
+        "#96a779",
+        "#e9eac8"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "right",
+        "speed": 0.139,
+        "shake": 0.039,
+        "div": -0.003
+      },
+      "subject_cx": 0.554,
+      "subject_cy": 0.502,
+      "subject_move": 0.114,
+      "tags": {
+        "subject": "park path with benches under trees, whip pan blur",
+        "place": null,
+        "size": "wide",
+        "tod": "day",
+        "light": "dappled daylight",
+        "mood": "energetic",
+        "colors": [
+          "green",
+          "brown"
+        ],
+        "hero": 2,
+        "best": [
+          1.8,
+          2.6
+        ],
+        "flags": [
+          "motion-right",
+          "people"
+        ],
+        "subject_x": 0.55
+      },
+      "reject": null
+    },
+    {
+      "id": "c10s1",
+      "file_id": "534b2c55ef10ea742006",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0204.MP4",
+      "name": "C0204.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T18:27:57.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 474.8,
+      "coarse": 678.1,
+      "p99": 185.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "bright": 0.521,
+      "mean_rgb": [
+        145,
+        129,
+        116
+      ],
+      "dominant": [
+        "#af9c8a",
+        "#918073",
+        "#524a4a"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.02,
+        "shake": 0.044,
+        "div": -0.001
+      },
+      "subject_cx": 0.576,
+      "subject_cy": 0.364,
+      "subject_move": 0.045,
+      "tags": {
+        "subject": "Darwin memorial plaque on stone wall, soft focus",
+        "place": "University of Edinburgh",
+        "size": "close",
+        "tod": "day",
+        "light": "flat, soft",
+        "mood": "calm",
+        "colors": [
+          "dark bronze",
+          "stone tan"
+        ],
+        "hero": 1,
+        "best": [
+          0.5,
+          2.5
+        ],
+        "flags": [
+          "reject"
+        ],
+        "subject_x": 0.58
+      },
+      "reject": null
+    },
+    {
+      "id": "c11s1",
+      "file_id": "a4dc8c7fcaf09164948f",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0208.MP4",
+      "name": "C0208.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T18:29:15.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 1407.6,
+      "coarse": 1886.3,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0097,
+      "clip_lo": 0.0006,
+      "bright": 0.341,
+      "mean_rgb": [
+        85,
+        83,
+        111
+      ],
+      "dominant": [
+        "#555a87",
+        "#2b2729",
+        "#cca8ab"
+      ],
+      "motion": {
+        "type": "tilt",
+        "dir": "up",
+        "speed": 0.037,
+        "shake": 0.044,
+        "div": 0.018
+      },
+      "subject_cx": 0.518,
+      "subject_cy": 0.691,
+      "subject_move": 0.073,
+      "tags": {
+        "subject": "University of Edinburgh street sign, tilt up",
+        "place": "University of Edinburgh",
+        "size": "close",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "blue",
+          "white"
+        ],
+        "hero": 2,
+        "best": [
+          0.3,
+          2.3
+        ],
+        "flags": [
+          "motion-up"
+        ],
+        "subject_x": 0.52
+      },
+      "reject": null
+    },
+    {
+      "id": "c12s1",
+      "file_id": "ed415e259f2ce18371f7",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0221.MP4",
+      "name": "C0221.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T18:35:18.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 1615.3,
+      "coarse": 1980.1,
+      "p99": 240.0,
+      "flat": false,
+      "clip_hi": 0.0014,
+      "clip_lo": 0.0003,
+      "bright": 0.462,
+      "mean_rgb": [
+        110,
+        127,
+        87
+      ],
+      "dominant": [
+        "#648049",
+        "#b7aea7",
+        "#2d2b2d"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.009,
+        "shake": 0.023,
+        "div": -0.0
+      },
+      "subject_cx": 0.552,
+      "subject_cy": 0.264,
+      "subject_move": 0.06,
+      "tags": {
+        "subject": "person walking down stone steps by lawn",
+        "place": null,
+        "size": "wide",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "green",
+          "grey stone"
+        ],
+        "hero": 2,
+        "best": [
+          0.5,
+          2.5
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.55
+      },
+      "reject": null
+    },
+    {
+      "id": "c13s1",
+      "file_id": "b0d4c179843297d6280f",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0231.MP4",
+      "name": "C0231.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T18:45:08.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.005,
+      "dur": 5.005,
+      "sharp": 1244.9,
+      "coarse": 2573.2,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.05,
+      "clip_lo": 0.0,
+      "bright": 0.498,
+      "mean_rgb": [
+        146,
+        119,
+        116
+      ],
+      "dominant": [
+        "#986d6a",
+        "#cfc5bf",
+        "#3e2c30"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.007,
+        "shake": 0.016,
+        "div": 0.003
+      },
+      "subject_cx": 0.478,
+      "subject_cy": 0.609,
+      "subject_move": 0.029,
+      "tags": {
+        "subject": "red phone box amid a crowd of tourists",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "playful",
+        "colors": [
+          "red",
+          "stone grey"
+        ],
+        "hero": 3,
+        "best": [
+          1.0,
+          3.5
+        ],
+        "flags": [
+          "people",
+          "grid-friendly"
+        ],
+        "subject_x": 0.48
+      },
+      "reject": null
+    },
+    {
+      "id": "c14s1",
+      "file_id": "55c0b708380331f7ee9f",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0240.MP4",
+      "name": "C0240.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T18:50:57.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 9.51,
+      "dur": 9.51,
+      "sharp": 2599.5,
+      "coarse": 3224.4,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0993,
+      "clip_lo": 0.0039,
+      "bright": 0.411,
+      "mean_rgb": [
+        105,
+        103,
+        107
+      ],
+      "dominant": [
+        "#312d30",
+        "#848389",
+        "#f0f2f3"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.003,
+        "shake": 0.017,
+        "div": -0.006
+      },
+      "subject_cx": 0.702,
+      "subject_cy": 0.448,
+      "subject_move": 0.017,
+      "tags": {
+        "subject": "busy hillside street with a double-decker bus",
+        "place": null,
+        "size": "wide",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "energetic",
+        "colors": [
+          "grey",
+          "muted colour"
+        ],
+        "hero": 3,
+        "best": [
+          3.0,
+          6.5
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.7
+      },
+      "reject": null
+    },
+    {
+      "id": "c15s1",
+      "file_id": "b18e5baa7816ba0c75b8",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0249.MP4",
+      "name": "C0249.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T18:53:39.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.005,
+      "dur": 2.005,
+      "sharp": 2603.1,
+      "coarse": 3246.2,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0051,
+      "clip_lo": 0.0,
+      "bright": 0.464,
+      "mean_rgb": [
+        126,
+        116,
+        107
+      ],
+      "dominant": [
+        "#897d72",
+        "#484444",
+        "#c8b7a1"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.01,
+        "shake": 0.065,
+        "div": -0.017
+      },
+      "subject_cx": 0.604,
+      "subject_cy": 0.503,
+      "subject_move": 0.025,
+      "tags": {
+        "subject": "New College sign carved on stone facade",
+        "place": "New College, University of Edinburgh",
+        "size": "close",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "sandstone",
+          "dark bronze"
+        ],
+        "hero": 2,
+        "best": [
+          0.2,
+          1.8
+        ],
+        "flags": [],
+        "subject_x": 0.6
+      },
+      "reject": null
+    },
+    {
+      "id": "c16s1",
+      "file_id": "363acb5fa37f000892be",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0252.MP4",
+      "name": "C0252.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T19:03:28.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 1.005,
+      "dur": 1.005,
+      "sharp": 2560.6,
+      "coarse": 3333.9,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0123,
+      "clip_lo": 0.0,
+      "bright": 0.434,
+      "mean_rgb": [
+        112,
+        110,
+        109
+      ],
+      "dominant": [
+        "#767372",
+        "#3f3e42",
+        "#c2bcb3"
+      ],
+      "motion": {
+        "type": "tilt",
+        "dir": "down",
+        "speed": 0.059,
+        "shake": 0.028,
+        "div": -0.002
+      },
+      "subject_cx": 0.544,
+      "subject_cy": 0.484,
+      "subject_move": 0.032,
+      "tags": {
+        "subject": "people descending stone steps through archway, tilt down",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "stone grey",
+          "muted colour"
+        ],
+        "hero": 2,
+        "best": [
+          0.1,
+          0.9
+        ],
+        "flags": [
+          "motion-down",
+          "people"
+        ],
+        "subject_x": 0.54
+      },
+      "reject": null
+    },
+    {
+      "id": "c17s1",
+      "file_id": "b8cb6e9468614b26ca86",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0255.MP4",
+      "name": "C0255.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T19:05:25.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 1425.5,
+      "coarse": 2219.7,
+      "p99": 254.0,
+      "flat": false,
+      "clip_hi": 0.0829,
+      "clip_lo": 0.0,
+      "bright": 0.379,
+      "mean_rgb": [
+        96,
+        96,
+        99
+      ],
+      "dominant": [
+        "#262529",
+        "#f4fafe",
+        "#4e494a"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.023,
+        "shake": 0.054,
+        "div": 0.002
+      },
+      "subject_cx": 0.748,
+      "subject_cy": 0.521,
+      "subject_move": 0.037,
+      "tags": {
+        "subject": "gothic clock spire against hazy sky",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "backlit haze, blown sky",
+        "mood": "moody",
+        "colors": [
+          "stone grey",
+          "sky white"
+        ],
+        "hero": 2,
+        "best": [
+          0.2,
+          2.2
+        ],
+        "flags": [],
+        "subject_x": 0.75
+      },
+      "reject": null
+    },
+    {
+      "id": "c18s1",
+      "file_id": "044f683b79ba919f24db",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0258.MP4",
+      "name": "C0258.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T19:10:50.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 7.01,
+      "dur": 7.01,
+      "sharp": 2568.0,
+      "coarse": 3234.3,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0053,
+      "clip_lo": 0.0005,
+      "bright": 0.489,
+      "mean_rgb": [
+        125,
+        123,
+        128
+      ],
+      "dominant": [
+        "#7e7c81",
+        "#a4a3a8",
+        "#302e34"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.005,
+        "shake": 0.041,
+        "div": -0.002
+      },
+      "subject_cx": 0.549,
+      "subject_cy": 0.329,
+      "subject_move": 0.022,
+      "tags": {
+        "subject": "cobbled Royal Mile crowded with pedestrians under bunting",
+        "place": "Royal Mile, Edinburgh",
+        "size": "wide",
+        "tod": "day",
+        "light": "overcast, even light",
+        "mood": "energetic",
+        "colors": [
+          "cobble grey",
+          "bunting colour"
+        ],
+        "hero": 4,
+        "best": [
+          2.0,
+          5.5
+        ],
+        "flags": [
+          "people",
+          "grid-friendly"
+        ],
+        "subject_x": 0.55
+      },
+      "reject": null
+    },
+    {
+      "id": "c19s1",
+      "file_id": "ca73c066901fccb47f73",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0263.MP4",
+      "name": "C0263.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T20:23:39.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 1654.0,
+      "coarse": 1832.3,
+      "p99": 254.0,
+      "flat": false,
+      "clip_hi": 0.0222,
+      "clip_lo": 0.0,
+      "bright": 0.53,
+      "mean_rgb": [
+        132,
+        136,
+        133
+      ],
+      "dominant": [
+        "#4c4036",
+        "#bfeafe",
+        "#a27e58"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.007,
+        "shake": 0.021,
+        "div": 0.0
+      },
+      "subject_cx": 0.482,
+      "subject_cy": 0.378,
+      "subject_move": 0.014,
+      "tags": {
+        "subject": "Edinburgh Castle lit gold at low sun",
+        "place": "Edinburgh Castle",
+        "size": "wide",
+        "tod": "golden",
+        "light": "warm low sun, blue sky",
+        "mood": "epic",
+        "colors": [
+          "gold",
+          "sky blue"
+        ],
+        "hero": 4,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [
+          "behind-subject-friendly",
+          "grid-friendly"
+        ],
+        "subject_x": 0.48
+      },
+      "reject": null
+    },
+    {
+      "id": "c20s1",
+      "file_id": "64d5ba52f397c5481a16",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0277.MP4",
+      "name": "C0277.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T20:36:32.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.005,
+      "dur": 4.005,
+      "sharp": 804.4,
+      "coarse": 926.4,
+      "p99": 239.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0,
+      "bright": 0.516,
+      "mean_rgb": [
+        126,
+        133,
+        135
+      ],
+      "dominant": [
+        "#c9dbe5",
+        "#282723",
+        "#56524b"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.026,
+        "shake": 0.064,
+        "div": -0.001
+      },
+      "subject_cx": 0.472,
+      "subject_cy": 0.431,
+      "subject_move": 0.021,
+      "tags": {
+        "subject": "Scott Monument spire with construction crane",
+        "place": "Scott Monument, Edinburgh",
+        "size": "wide",
+        "tod": "day",
+        "light": "flat hazy light",
+        "mood": "calm",
+        "colors": [
+          "stone grey",
+          "sky white"
+        ],
+        "hero": 2,
+        "best": [
+          0.5,
+          3.0
+        ],
+        "flags": [],
+        "subject_x": 0.47
+      },
+      "reject": null
+    },
+    {
+      "id": "c21s1",
+      "file_id": "22b7f41b95330ae76b4f",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0283.MP4",
+      "name": "C0283.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T20:38:52.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 482.0,
+      "coarse": 964.0,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.1764,
+      "clip_lo": 0.092,
+      "bright": 0.455,
+      "mean_rgb": [
+        123,
+        116,
+        95
+      ],
+      "dominant": [
+        "#100d09",
+        "#fcf4d0",
+        "#644e2b"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "left",
+        "speed": 0.037,
+        "shake": 0.048,
+        "div": 0.009
+      },
+      "subject_cx": 0.369,
+      "subject_cy": 0.374,
+      "subject_move": 0.012,
+      "tags": {
+        "subject": "silhouetted trees and railing spikes at sunset, pan",
+        "place": null,
+        "size": "wide",
+        "tod": "golden",
+        "light": "strong backlight, warm glow",
+        "mood": "romantic",
+        "colors": [
+          "amber",
+          "black silhouette"
+        ],
+        "hero": 4,
+        "best": [
+          0.3,
+          2.7
+        ],
+        "flags": [
+          "motion-left",
+          "behind-subject-friendly"
+        ],
+        "subject_x": 0.37
+      },
+      "reject": null
+    },
+    {
+      "id": "c22s1",
+      "file_id": "5f0cb6156bec411f5825",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0284.MP4",
+      "name": "C0284.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T20:47:18.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.005,
+      "dur": 4.005,
+      "sharp": 589.4,
+      "coarse": 1168.8,
+      "p99": 185.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0821,
+      "bright": 0.397,
+      "mean_rgb": [
+        87,
+        103,
+        125
+      ],
+      "dominant": [
+        "#6f96c2",
+        "#0f0d13",
+        "#929ead"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.019,
+        "shake": 0.071,
+        "div": 0.002
+      },
+      "subject_cx": 0.535,
+      "subject_cy": 0.516,
+      "subject_move": 0.021,
+      "tags": {
+        "subject": "Union Jack and dark flag against blue sky",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "clear blue sky",
+        "mood": "calm",
+        "colors": [
+          "flag colour",
+          "sky blue"
+        ],
+        "hero": 3,
+        "best": [
+          0.5,
+          3.2
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.54
+      },
+      "reject": null
+    },
+    {
+      "id": "c23s1",
+      "file_id": "1d1b88f0d85c6cb3faa8",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0286.MP4",
+      "name": "C0286.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T20:55:06.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 6.51,
+      "dur": 6.51,
+      "sharp": 1259.3,
+      "coarse": 1573.3,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0993,
+      "clip_lo": 0.0001,
+      "bright": 0.341,
+      "mean_rgb": [
+        76,
+        88,
+        103
+      ],
+      "dominant": [
+        "#23303d",
+        "#515d70",
+        "#f1f8fb"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.014,
+        "shake": 0.075,
+        "div": 0.009
+      },
+      "subject_cx": 0.614,
+      "subject_cy": 0.325,
+      "subject_move": 0.052,
+      "tags": {
+        "subject": "street violinist performing at dusk by railings",
+        "place": null,
+        "size": "medium",
+        "tod": "blue",
+        "light": "blue hour ambient light",
+        "mood": "romantic",
+        "colors": [
+          "indigo",
+          "warm skin tone"
+        ],
+        "hero": 3,
+        "best": [
+          1.5,
+          4.5
+        ],
+        "flags": [
+          "people",
+          "behind-subject-friendly"
+        ],
+        "subject_x": 0.61
+      },
+      "reject": null
+    },
+    {
+      "id": "c24s1",
+      "file_id": "364204c27a8ac35ce9f3",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0297.MP4",
+      "name": "C0297.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T21:02:27.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.005,
+      "dur": 4.005,
+      "sharp": 432.4,
+      "coarse": 683.5,
+      "p99": 229.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.001,
+      "bright": 0.411,
+      "mean_rgb": [
+        105,
+        101,
+        118
+      ],
+      "dominant": [
+        "#1c1f22",
+        "#a6aad4",
+        "#e2c5d4"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.008,
+        "shake": 0.027,
+        "div": -0.001
+      },
+      "subject_cx": 0.479,
+      "subject_cy": 0.519,
+      "subject_move": 0.027,
+      "tags": {
+        "subject": "castle battlements silhouetted against pink sunset sky",
+        "place": "Edinburgh Castle",
+        "size": "wide",
+        "tod": "golden",
+        "light": "dusk pastel sky",
+        "mood": "epic",
+        "colors": [
+          "pink",
+          "silhouette black"
+        ],
+        "hero": 4,
+        "best": [
+          0.5,
+          3.2
+        ],
+        "flags": [
+          "behind-subject-friendly"
+        ],
+        "subject_x": 0.48
+      },
+      "reject": null
+    },
+    {
+      "id": "c25s1",
+      "file_id": "22cf14cd84d528e9c39b",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0298.MP4",
+      "name": "C0298.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T21:02:42.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.505,
+      "dur": 4.505,
+      "sharp": 94.0,
+      "coarse": 169.8,
+      "p99": 218.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0001,
+      "bright": 0.486,
+      "mean_rgb": [
+        119,
+        121,
+        146
+      ],
+      "dominant": [
+        "#727a9b",
+        "#b5afc3",
+        "#1f2636"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.003,
+        "shake": 0.019,
+        "div": -0.001
+      },
+      "subject_cx": 0.5,
+      "subject_cy": 0.505,
+      "subject_move": 0.037,
+      "tags": {
+        "subject": "soft, out-of-focus dusk clouds",
+        "place": null,
+        "size": "wide",
+        "tod": "blue",
+        "light": "dusk, soft focus",
+        "mood": "calm",
+        "colors": [
+          "dusky pink",
+          "blue grey"
+        ],
+        "hero": 1,
+        "best": [
+          0.5,
+          3.5
+        ],
+        "flags": [
+          "reject"
+        ],
+        "subject_x": 0.5
+      },
+      "reject": null
+    },
+    {
+      "id": "c26s1",
+      "file_id": "446b53233a8aceefe9b9",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0303.MP4",
+      "name": "C0303.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T21:41:36.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 2109.3,
+      "coarse": 2606.1,
+      "p99": 242.0,
+      "flat": false,
+      "clip_hi": 0.001,
+      "clip_lo": 0.0003,
+      "bright": 0.224,
+      "mean_rgb": [
+        51,
+        56,
+        74
+      ],
+      "dominant": [
+        "#1a1c2a",
+        "#41414e",
+        "#61749b"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.006,
+        "shake": 0.027,
+        "div": 0.0
+      },
+      "subject_cx": 0.518,
+      "subject_cy": 0.711,
+      "subject_move": 0.039,
+      "tags": {
+        "subject": "city rooftops and coastline at dusk from a hilltop",
+        "place": "Calton Hill, Edinburgh",
+        "size": "wide",
+        "tod": "blue",
+        "light": "blue hour, city lights",
+        "mood": "calm",
+        "colors": [
+          "deep blue",
+          "amber lights"
+        ],
+        "hero": 4,
+        "best": [
+          0.3,
+          2.7
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.52
+      },
+      "reject": null
+    },
+    {
+      "id": "c27s1",
+      "file_id": "ba136039ad5fb9e7faf5",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0314.MP4",
+      "name": "C0314.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-25T21:45:14.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.005,
+      "dur": 4.005,
+      "sharp": 110.4,
+      "coarse": 279.4,
+      "p99": 193.0,
+      "flat": false,
+      "clip_hi": 0.0001,
+      "clip_lo": 0.2319,
+      "bright": 0.232,
+      "mean_rgb": [
+        49,
+        59,
+        83
+      ],
+      "dominant": [
+        "#111017",
+        "#435071",
+        "#6483b7"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "right",
+        "speed": 0.08,
+        "shake": 0.033,
+        "div": -0.002
+      },
+      "subject_cx": 0.483,
+      "subject_cy": 0.533,
+      "subject_move": 0.055,
+      "tags": {
+        "subject": "hooded silhouette watching city lights, pan",
+        "place": "Calton Hill, Edinburgh",
+        "size": "medium",
+        "tod": "blue",
+        "light": "dusk bokeh lights",
+        "mood": "moody",
+        "colors": [
+          "indigo",
+          "amber bokeh"
+        ],
+        "hero": 3,
+        "best": [
+          0.5,
+          3.2
+        ],
+        "flags": [
+          "motion-right",
+          "people",
+          "behind-subject-friendly"
+        ],
+        "subject_x": 0.48
+      },
+      "reject": null
+    },
+    {
+      "id": "c28s1",
+      "file_id": "c6431f37ca909cfa137b",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0318.MP4",
+      "name": "C0318.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T14:08:31.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.51,
+      "dur": 5.51,
+      "sharp": 2368.4,
+      "coarse": 2744.7,
+      "p99": 244.0,
+      "flat": false,
+      "clip_hi": 0.0009,
+      "clip_lo": 0.0017,
+      "bright": 0.496,
+      "mean_rgb": [
+        120,
+        126,
+        140
+      ],
+      "dominant": [
+        "#bdcee8",
+        "#2b292e",
+        "#716c6d"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.005,
+        "shake": 0.031,
+        "div": -0.001
+      },
+      "subject_cx": 0.664,
+      "subject_cy": 0.623,
+      "subject_move": 0.051,
+      "tags": {
+        "subject": "busy street below a distant spired skyline",
+        "place": null,
+        "size": "wide",
+        "tod": "day",
+        "light": "flat daylight",
+        "mood": "calm",
+        "colors": [
+          "stone grey",
+          "muted colour"
+        ],
+        "hero": 3,
+        "best": [
+          1.0,
+          4.0
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.66
+      },
+      "reject": null
+    },
+    {
+      "id": "c29s1",
+      "file_id": "17320ec6be81335d5908",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0335.MP4",
+      "name": "C0335.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T14:31:33.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 9.01,
+      "dur": 9.01,
+      "sharp": 1962.8,
+      "coarse": 3917.3,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0641,
+      "clip_lo": 0.0,
+      "bright": 0.664,
+      "mean_rgb": [
+        155,
+        181,
+        144
+      ],
+      "dominant": [
+        "#9cc090",
+        "#607b4f",
+        "#e1ede3"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.015,
+        "shake": 0.061,
+        "div": -0.001
+      },
+      "subject_cx": 0.503,
+      "subject_cy": 0.516,
+      "subject_move": 0.088,
+      "tags": {
+        "subject": "railed walkway through greenery with people",
+        "place": "Dean Village, Edinburgh",
+        "size": "wide",
+        "tod": "day",
+        "light": "dappled daylight",
+        "mood": "calm",
+        "colors": [
+          "green",
+          "stone grey"
+        ],
+        "hero": 3,
+        "best": [
+          2.5,
+          6.0
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.5
+      },
+      "reject": null
+    },
+    {
+      "id": "c30s1",
+      "file_id": "5a8f47064cdc45528666",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0336.MP4",
+      "name": "C0336.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T14:32:05.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 13.015,
+      "dur": 13.015,
+      "sharp": 1324.0,
+      "coarse": 2041.2,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.01,
+      "clip_lo": 0.0,
+      "bright": 0.512,
+      "mean_rgb": [
+        129,
+        134,
+        113
+      ],
+      "dominant": [
+        "#858a75",
+        "#3a492e",
+        "#d1cdbf"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.0,
+        "shake": 0.051,
+        "div": 0.001
+      },
+      "subject_cx": 0.446,
+      "subject_cy": 0.312,
+      "subject_move": 0.204,
+      "tags": {
+        "subject": "person walking a railed path through trees, brief lens obstruction mid-shot",
+        "place": "Dean Village, Edinburgh",
+        "size": "medium",
+        "tod": "day",
+        "light": "dappled daylight",
+        "mood": "calm",
+        "colors": [
+          "green",
+          "beige"
+        ],
+        "hero": 2,
+        "best": [
+          0.5,
+          5.5
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.45
+      },
+      "reject": null
+    },
+    {
+      "id": "c31s1",
+      "file_id": "72b9ceae086a4da57af9",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0341.MP4",
+      "name": "C0341.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T14:34:00.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 2476.3,
+      "coarse": 4193.8,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0403,
+      "clip_lo": 0.0,
+      "bright": 0.448,
+      "mean_rgb": [
+        90,
+        139,
+        47
+      ],
+      "dominant": [
+        "#316308",
+        "#68a32f",
+        "#ddebd6"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "right",
+        "speed": 0.03,
+        "shake": 0.041,
+        "div": -0.002
+      },
+      "subject_cx": 0.432,
+      "subject_cy": 0.32,
+      "subject_move": 0.07,
+      "tags": {
+        "subject": "sunlit green leaf canopy, pan",
+        "place": null,
+        "size": "close",
+        "tod": "day",
+        "light": "bright dappled sun",
+        "mood": "calm",
+        "colors": [
+          "green",
+          "white highlight"
+        ],
+        "hero": 2,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [
+          "motion-right"
+        ],
+        "subject_x": 0.43
+      },
+      "reject": null
+    },
+    {
+      "id": "c32s1",
+      "file_id": "acb32dcd5fd6ad475c12",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0344.MP4",
+      "name": "C0344.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T14:35:04.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 5.005,
+      "dur": 5.005,
+      "sharp": 467.6,
+      "coarse": 1172.0,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.1481,
+      "clip_lo": 0.0,
+      "bright": 0.663,
+      "mean_rgb": [
+        159,
+        177,
+        151
+      ],
+      "dominant": [
+        "#98b687",
+        "#edf5e7",
+        "#556852"
+      ],
+      "motion": {
+        "type": "walk",
+        "dir": "right",
+        "speed": 0.031,
+        "shake": 0.099,
+        "div": -0.009
+      },
+      "subject_cx": 0.295,
+      "subject_cy": 0.663,
+      "subject_move": 0.068,
+      "tags": {
+        "subject": "walking POV of a backpack through foliage, soft and shaky",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "dappled, soft focus",
+        "mood": "calm",
+        "colors": [
+          "green",
+          "beige"
+        ],
+        "hero": 1,
+        "best": [
+          0.5,
+          3.5
+        ],
+        "flags": [
+          "reject",
+          "motion-right",
+          "people"
+        ],
+        "subject_x": 0.29
+      },
+      "reject": null
+    },
+    {
+      "id": "c33s1",
+      "file_id": "61fc81993380fd1504fc",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0348.MP4",
+      "name": "C0348.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T14:42:29.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 7083.8,
+      "coarse": 7694.1,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.1192,
+      "clip_lo": 0.0,
+      "bright": 0.632,
+      "mean_rgb": [
+        156,
+        163,
+        157
+      ],
+      "dominant": [
+        "#596358",
+        "#9aa398",
+        "#ebedef"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.01,
+        "shake": 0.024,
+        "div": 0.002
+      },
+      "subject_cx": 0.616,
+      "subject_cy": 0.615,
+      "subject_move": 0.051,
+      "tags": {
+        "subject": "cascading weir waterfall over rocks",
+        "place": "Water of Leith, Dean Village, Edinburgh",
+        "size": "medium",
+        "tod": "day",
+        "light": "bright daylight",
+        "mood": "epic",
+        "colors": [
+          "white water",
+          "green"
+        ],
+        "hero": 5,
+        "best": [
+          0.3,
+          2.7
+        ],
+        "flags": [
+          "grid-friendly",
+          "closer"
+        ],
+        "subject_x": 0.62
+      },
+      "reject": null
+    },
+    {
+      "id": "c34s1",
+      "file_id": "2cf0127782c2330ac557",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0356.MP4",
+      "name": "C0356.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T14:46:34.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 6.51,
+      "dur": 6.51,
+      "sharp": 3755.4,
+      "coarse": 3538.8,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0782,
+      "clip_lo": 0.0,
+      "bright": 0.589,
+      "mean_rgb": [
+        162,
+        149,
+        123
+      ],
+      "dominant": [
+        "#ac987a",
+        "#5e5c3e",
+        "#efe2d4"
+      ],
+      "motion": {
+        "type": "walk",
+        "dir": "left",
+        "speed": 0.036,
+        "shake": 0.08,
+        "div": 0.004
+      },
+      "subject_cx": 0.716,
+      "subject_cy": 0.439,
+      "subject_move": 0.054,
+      "tags": {
+        "subject": "walking past colourful Dean Village houses, motion",
+        "place": "Dean Village, Edinburgh",
+        "size": "medium",
+        "tod": "day",
+        "light": "soft daylight",
+        "mood": "cosy",
+        "colors": [
+          "terracotta",
+          "cream"
+        ],
+        "hero": 4,
+        "best": [
+          1.5,
+          4.5
+        ],
+        "flags": [
+          "motion-left"
+        ],
+        "subject_x": 0.72
+      },
+      "reject": null
+    },
+    {
+      "id": "c35s1",
+      "file_id": "53321fa5afffd1ced467",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0357.MP4",
+      "name": "C0357.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T14:47:52.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 3453.0,
+      "coarse": 3070.4,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0964,
+      "clip_lo": 0.0,
+      "bright": 0.715,
+      "mean_rgb": [
+        185,
+        182,
+        169
+      ],
+      "dominant": [
+        "#dcf5f9",
+        "#7e674e",
+        "#dbb89c"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.008,
+        "shake": 0.049,
+        "div": 0.0
+      },
+      "subject_cx": 0.391,
+      "subject_cy": 0.459,
+      "subject_move": 0.066,
+      "tags": {
+        "subject": "clock tower against blue sky",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "clear blue sky",
+        "mood": "calm",
+        "colors": [
+          "sandstone",
+          "sky blue"
+        ],
+        "hero": 3,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.39
+      },
+      "reject": null
+    },
+    {
+      "id": "c36s1",
+      "file_id": "26296644c9459c3d34c2",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0366.MP4",
+      "name": "C0366.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T15:14:04.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.505,
+      "dur": 4.505,
+      "sharp": 2031.9,
+      "coarse": 2252.4,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.1716,
+      "clip_lo": 0.0,
+      "bright": 0.682,
+      "mean_rgb": [
+        161,
+        179,
+        178
+      ],
+      "dominant": [
+        "#d8f9fb",
+        "#40433d",
+        "#85847b"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.011,
+        "shake": 0.026,
+        "div": -0.001
+      },
+      "subject_cx": 0.547,
+      "subject_cy": 0.58,
+      "subject_move": 0.028,
+      "tags": {
+        "subject": "distant church spire against blue sky with clouds",
+        "place": null,
+        "size": "wide",
+        "tod": "day",
+        "light": "bright, blown highlights",
+        "mood": "calm",
+        "colors": [
+          "stone grey",
+          "sky blue"
+        ],
+        "hero": 3,
+        "best": [
+          0.5,
+          3.5
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.55
+      },
+      "reject": null
+    },
+    {
+      "id": "c37s1",
+      "file_id": "c4027b5cc4aae385efd7",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0368.MP4",
+      "name": "C0368.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T16:45:47.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 12.015,
+      "dur": 12.015,
+      "sharp": 1872.7,
+      "coarse": 2209.5,
+      "p99": 242.0,
+      "flat": false,
+      "clip_hi": 0.001,
+      "clip_lo": 0.0012,
+      "bright": 0.397,
+      "mean_rgb": [
+        105,
+        99,
+        98
+      ],
+      "dominant": [
+        "#726c6d",
+        "#28282c",
+        "#b3a297"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.01,
+        "shake": 0.038,
+        "div": -0.008
+      },
+      "subject_cx": 0.695,
+      "subject_cy": 0.335,
+      "subject_move": 0.073,
+      "tags": {
+        "subject": "tourists walking through a stone-walled castle path",
+        "place": "Edinburgh Castle",
+        "size": "wide",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "stone grey",
+          "muted colour"
+        ],
+        "hero": 3,
+        "best": [
+          3.0,
+          7.0
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.69
+      },
+      "reject": null
+    },
+    {
+      "id": "c38s1",
+      "file_id": "6d87095d3023ed91865d",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0369.MP4",
+      "name": "C0369.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T17:10:07.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.505,
+      "dur": 3.505,
+      "sharp": 245.1,
+      "coarse": 455.4,
+      "p99": 252.0,
+      "flat": false,
+      "clip_hi": 0.0778,
+      "clip_lo": 0.0,
+      "bright": 0.899,
+      "mean_rgb": [
+        205,
+        237,
+        250
+      ],
+      "dominant": [
+        "#e0f9ff",
+        "#bfe8fc",
+        "#4b73b0"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.005,
+        "shake": 0.059,
+        "div": 0.004
+      },
+      "subject_cx": 0.443,
+      "subject_cy": 0.489,
+      "subject_move": 0.04,
+      "tags": {
+        "subject": "Saltire flag flying against a clear blue sky",
+        "place": "Edinburgh Castle",
+        "size": "medium",
+        "tod": "day",
+        "light": "clear blue sky",
+        "mood": "epic",
+        "colors": [
+          "blue",
+          "white"
+        ],
+        "hero": 3,
+        "best": [
+          0.3,
+          3.0
+        ],
+        "flags": [
+          "behind-subject-friendly",
+          "grid-friendly"
+        ],
+        "subject_x": 0.44
+      },
+      "reject": null
+    },
+    {
+      "id": "c39s1",
+      "file_id": "e0f597d87818a28674c9",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0382.MP4",
+      "name": "C0382.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T17:24:07.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 2287.8,
+      "coarse": 3628.2,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0091,
+      "clip_lo": 0.0,
+      "bright": 0.476,
+      "mean_rgb": [
+        124,
+        119,
+        119
+      ],
+      "dominant": [
+        "#857e7d",
+        "#423f43",
+        "#bdb6b2"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "left",
+        "speed": 0.04,
+        "shake": 0.036,
+        "div": -0.004
+      },
+      "subject_cx": 0.582,
+      "subject_cy": 0.469,
+      "subject_move": 0.025,
+      "tags": {
+        "subject": "equestrian war memorial statue, pan",
+        "place": "Earl Haig Memorial, Edinburgh Castle",
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "epic",
+        "colors": [
+          "bronze",
+          "stone tan"
+        ],
+        "hero": 3,
+        "best": [
+          0.2,
+          2.2
+        ],
+        "flags": [
+          "motion-left"
+        ],
+        "subject_x": 0.58
+      },
+      "reject": null
+    },
+    {
+      "id": "c40s1",
+      "file_id": "3033f95b110ff15db9f2",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0388.MP4",
+      "name": "C0388.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T17:25:51.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 3242.8,
+      "coarse": 2917.4,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0042,
+      "clip_lo": 0.0,
+      "bright": 0.511,
+      "mean_rgb": [
+        132,
+        130,
+        124
+      ],
+      "dominant": [
+        "#8c8481",
+        "#596051",
+        "#beb9bf"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.005,
+        "shake": 0.005,
+        "div": 0.0
+      },
+      "subject_cx": 0.645,
+      "subject_cy": 0.319,
+      "subject_move": 0.035,
+      "tags": {
+        "subject": "telephoto compressed view of a red sandstone terrace",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "flat daylight",
+        "mood": "calm",
+        "colors": [
+          "terracotta",
+          "green"
+        ],
+        "hero": 3,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.65
+      },
+      "reject": null
+    },
+    {
+      "id": "c41s1",
+      "file_id": "0648750a223aad04edb7",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0392.MP4",
+      "name": "C0392.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T17:26:51.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 1585.3,
+      "coarse": 2873.1,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0081,
+      "clip_lo": 0.0,
+      "bright": 0.545,
+      "mean_rgb": [
+        143,
+        136,
+        136
+      ],
+      "dominant": [
+        "#9c918d",
+        "#5c595f",
+        "#ccc5c5"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.014,
+        "shake": 0.051,
+        "div": 0.001
+      },
+      "subject_cx": 0.379,
+      "subject_cy": 0.659,
+      "subject_move": 0.044,
+      "tags": {
+        "subject": "equestrian war memorial statue against castle building",
+        "place": "Earl Haig Memorial, Edinburgh Castle",
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "epic",
+        "colors": [
+          "bronze",
+          "stone tan"
+        ],
+        "hero": 3,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [],
+        "subject_x": 0.38
+      },
+      "reject": null
+    },
+    {
+      "id": "c42s1",
+      "file_id": "a3b1537b909085c1dc23",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0396.MP4",
+      "name": "C0396.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T17:44:11.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 7.01,
+      "dur": 7.01,
+      "sharp": 1472.2,
+      "coarse": 1718.8,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0288,
+      "clip_lo": 0.0,
+      "bright": 0.468,
+      "mean_rgb": [
+        127,
+        116,
+        111
+      ],
+      "dominant": [
+        "#8b8078",
+        "#574d49",
+        "#e7e4e3"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.015,
+        "shake": 0.057,
+        "div": 0.002
+      },
+      "subject_cx": 0.529,
+      "subject_cy": 0.293,
+      "subject_move": 0.039,
+      "tags": {
+        "subject": "castle tower and courtyard buildings",
+        "place": "Edinburgh Castle",
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "stone tan",
+          "stone grey"
+        ],
+        "hero": 2,
+        "best": [
+          1.5,
+          5.0
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.53
+      },
+      "reject": null
+    },
+    {
+      "id": "c43s1",
+      "file_id": "c4b777cf4c775b7e44ed",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0397.MP4",
+      "name": "C0397.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T17:44:44.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.005,
+      "dur": 4.005,
+      "sharp": 174.8,
+      "coarse": 249.3,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0336,
+      "clip_lo": 0.0003,
+      "bright": 0.708,
+      "mean_rgb": [
+        167,
+        182,
+        207
+      ],
+      "dominant": [
+        "#9dadc8",
+        "#b8c8e6",
+        "#70485f"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.003,
+        "shake": 0.037,
+        "div": -0.005
+      },
+      "subject_cx": 0.505,
+      "subject_cy": 0.451,
+      "subject_move": 0.046,
+      "tags": {
+        "subject": "Union Jack flag against flat grey sky",
+        "place": "Edinburgh Castle",
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast, hazy",
+        "mood": "calm",
+        "colors": [
+          "red",
+          "grey sky"
+        ],
+        "hero": 2,
+        "best": [
+          0.5,
+          3.2
+        ],
+        "flags": [
+          "grid-friendly"
+        ],
+        "subject_x": 0.51
+      },
+      "reject": null
+    },
+    {
+      "id": "c44s1",
+      "file_id": "ddcde5a7694145444a41",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0398.MP4",
+      "name": "C0398.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T17:44:50.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 1032.9,
+      "coarse": 1609.1,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.2741,
+      "clip_lo": 0.0015,
+      "bright": 0.678,
+      "mean_rgb": [
+        169,
+        173,
+        178
+      ],
+      "dominant": [
+        "#f6fcfe",
+        "#403d3e",
+        "#d9e8fb"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.016,
+        "shake": 0.054,
+        "div": -0.002
+      },
+      "subject_cx": 0.499,
+      "subject_cy": 0.71,
+      "subject_move": 0.019,
+      "tags": {
+        "subject": "castle clock tower against overcast sky, blown sky",
+        "place": "Edinburgh Castle",
+        "size": "medium",
+        "tod": "day",
+        "light": "flat, blown sky",
+        "mood": "calm",
+        "colors": [
+          "stone grey",
+          "sky white"
+        ],
+        "hero": 2,
+        "best": [
+          0.3,
+          2.7
+        ],
+        "flags": [],
+        "subject_x": 0.5
+      },
+      "reject": null
+    },
+    {
+      "id": "c45s1",
+      "file_id": "85fcb48df23d3e247e55",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0424.MP4",
+      "name": "C0424.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T17:51:02.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.005,
+      "dur": 2.005,
+      "sharp": 2111.7,
+      "coarse": 2788.6,
+      "p99": 254.0,
+      "flat": false,
+      "clip_hi": 0.0071,
+      "clip_lo": 0.0,
+      "bright": 0.474,
+      "mean_rgb": [
+        127,
+        119,
+        112
+      ],
+      "dominant": [
+        "#78706b",
+        "#b2a79a",
+        "#3e3938"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.023,
+        "shake": 0.04,
+        "div": 0.003
+      },
+      "subject_cx": 0.355,
+      "subject_cy": 0.484,
+      "subject_move": 0.051,
+      "tags": {
+        "subject": "royal crest plaque on castle wall",
+        "place": "Edinburgh Castle",
+        "size": "close",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "gold",
+          "stone tan"
+        ],
+        "hero": 2,
+        "best": [
+          0.2,
+          1.8
+        ],
+        "flags": [],
+        "subject_x": 0.35
+      },
+      "reject": null
+    },
+    {
+      "id": "c46s1",
+      "file_id": "94d59e033bc2e001c93b",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0433.MP4",
+      "name": "C0433.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T18:13:45.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 638.6,
+      "coarse": 816.1,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.1364,
+      "clip_lo": 0.0,
+      "bright": 0.482,
+      "mean_rgb": [
+        122,
+        122,
+        126
+      ],
+      "dominant": [
+        "#413e3f",
+        "#727176",
+        "#e7ecf5"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "left",
+        "speed": 0.039,
+        "shake": 0.051,
+        "div": 0.006
+      },
+      "subject_cx": 0.442,
+      "subject_cy": 0.488,
+      "subject_move": 0.044,
+      "tags": {
+        "subject": "view of the city through a cannon embrasure, pan",
+        "place": "Edinburgh Castle",
+        "size": "medium",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "epic",
+        "colors": [
+          "stone grey",
+          "sky white"
+        ],
+        "hero": 3,
+        "best": [
+          0.3,
+          2.7
+        ],
+        "flags": [
+          "motion-left"
+        ],
+        "subject_x": 0.44
+      },
+      "reject": null
+    },
+    {
+      "id": "c47s1",
+      "file_id": "6aca6a777e8e47c8bec3",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0437.MP4",
+      "name": "C0437.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T18:17:23.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.505,
+      "dur": 3.505,
+      "sharp": 797.2,
+      "coarse": 1213.0,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.3234,
+      "clip_lo": 0.0,
+      "bright": 0.575,
+      "mean_rgb": [
+        145,
+        146,
+        148
+      ],
+      "dominant": [
+        "#f5fbfe",
+        "#3e3c3d",
+        "#676668"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.017,
+        "shake": 0.064,
+        "div": 0.009
+      },
+      "subject_cx": 0.599,
+      "subject_cy": 0.372,
+      "subject_move": 0.019,
+      "tags": {
+        "subject": "distant spire seen through castle wall gap, hazy blown sky",
+        "place": "Edinburgh Castle",
+        "size": "wide",
+        "tod": "day",
+        "light": "hazy, heavily blown sky",
+        "mood": "calm",
+        "colors": [
+          "sky white",
+          "stone grey"
+        ],
+        "hero": 1,
+        "best": [
+          0.3,
+          3.0
+        ],
+        "flags": [
+          "reject"
+        ],
+        "subject_x": 0.6
+      },
+      "reject": null
+    },
+    {
+      "id": "c48s1",
+      "file_id": "b86ec1a19ba05321cfc4",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0441.MP4",
+      "name": "C0441.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T18:20:19.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 3358.3,
+      "coarse": 4288.8,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0572,
+      "clip_lo": 0.3029,
+      "bright": 0.172,
+      "mean_rgb": [
+        41,
+        44,
+        48
+      ],
+      "dominant": [
+        "#0a0b0a",
+        "#435887",
+        "#ecede3"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.003,
+        "shake": 0.044,
+        "div": 0.003
+      },
+      "subject_cx": 0.504,
+      "subject_cy": 0.414,
+      "subject_move": 0.112,
+      "tags": {
+        "subject": "stained glass window figure",
+        "place": "Edinburgh Castle",
+        "size": "close",
+        "tod": "indoor",
+        "light": "warm interior, coloured glass",
+        "mood": "epic",
+        "colors": [
+          "blue",
+          "green",
+          "gold"
+        ],
+        "hero": 3,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [],
+        "subject_x": 0.5
+      },
+      "reject": null
+    },
+    {
+      "id": "c49s1",
+      "file_id": "14834c187fa091767135",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0446.MP4",
+      "name": "C0446.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T18:29:49.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 56.06,
+      "dur": 56.06,
+      "sharp": 1119.9,
+      "coarse": 1933.4,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0159,
+      "clip_lo": 0.0,
+      "bright": 0.411,
+      "mean_rgb": [
+        103,
+        104,
+        109
+      ],
+      "dominant": [
+        "#2c2b33",
+        "#6f7079",
+        "#c2cac1"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.003,
+        "shake": 0.046,
+        "div": -0.004
+      },
+      "subject_cx": 0.415,
+      "subject_cy": 0.441,
+      "subject_move": 0.036,
+      "tags": {
+        "subject": "tourists passing through the castle gate archway",
+        "place": "Edinburgh Castle",
+        "size": "wide",
+        "tod": "day",
+        "light": "flat overcast",
+        "mood": "calm",
+        "colors": [
+          "stone grey",
+          "green lawn"
+        ],
+        "hero": 2,
+        "best": [
+          8.0,
+          12.0
+        ],
+        "flags": [
+          "people"
+        ],
+        "subject_x": 0.41
+      },
+      "reject": null
+    },
+    {
+      "id": "c50s1",
+      "file_id": "57acf06e7ef9a67f4b72",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0451.MP4",
+      "name": "C0451.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T18:47:41.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.005,
+      "dur": 2.005,
+      "sharp": 916.7,
+      "coarse": 1481.2,
+      "p99": 212.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.0269,
+      "bright": 0.372,
+      "mean_rgb": [
+        77,
+        96,
+        130
+      ],
+      "dominant": [
+        "#82abe9",
+        "#0e0c11",
+        "#29262c"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.021,
+        "shake": 0.034,
+        "div": 0.006
+      },
+      "subject_cx": 0.324,
+      "subject_cy": 0.396,
+      "subject_move": 0.024,
+      "tags": {
+        "subject": "dark spire silhouette against blue sky",
+        "place": null,
+        "size": "medium",
+        "tod": "day",
+        "light": "backlit, clear blue sky",
+        "mood": "calm",
+        "colors": [
+          "dark stone",
+          "sky blue"
+        ],
+        "hero": 3,
+        "best": [
+          0.2,
+          1.8
+        ],
+        "flags": [
+          "behind-subject-friendly"
+        ],
+        "subject_x": 0.32
+      },
+      "reject": null
+    },
+    {
+      "id": "c51s1",
+      "file_id": "26859ea7b61341df94a4",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0465.MP4",
+      "name": "C0465.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T20:15:40.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 4.505,
+      "dur": 4.505,
+      "sharp": 5638.8,
+      "coarse": 8751.5,
+      "p99": 234.0,
+      "flat": false,
+      "clip_hi": 0.0001,
+      "clip_lo": 0.0002,
+      "bright": 0.391,
+      "mean_rgb": [
+        85,
+        114,
+        59
+      ],
+      "dominant": [
+        "#5b8142",
+        "#2c4418",
+        "#a0b275"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.022,
+        "shake": 0.041,
+        "div": -0.003
+      },
+      "subject_cx": 0.622,
+      "subject_cy": 0.565,
+      "subject_move": 0.039,
+      "tags": {
+        "subject": "extreme close-up of grass",
+        "place": null,
+        "size": "detail",
+        "tod": "day",
+        "light": "flat daylight",
+        "mood": "calm",
+        "colors": [
+          "green"
+        ],
+        "hero": 1,
+        "best": [
+          0.5,
+          3.5
+        ],
+        "flags": [
+          "reject"
+        ],
+        "subject_x": 0.5
+      },
+      "reject": null
+    },
+    {
+      "id": "c52s1",
+      "file_id": "cd5616d3848897eb2118",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0469.MP4",
+      "name": "C0469.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T20:56:49.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.505,
+      "dur": 2.505,
+      "sharp": 584.8,
+      "coarse": 1051.5,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.045,
+      "clip_lo": 0.0,
+      "bright": 0.438,
+      "mean_rgb": [
+        100,
+        111,
+        139
+      ],
+      "dominant": [
+        "#2f3549",
+        "#7e95c0",
+        "#e2e4e8"
+      ],
+      "motion": {
+        "type": "static",
+        "dir": "none",
+        "speed": 0.021,
+        "shake": 0.057,
+        "div": -0.002
+      },
+      "subject_cx": 0.385,
+      "subject_cy": 0.419,
+      "subject_move": 0.017,
+      "tags": {
+        "subject": "Dugald Stewart Monument overlooking the city at dusk",
+        "place": "Calton Hill, Edinburgh",
+        "size": "wide",
+        "tod": "blue",
+        "light": "dusk ambient light",
+        "mood": "calm",
+        "colors": [
+          "dusk blue",
+          "warm horizon"
+        ],
+        "hero": 5,
+        "best": [
+          0.2,
+          2.3
+        ],
+        "flags": [
+          "closer",
+          "behind-subject-friendly",
+          "grid-friendly"
+        ],
+        "subject_x": 0.39
+      },
+      "reject": null
+    },
+    {
+      "id": "c53s1",
+      "file_id": "6c53a137f4d79e13e37c",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0494.MP4",
+      "name": "C0494.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T21:06:56.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 370.4,
+      "coarse": 653.9,
+      "p99": 255.0,
+      "flat": false,
+      "clip_hi": 0.0286,
+      "clip_lo": 0.0005,
+      "bright": 0.292,
+      "mean_rgb": [
+        71,
+        73,
+        85
+      ],
+      "dominant": [
+        "#1f212a",
+        "#6d7184",
+        "#dbdbdc"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "right",
+        "speed": 0.075,
+        "shake": 0.054,
+        "div": 0.004
+      },
+      "subject_cx": 0.427,
+      "subject_cy": 0.386,
+      "subject_move": 0.036,
+      "tags": {
+        "subject": "clock tower silhouette through branches at dusk, pan",
+        "place": "Calton Hill, Edinburgh",
+        "size": "medium",
+        "tod": "blue",
+        "light": "dusk, soft focus",
+        "mood": "moody",
+        "colors": [
+          "indigo",
+          "warm horizon"
+        ],
+        "hero": 3,
+        "best": [
+          0.3,
+          2.7
+        ],
+        "flags": [
+          "motion-right"
+        ],
+        "subject_x": 0.43
+      },
+      "reject": null
+    },
+    {
+      "id": "c54s1",
+      "file_id": "fe74cefc3112aa3d31d3",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0506.MP4",
+      "name": "C0506.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T21:25:15.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.005,
+      "dur": 3.005,
+      "sharp": 1515.2,
+      "coarse": 2859.2,
+      "p99": 246.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.265,
+      "bright": 0.285,
+      "mean_rgb": [
+        76,
+        71,
+        70
+      ],
+      "dominant": [
+        "#0a080c",
+        "#dccebf",
+        "#70676b"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "right",
+        "speed": 0.109,
+        "shake": 0.038,
+        "div": 0.077
+      },
+      "subject_cx": 0.304,
+      "subject_cy": 0.197,
+      "subject_move": 0.022,
+      "tags": {
+        "subject": "branch silhouettes over city lights at dusk, pan",
+        "place": "Calton Hill, Edinburgh",
+        "size": "medium",
+        "tod": "blue",
+        "light": "dusk bokeh, soft focus",
+        "mood": "moody",
+        "colors": [
+          "black silhouette",
+          "amber lights"
+        ],
+        "hero": 2,
+        "best": [
+          0.3,
+          2.7
+        ],
+        "flags": [
+          "motion-right"
+        ],
+        "subject_x": 0.3
+      },
+      "reject": null
+    },
+    {
+      "id": "c55s1",
+      "file_id": "87c4fb891086f432db24",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0513.MP4",
+      "name": "C0513.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T21:26:20.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 3.505,
+      "dur": 3.505,
+      "sharp": 215.0,
+      "coarse": 492.1,
+      "p99": 254.0,
+      "flat": false,
+      "clip_hi": 0.0102,
+      "clip_lo": 0.3704,
+      "bright": 0.303,
+      "mean_rgb": [
+        78,
+        76,
+        78
+      ],
+      "dominant": [
+        "#08060c",
+        "#e5e1db",
+        "#908a8e"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "right",
+        "speed": 0.061,
+        "shake": 0.068,
+        "div": 0.033
+      },
+      "subject_cx": 0.4,
+      "subject_cy": 0.259,
+      "subject_move": 0.029,
+      "tags": {
+        "subject": "two hooded figures silhouetted against dusk skyline, pan",
+        "place": "Calton Hill, Edinburgh",
+        "size": "medium",
+        "tod": "blue",
+        "light": "dusk ambient light",
+        "mood": "romantic",
+        "colors": [
+          "silhouette black",
+          "dusk orange"
+        ],
+        "hero": 4,
+        "best": [
+          0.5,
+          3.0
+        ],
+        "flags": [
+          "people",
+          "behind-subject-friendly",
+          "motion-right"
+        ],
+        "subject_x": 0.4
+      },
+      "reject": null
+    },
+    {
+      "id": "c56s1",
+      "file_id": "a346da745baaeb374a28",
+      "file": "E:/PRIVATE/M4ROOT/CLIP/C0519.MP4",
+      "name": "C0519.MP4",
+      "kind": "video",
+      "orientation": "landscape",
+      "fps": 119.88,
+      "hfr": true,
+      "hdr": null,
+      "vfr": false,
+      "created": "2026-09-26T21:27:56.000000Z",
+      "gps": null,
+      "src_w": 1920,
+      "src_h": 1080,
+      "k": 0,
+      "t0": 0.0,
+      "t1": 2.005,
+      "dur": 2.005,
+      "sharp": 60.1,
+      "coarse": 103.9,
+      "p99": 163.0,
+      "flat": false,
+      "clip_hi": 0.0,
+      "clip_lo": 0.2803,
+      "bright": 0.26,
+      "mean_rgb": [
+        53,
+        67,
+        91
+      ],
+      "dominant": [
+        "#080912",
+        "#7596bf",
+        "#4d658a"
+      ],
+      "motion": {
+        "type": "pan",
+        "dir": "right",
+        "speed": 0.036,
+        "shake": 0.038,
+        "div": 0.017
+      },
+      "subject_cx": 0.366,
+      "subject_cy": 0.377,
+      "subject_move": 0.033,
+      "tags": {
+        "subject": "soft, blurred silhouette profile against dusk sky, pan",
+        "place": "Calton Hill, Edinburgh",
+        "size": "close",
+        "tod": "blue",
+        "light": "dusk, very soft focus",
+        "mood": "moody",
+        "colors": [
+          "silhouette black",
+          "dusk blue"
+        ],
+        "hero": 1,
+        "best": [
+          0.2,
+          1.8
+        ],
+        "flags": [
+          "reject",
+          "motion-right"
+        ],
+        "subject_x": 0.37
+      },
+      "reject": null
+    }
+  ]
+}

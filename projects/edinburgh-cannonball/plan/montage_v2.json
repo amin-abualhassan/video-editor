@@ -1,0 +1,1499 @@
+{
+  "version": 2,
+  "job": "edinburgh-cannonball",
+  "format": "landscape",
+  "width": 1920,
+  "height": 1080,
+  "fps": "24",
+  "duration_frames": 654,
+  "music_section": {
+    "start": 13.7302,
+    "end": 40.9614,
+    "duration": 27.2312,
+    "bars": 8,
+    "why": "8 bars from 13.73s, drop at 6.88s into the section (build into drop)",
+    "fade_out": 1.0
+  },
+  "tempo": 81.74,
+  "tracks": {
+    "V1": [
+      {
+        "id": "v01",
+        "shot": "c08s1",
+        "rec_in": 0,
+        "rec_out": 21,
+        "section": "verse",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0182.MP4",
+          "name": "C0182.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.162,
+          "t_out": 1.338,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "kilted bagpiper busking on the street; hero 3 (review)",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v01_136978647a3b.mp4",
+        "src_in": 24,
+        "src_out": 45,
+        "media_frames": 70,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v02",
+        "shot": "c05s1",
+        "rec_in": 21,
+        "rec_out": 41,
+        "section": "verse",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0149.MP4",
+          "name": "C0149.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.167,
+          "t_out": 1.333,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "Edinburgh Castle ramparts against blue sky; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v02_9a79b29f5cd3.mp4",
+        "src_in": 24,
+        "src_out": 44,
+        "media_frames": 68,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v03",
+        "shot": "c02s1",
+        "rec_in": 41,
+        "rec_out": 62,
+        "section": "verse",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0112.MP4",
+          "name": "C0112.MP4",
+          "shot_t0": 0.0,
+          "t_in": 2.162,
+          "t_out": 2.338,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "bronze equestrian statue against Gothic building; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v03_c13177a95400.mp4",
+        "src_in": 24,
+        "src_out": 45,
+        "media_frames": 70,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v04",
+        "shot": "c06s1",
+        "rec_in": 62,
+        "rec_out": 84,
+        "section": "verse",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0165.MP4",
+          "name": "C0165.MP4",
+          "shot_t0": 0.0,
+          "t_in": 2.908,
+          "t_out": 3.092,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "obelisk gravestones under green trees; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v04_9b5ca87eab3d.mp4",
+        "src_in": 24,
+        "src_out": 46,
+        "media_frames": 71,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v05",
+        "shot": "c55s1",
+        "rec_in": 84,
+        "rec_out": 104,
+        "section": "build",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0513.MP4",
+          "name": "C0513.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.667,
+          "t_out": 1.833,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "two hooded figures silhouetted against dusk skyline, pan; hero 4 (review)",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v05_add2cc1d7b10.mp4",
+        "src_in": 24,
+        "src_out": 44,
+        "media_frames": 68,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v06",
+        "shot": "c03s1",
+        "rec_in": 104,
+        "rec_out": 124,
+        "section": "build",
+        "hit": true,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0118.MP4",
+          "name": "C0118.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.467,
+          "t_out": 1.633,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "archway strung with fairy lights, figures passing through; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v06_41e3181894a4.mp4",
+        "src_in": 24,
+        "src_out": 44,
+        "media_frames": 68,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v07",
+        "shot": "c11s1",
+        "rec_in": 124,
+        "rec_out": 143,
+        "section": "build",
+        "hit": true,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0208.MP4",
+          "name": "C0208.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.221,
+          "t_out": 1.379,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "University of Edinburgh street sign, tilt up; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v07_43bae198a954.mp4",
+        "src_in": 24,
+        "src_out": 43,
+        "media_frames": 67,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v08",
+        "shot": "c09s1",
+        "rec_in": 143,
+        "rec_out": 164,
+        "section": "build",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0184.MP4",
+          "name": "C0184.MP4",
+          "shot_t0": 0.0,
+          "t_in": 2.112,
+          "t_out": 2.288,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "park path with benches under trees, whip pan blur; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v08_5e28b1bb4103.mp4",
+        "src_in": 24,
+        "src_out": 45,
+        "media_frames": 70,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v09",
+        "shot": "c13s1",
+        "rec_in": 164,
+        "rec_out": 185,
+        "section": "build",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0231.MP4",
+          "name": "C0231.MP4",
+          "shot_t0": 0.0,
+          "t_in": 2.162,
+          "t_out": 2.338,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "red phone box amid a crowd of tourists; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v09_8f00ea2587c8.mp4",
+        "src_in": 24,
+        "src_out": 45,
+        "media_frames": 70,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v10",
+        "shot": "c14s1",
+        "rec_in": 185,
+        "rec_out": 200,
+        "section": "drop",
+        "hit": true,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0240.MP4",
+          "name": "C0240.MP4",
+          "shot_t0": 0.0,
+          "t_in": 4.687,
+          "t_out": 4.813,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "busy hillside street with a double-decker bus; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v10_0ec08a7040e3.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v11",
+        "shot": "c15s1",
+        "rec_in": 200,
+        "rec_out": 214,
+        "section": "drop",
+        "hit": true,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0249.MP4",
+          "name": "C0249.MP4",
+          "shot_t0": 0.0,
+          "t_in": 0.942,
+          "t_out": 1.058,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "New College sign carved on stone facade; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v11_d4342317efbb.mp4",
+        "src_in": 24,
+        "src_out": 38,
+        "media_frames": 62,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v12",
+        "shot": "c16s1",
+        "rec_in": 214,
+        "rec_out": 230,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0252.MP4",
+          "name": "C0252.MP4",
+          "shot_t0": 0.0,
+          "t_in": 0.433,
+          "t_out": 0.567,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "people descending stone steps through archway, tilt down; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v12_18ae61fbe8d6.mp4",
+        "src_in": 24,
+        "src_out": 40,
+        "media_frames": 65,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v13",
+        "shot": "c12s1",
+        "rec_in": 230,
+        "rec_out": 246,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0221.MP4",
+          "name": "C0221.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.433,
+          "t_out": 1.567,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "person walking down stone steps by lawn; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v13_34e373bae239.mp4",
+        "src_in": 24,
+        "src_out": 40,
+        "media_frames": 65,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v14",
+        "shot": "c18s1",
+        "rec_in": 246,
+        "rec_out": 262,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0258.MP4",
+          "name": "C0258.MP4",
+          "shot_t0": 0.0,
+          "t_in": 3.683,
+          "t_out": 3.817,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "cobbled Royal Mile crowded with pedestrians under bunting; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v14_46cc180402a1.mp4",
+        "src_in": 24,
+        "src_out": 40,
+        "media_frames": 65,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v15",
+        "shot": "c19s1",
+        "rec_in": 262,
+        "rec_out": 276,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0263.MP4",
+          "name": "C0263.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.192,
+          "t_out": 1.308,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "Edinburgh Castle lit gold at low sun; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v15_b21955a324dd.mp4",
+        "src_in": 24,
+        "src_out": 38,
+        "media_frames": 62,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v16",
+        "shot": "c04s1",
+        "rec_in": 276,
+        "rec_out": 287,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0138.MP4",
+          "name": "C0138.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.704,
+          "t_out": 1.796,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "leaves framing a red cafe sign across the street; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v16_d1031be37f07.mp4",
+        "src_in": 24,
+        "src_out": 35,
+        "media_frames": 60,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v17",
+        "shot": "c21s1",
+        "rec_in": 287,
+        "rec_out": 302,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0283.MP4",
+          "name": "C0283.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.437,
+          "t_out": 1.563,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "silhouetted trees and railing spikes at sunset, pan; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v17_a39ada1031f9.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v18",
+        "shot": "c22s1",
+        "rec_in": 302,
+        "rec_out": 313,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0284.MP4",
+          "name": "C0284.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.804,
+          "t_out": 1.896,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "Union Jack and dark flag against blue sky; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v18_ac81632938d9.mp4",
+        "src_in": 24,
+        "src_out": 35,
+        "media_frames": 60,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v19",
+        "shot": "c23s1",
+        "rec_in": 313,
+        "rec_out": 327,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0286.MP4",
+          "name": "C0286.MP4",
+          "shot_t0": 0.0,
+          "t_in": 2.942,
+          "t_out": 3.058,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "street violinist performing at dusk by railings; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v19_e88011fd2455.mp4",
+        "src_in": 24,
+        "src_out": 38,
+        "media_frames": 62,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v20",
+        "shot": "c24s1",
+        "rec_in": 327,
+        "rec_out": 348,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0297.MP4",
+          "name": "C0297.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.762,
+          "t_out": 1.938,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "castle battlements silhouetted against pink sunset sky; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v20_bf46ecc8de7e.mp4",
+        "src_in": 24,
+        "src_out": 45,
+        "media_frames": 70,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v21",
+        "shot": "c26s1",
+        "rec_in": 348,
+        "rec_out": 363,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0303.MP4",
+          "name": "C0303.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.437,
+          "t_out": 1.563,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "city rooftops and coastline at dusk from a hilltop; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v21_9162f7342623.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v22",
+        "shot": "c27s1",
+        "rec_in": 363,
+        "rec_out": 379,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0314.MP4",
+          "name": "C0314.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.783,
+          "t_out": 1.917,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "hooded silhouette watching city lights, pan; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v22_4e5c314df14a.mp4",
+        "src_in": 24,
+        "src_out": 40,
+        "media_frames": 65,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v23",
+        "shot": "c28s1",
+        "rec_in": 379,
+        "rec_out": 394,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0318.MP4",
+          "name": "C0318.MP4",
+          "shot_t0": 0.0,
+          "t_in": 2.437,
+          "t_out": 2.563,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "busy street below a distant spired skyline; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v23_e047ddcf37d6.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v24",
+        "shot": "c29s1",
+        "rec_in": 394,
+        "rec_out": 409,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0335.MP4",
+          "name": "C0335.MP4",
+          "shot_t0": 0.0,
+          "t_in": 4.187,
+          "t_out": 4.313,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "railed walkway through greenery with people; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v24_c31fd9a93f02.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v25",
+        "shot": "c07s1",
+        "rec_in": 409,
+        "rec_out": 431,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0171.MP4",
+          "name": "C0171.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.408,
+          "t_out": 1.592,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "gothic tracery window detail through railings; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v25_a89034d00805.mp4",
+        "src_in": 24,
+        "src_out": 46,
+        "media_frames": 71,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v26",
+        "shot": "c01s1",
+        "rec_in": 431,
+        "rec_out": 445,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0062.MP4",
+          "name": "C0062.MP4",
+          "shot_t0": 0.0,
+          "t_in": 5.192,
+          "t_out": 5.308,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "two travellers walking away down Old Town street; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v26_ae2eb2c8c2b0.mp4",
+        "src_in": 24,
+        "src_out": 38,
+        "media_frames": 62,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v27",
+        "shot": "c33s1",
+        "rec_in": 445,
+        "rec_out": 460,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0348.MP4",
+          "name": "C0348.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.437,
+          "t_out": 1.563,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "cascading weir waterfall over rocks; hero 5",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v27_d0598e17c2e7.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v28",
+        "shot": "c34s1",
+        "rec_in": 460,
+        "rec_out": 480,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0356.MP4",
+          "name": "C0356.MP4",
+          "shot_t0": 0.0,
+          "t_in": 2.917,
+          "t_out": 3.083,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "walking past colourful Dean Village houses, motion; hero 4",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v28_577cee10dad0.mp4",
+        "src_in": 24,
+        "src_out": 44,
+        "media_frames": 68,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v29",
+        "shot": "c35s1",
+        "rec_in": 480,
+        "rec_out": 492,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0357.MP4",
+          "name": "C0357.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.2,
+          "t_out": 1.3,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "clock tower against blue sky; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v29_dff7750667bb.mp4",
+        "src_in": 24,
+        "src_out": 36,
+        "media_frames": 60,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v30",
+        "shot": "c36s1",
+        "rec_in": 492,
+        "rec_out": 511,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0366.MP4",
+          "name": "C0366.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.921,
+          "t_out": 2.079,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "distant church spire against blue sky with clouds; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v30_bfb484886403.mp4",
+        "src_in": 24,
+        "src_out": 43,
+        "media_frames": 67,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v31",
+        "shot": "c37s1",
+        "rec_in": 511,
+        "rec_out": 527,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0368.MP4",
+          "name": "C0368.MP4",
+          "shot_t0": 0.0,
+          "t_in": 4.933,
+          "t_out": 5.067,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "tourists walking through a stone-walled castle path; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v31_4755f09bb060.mp4",
+        "src_in": 24,
+        "src_out": 40,
+        "media_frames": 65,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v32",
+        "shot": "c31s1",
+        "rec_in": 527,
+        "rec_out": 542,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0341.MP4",
+          "name": "C0341.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.187,
+          "t_out": 1.313,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "sunlit green leaf canopy, pan; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v32_d8460549c72a.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v33",
+        "shot": "c39s1",
+        "rec_in": 542,
+        "rec_out": 557,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0382.MP4",
+          "name": "C0382.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.137,
+          "t_out": 1.263,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "equestrian war memorial statue, pan; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v33_a9ea96afd74c.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v34",
+        "shot": "c40s1",
+        "rec_in": 557,
+        "rec_out": 573,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0388.MP4",
+          "name": "C0388.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.183,
+          "t_out": 1.317,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "telephoto compressed view of a red sandstone terrace; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v34_5ce8107d9b6d.mp4",
+        "src_in": 24,
+        "src_out": 40,
+        "media_frames": 65,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v35",
+        "shot": "c41s1",
+        "rec_in": 573,
+        "rec_out": 591,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0392.MP4",
+          "name": "C0392.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.175,
+          "t_out": 1.325,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "equestrian war memorial statue against castle building; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v35_f2d8344f1ed5.mp4",
+        "src_in": 24,
+        "src_out": 42,
+        "media_frames": 66,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v36",
+        "shot": "c20s1",
+        "rec_in": 591,
+        "rec_out": 608,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0277.MP4",
+          "name": "C0277.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.679,
+          "t_out": 1.821,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "Scott Monument spire with construction crane; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v36_4342d47a7c48.mp4",
+        "src_in": 24,
+        "src_out": 41,
+        "media_frames": 66,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v37",
+        "shot": "c38s1",
+        "rec_in": 608,
+        "rec_out": 625,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0369.MP4",
+          "name": "C0369.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.579,
+          "t_out": 1.721,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "Saltire flag flying against a clear blue sky; hero 3",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v37_e13fa428277e.mp4",
+        "src_in": 24,
+        "src_out": 41,
+        "media_frames": 66,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v38",
+        "shot": "c43s1",
+        "rec_in": 625,
+        "rec_out": 639,
+        "section": "drop",
+        "hit": true,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0397.MP4",
+          "name": "C0397.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.792,
+          "t_out": 1.908,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "Union Jack flag against flat grey sky; hero 2",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v38_845c19d86ade.mp4",
+        "src_in": 24,
+        "src_out": 38,
+        "media_frames": 62,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      },
+      {
+        "id": "v39",
+        "shot": "c52s1",
+        "rec_in": 639,
+        "rec_out": 654,
+        "section": "drop",
+        "hit": false,
+        "source": {
+          "file": "E:/PRIVATE/M4ROOT/CLIP/C0469.MP4",
+          "name": "C0469.MP4",
+          "shot_t0": 0.0,
+          "t_in": 1.187,
+          "t_out": 1.313,
+          "speed": 0.2002002002002002,
+          "hdr": null,
+          "vfr": null,
+          "fps": 119.88,
+          "photo": false
+        },
+        "reframe": {
+          "mode": "none"
+        },
+        "zoom": 1.0,
+        "why": "Dugald Stewart Monument overlooking the city at dusk; hero 5 (review)",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/v39_c0ba268c3b76.mp4",
+        "src_in": 24,
+        "src_out": 39,
+        "media_frames": 64,
+        "baked_reframe": false,
+        "media_w": 1920,
+        "media_h": 1080,
+        "degraded": null
+      }
+    ],
+    "V4": [
+      {
+        "kind": "text",
+        "text_id": "t01",
+        "rec_in": 0,
+        "rec_out": 165,
+        "composite": "Normal",
+        "opacity": 100,
+        "lane": "text",
+        "regen": {
+          "tool": "text_render",
+          "preset": "outline-fill",
+          "text": "EDINBURGH",
+          "y": 46,
+          "times": [
+            0.1
+          ],
+          "size": 110
+        },
+        "id": "u03",
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/graphics/text_t01_v2.mov",
+        "src_in": 0,
+        "src_out": 165
+      }
+    ],
+    "V2": [
+      {
+        "id": "tr1",
+        "kind": "transition",
+        "lane": "transition",
+        "rec_in": 159,
+        "rec_out": 169,
+        "composite": "Normal",
+        "opacity": 100,
+        "regen": {
+          "tool": "transitions",
+          "kind": "whip",
+          "a": "v08",
+          "b": "v09",
+          "cut": 164,
+          "frames": 10,
+          "direction": "right"
+        },
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/graphics/tr_tr1_whip_3412c6922a0e.mp4",
+        "src_in": 0,
+        "src_out": 10
+      },
+      {
+        "id": "tr2",
+        "kind": "transition",
+        "lane": "transition",
+        "rec_in": 620,
+        "rec_out": 630,
+        "composite": "Normal",
+        "opacity": 100,
+        "regen": {
+          "tool": "transitions",
+          "kind": "zoom",
+          "a": "v37",
+          "b": "v38",
+          "cut": 625,
+          "frames": 10
+        },
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/graphics/tr_tr2_zoom_4cca2d5de691.mp4",
+        "src_in": 0,
+        "src_out": 10
+      }
+    ]
+  },
+  "v1_transitions": [
+    {
+      "kind": "dissolve",
+      "a": "v01",
+      "b": "v02",
+      "cut": 21,
+      "frames": 12,
+      "rec_in": 15,
+      "rec_out": 27
+    },
+    {
+      "kind": "dissolve",
+      "a": "v02",
+      "b": "v03",
+      "cut": 41,
+      "frames": 12,
+      "rec_in": 35,
+      "rec_out": 47
+    }
+  ],
+  "audio": {
+    "A1": [
+      {
+        "id": "music",
+        "kind": "music",
+        "rec_in": 0,
+        "rec_out": 654,
+        "file": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/music/section.wav",
+        "src_in": 0,
+        "volume_db": -6.0,
+        "target_peak_dbfs": -6.0,
+        "peak_dbfs": 0.0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/music/section.wav",
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/music/section_mix02b3586c0c4d.wav"
+      }
+    ],
+    "A2": [
+      {
+        "kind": "riser",
+        "file": "C:/Users/Vector/Movies/video-editor/library/sfx/hyperframes/riser.mp3",
+        "rec_in": 105,
+        "rec_out": 165,
+        "rel_db": -10,
+        "src_offset_s": 7.532,
+        "id": "a02",
+        "src_in": 0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/sfx/a02_d8a64f3c5378.wav",
+        "peak_dbfs": -90.3,
+        "volume_db": 74.3,
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/sfx/a02_d8a64f3c5378_mix98dc7ce4028d.wav"
+      }
+    ],
+    "A3": [
+      {
+        "id": "a_wh0",
+        "kind": "whoosh",
+        "file": "C:/Users/Vector/Movies/video-editor/library/sfx/hyperframes/whoosh-short.mp3",
+        "rec_in": 157,
+        "rec_out": 171,
+        "rel_db": -12,
+        "src_in": 0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/sfx/a_wh0_8d57039b2422.wav",
+        "peak_dbfs": -2.1,
+        "volume_db": -15.9,
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/sfx/a_wh0_8d57039b2422_mixa3a1b937be67.wav"
+      },
+      {
+        "id": "a_wh1",
+        "kind": "whoosh",
+        "file": "C:/Users/Vector/Movies/video-editor/library/sfx/hyperframes/whoosh-short.mp3",
+        "rec_in": 618,
+        "rec_out": 632,
+        "rel_db": -12,
+        "src_in": 0,
+        "media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/sfx/a_wh1_8d57039b2422.wav",
+        "peak_dbfs": -2.1,
+        "volume_db": -15.9,
+        "resolve_media": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/sfx/a_wh1_8d57039b2422_mixa3a1b937be67.wav"
+      }
+    ]
+  },
+  "texts": [
+    {
+      "id": "t01",
+      "role": "hook",
+      "text": "EDINBURGH",
+      "preset": "outline-fill",
+      "rec_in": 0,
+      "rec_out": 165,
+      "y": 46,
+      "times": [
+        0.1
+      ],
+      "behind_subject": false
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "color": "Red",
+      "name": "degraded",
+      "note": "text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front"
+    }
+  ],
+  "lut": "C:/Users/Vector/Movies/video-editor/projects/edinburgh-cannonball/media/grade_v2.cube",
+  "degraded": [
+    {
+      "what": "text behind subject",
+      "why": "no people shot tagged behind-subject-friendly under a text event; text in front"
+    }
+  ],
+  "style": {
+    "source": "brief (Edinburgh x Cannonball, 0.2x slow motion, 16:9)",
+    "early_frames": 0
+  },
+  "premix_loudness": {
+    "mode": "music peaks -6.0 dBFS (job option)",
+    "result": {
+      "integrated": -16.4,
+      "true_peak": -5.4
+    }
+  }
+}

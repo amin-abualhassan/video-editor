@@ -161,6 +161,64 @@ def analyse(wav: Path, h: str) -> dict:
             "drop": round(drop[0], 3) if drop else None, "drop_rise_db": round(drop[1], 1) if drop else None, "sections": sections}
 
 
+def drum_transcribe(wav: Path, stem_dir: Path) -> dict:
+    """Kicks / snares / hats of a (section) wav from its Demucs drum stem, at their attack times, plus the tempo grid
+    fitted to the kick+snare onsets (period of the grid unit and phase). beat_this can lock onto the wrong grid on
+    half-time / trap drums; the drum grid is ground truth for cutting.
+    Returns {kicks, snares, hats: [{t, s}], grid: {unit, phase, beat, bar, bpm, residual_ms}}."""
+    import subprocess
+    import numpy as np
+    import soundfile as sf
+    from scipy import signal
+    drums = stem_dir / "htdemucs" / Path(wav).stem / "drums.wav"
+    if not drums.exists():
+        subprocess.run([sys.executable, "-m", "demucs.separate", "-n", "htdemucs", "-o", str(stem_dir), str(wav)],
+                       capture_output=True, check=True)
+    y, sr = sf.read(str(drums))
+    y = y.mean(axis=1) if y.ndim > 1 else y
+
+    def band(lo, hi):
+        bb, aa = signal.butter(4, [lo, hi] if lo else hi, btype="band" if lo else "low", fs=sr)
+        return signal.filtfilt(bb, aa, y)
+
+    def hits(x, rel, min_gap):
+        hop = int(sr * 0.002)
+        e = np.sqrt(np.convolve(x ** 2, np.ones(hop * 3) / (hop * 3), mode="same"))[::hop]   # 2 ms RMS envelope
+        d = np.diff(e, prepend=e[0])
+        d[d < 0] = 0
+        pk, _ = signal.find_peaks(d, height=rel * np.percentile(d, 99.5), distance=max(1, int(min_gap / 0.002)))
+        out = []
+        for q in pk:  # attack start: walk back while the rise continues
+            i = q
+            while i > 0 and d[i - 1] > 0.2 * d[q]:
+                i -= 1
+            out.append((i * 0.002, float(e[min(len(e) - 1, q + 5)])))
+        mx = max((v for _, v in out), default=1.0) or 1.0
+        return [{"t": round(t, 4), "s": round(v / mx, 3)} for t, v in out]
+
+    K = hits(band(None, 120), 0.3, 0.09)
+    S = hits(band(150, 2500), 0.35, 0.09)
+    Hh = hits(y - band(None, 6000), 0.3, 0.05)
+    acc = np.array(sorted([h["t"] for h in K + S if h["s"] >= 0.25]))
+    grid = None
+    if len(acc) >= 6:  # fit unit (0.1-0.3 s, i.e. an 8th/16th) and phase that put the accents on grid points
+        best = None
+        for unit in np.arange(0.10, 0.30, 0.0005):
+            ph = np.angle(np.mean(np.exp(2j * np.pi * acc / unit))) / (2 * np.pi) * unit
+            r = ((acc - ph) / unit) - np.round((acc - ph) / unit)
+            err = float(np.mean(np.abs(r)) * unit)
+            score = err / unit  # relative error (prefers the coarsest grid that still fits)
+            if best is None or score < best[0] - 1e-4:
+                best = (score, unit, ph % unit, err)
+        _, unit, ph, err = best
+        # musical beat: the grid multiple nearest 0.35-0.5 s (70-170 BPM counting convention)
+        mult = min((1, 2, 3, 4, 6, 8), key=lambda m_: abs(unit * m_ - 0.43))
+        beat = unit * mult
+        grid = {"unit": round(float(unit), 5), "phase": round(float(ph), 4), "beat": round(float(beat), 5),
+                "bar": round(float(beat * 4), 4), "bpm": round(60 / beat, 2), "residual_ms": round(err * 1000, 1)}
+    return {"kicks": K, "snares": S, "hats": Hh, "grid": grid}
+
+
 def choose_section(an: dict, opts: dict) -> dict:
     import numpy as np
     downs, dur = an["downbeats"], an["duration"]
@@ -273,6 +331,21 @@ def main() -> None:
         "audiomap": ({"key_moments": am.get("key_moments"), "energy_phases": am.get("energy_phases") or am.get("phases"),
                       "bpm": am.get("bpm") or (am.get("tempo") or {}).get("bpm")} if am else None),
     }
+    dt = drum_transcribe(md / "section.wav", md / "stems4")
+    out.update({"kicks": dt["kicks"], "snares": dt["snares"], "hats": dt["hats"], "drum_grid": dt["grid"]})
+    out["drums"] = sorted([{**h, "kind": "kick"} for h in dt["kicks"]] + [{**h, "kind": "snare"} for h in dt["snares"]], key=lambda h: h["t"])
+    g = dt["grid"]
+    if g and g["residual_ms"] < 25:  # drums define the grid: rebuild beats from it when beat_this disagrees
+        d = out["section"]["duration"]
+        grid_beats = [round(g["phase"] + k * g["beat"], 4) for k in range(-2, int(d / g["beat"]) + 3)]
+        grid_beats = [b for b in grid_beats if 0 <= b < d]
+        tb = out["tempo"]
+        ratio = g["bpm"] / tb if tb else 0
+        if not any(abs(ratio - r) < 0.03 for r in (0.5, 1.0, 2.0)):
+            decide(jd, "M3", f"beat_this tempo {tb:.1f} BPM does not match the drum grid {g['bpm']:.1f} BPM "
+                             f"(fit residual {g['residual_ms']} ms): beats rebuilt from the drums")
+            out["beat_this_beats"] = out["beats"]
+            out["beats"], out["tempo"] = grid_beats, g["bpm"]
     save_json(md / "music.json", out)
     decide(jd, "M3", f"song section {s0:.2f}-{s1:.2f}s of {Path(src).name} ({sec['why']}), tempo {an['tempo']:.1f} BPM via {an['engine']}")
     job["stage"] = "M3"

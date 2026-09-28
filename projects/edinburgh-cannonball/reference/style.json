@@ -1,0 +1,86 @@
+{
+  "source": "brief (Edinburgh x Cannonball, 0.2x slow motion, 16:9)",
+  "cuts": {
+    "beats_per_shot": {
+      "intro": 4,
+      "verse": 4,
+      "build": 4,
+      "chorus": 2,
+      "drop": 2,
+      "outro": 4
+    },
+    "early_frames_on_hits": 0,
+    "stutter": false,
+    "mode": "drums",
+    "drum_min_s": {
+      "intro": 0.8,
+      "verse": 0.8,
+      "build": 0.4,
+      "chorus": 0.4,
+      "drop": 0.4,
+      "outro": 0.8
+    },
+    "drum_max_s": {
+      "intro": 1.7,
+      "verse": 1.7,
+      "build": 1.3,
+      "chorus": 1.3,
+      "drop": 1.3,
+      "outro": 1.7
+    },
+    "accent_min": 0.25
+  },
+  "text": {
+    "approach": "minimal",
+    "preset": "outline-fill",
+    "y": 46,
+    "color": "#ffffff",
+    "accent": "#ffd400",
+    "behind_subject": true,
+    "size": 110
+  },
+  "layouts": {
+    "grid_moments": 0
+  },
+  "transitions": {
+    "hard_cut_share": 0.8,
+    "flash_on_section_change": false,
+    "light_leak": false,
+    "hit_types": [
+      "whip",
+      "zoom"
+    ],
+    "max_hit": 2,
+    "calm_types": [
+      "dissolve"
+    ],
+    "max_calm": 2,
+    "frames": {
+      "dissolve": 12,
+      "whip": 10,
+      "zoom": 10
+    }
+  },
+  "effects": {
+    "grain": 0.0,
+    "vignette": false,
+    "letterbox": false,
+    "punch_in_on_accents": false,
+    "speed_ramp": false
+  },
+  "grade": {
+    "look": "clean cinematic, slightly cool shadows",
+    "warmth": 0.05,
+    "contrast": 0.08,
+    "saturation": 0.0
+  },
+  "sfx": {
+    "whoosh_on_section_changes": false,
+    "whoosh_per_cut": 0.0,
+    "riser_into_drop": true,
+    "impact_on_drop": false,
+    "ambience": 0.0
+  },
+  "hook": "strongest moving shot in the first second, EDINBURGH title over it",
+  "ending": "loop back into the opener"
+}

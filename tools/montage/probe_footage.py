@@ -101,7 +101,10 @@ def main() -> None:
     jd = job_path(a.job)
     job = load_job(jd)
     root = Path(job["inputs"]["footage"])
-    files = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in VIDEO_EXT | PHOTO_EXT)
+    if job["inputs"].get("files"):  # explicit list (e.g. the open Resolve project's media pool), analysed in place
+        files = sorted(Path(f) for f in job["inputs"]["files"] if Path(f).suffix.lower() in VIDEO_EXT | PHOTO_EXT)
+    else:
+        files = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in VIDEO_EXT | PHOTO_EXT)
     if not files:
         raise SystemExit(f"no footage found in {root}")
     recs = []

@@ -118,7 +118,7 @@ def main() -> None:
         return
     if not (a.preset and a.text and a.output):
         raise SystemExit("--preset, --text and -o are required")
-    print(json.dumps(render(a.preset, a.text, a.dur, a.w, a.h, a.fps, Path(a.output), over, a.snapshot)))
+    print(json.dumps(render(a.preset, a.text, a.dur, a.w, a.h, a.fps, Path(a.output).resolve(), over, a.snapshot)))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,6 @@
+- Source: the brief (no reference video).
+- Cutting: every cut on the beat; 4 beats per shot before the drop, 2 after (at 0.2x each shot must earn its beats).
+- Transitions: hard cuts; up to 2 dissolves in the calm opening, up to 2 whips/zooms on the biggest hits.
+- Text: one title, EDINBURGH, outline-to-fill, ~13% of frame height, behind the subject if a clean subject exists.
+- Grade: Rec.709 source; per-shot match, then one gentle clean look (no crushed blacks, no clipped skies).
+- SFX: whooshes only on whips/zooms, one riser into the drop. Music peaks -6 dBFS.

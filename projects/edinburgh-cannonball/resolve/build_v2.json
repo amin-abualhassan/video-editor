@@ -1,0 +1,589 @@
+{
+  "version": 2,
+  "timeline": "Edinburgh — Cannonball v2",
+  "project": "edinburgh-cannonball",
+  "ok": true,
+  "log": [
+    "project settings: {\"timelineResolutionWidth\": {\"ok\": true, \"readback\": \"1920\"}, \"timelineResolutionHeight\": {\"ok\": true, \"readback\": \"1080\"}, \"timelineFrameRate\": {\"ok\": true, \"readback\": 24.0}, \"timelinePlaybackFrameRate\": {\"ok\": false, \"readback\": \"24\"}}",
+    "audio levels baked into the files (no clip-volume API on free 21.0.4)",
+    "imported/reused 46 media",
+    "V1 via FCPXML: 39 clips, 2 real dissolves, media paths verified",
+    "A1 made stereo (FCPXML import creates it mono)",
+    "LUT: 39/39 V1 items, 2/2 transition inserts"
+  ],
+  "checks": [
+    {
+      "id": "v1_dissolves",
+      "track": "V1",
+      "rec": [
+        [
+          15,
+          27
+        ],
+        [
+          35,
+          47
+        ]
+      ]
+    },
+    {
+      "id": "v01",
+      "track": "V1",
+      "rec": [
+        0,
+        21
+      ],
+      "src": [
+        24,
+        51
+      ]
+    },
+    {
+      "id": "v02",
+      "track": "V1",
+      "rec": [
+        21,
+        41
+      ],
+      "src": [
+        24,
+        56
+      ]
+    },
+    {
+      "id": "v03",
+      "track": "V1",
+      "rec": [
+        41,
+        62
+      ],
+      "src": [
+        24,
+        51
+      ]
+    },
+    {
+      "id": "v04",
+      "track": "V1",
+      "rec": [
+        62,
+        84
+      ],
+      "src": [
+        24,
+        46
+      ]
+    },
+    {
+      "id": "v05",
+      "track": "V1",
+      "rec": [
+        84,
+        104
+      ],
+      "src": [
+        24,
+        44
+      ]
+    },
+    {
+      "id": "v06",
+      "track": "V1",
+      "rec": [
+        104,
+        124
+      ],
+      "src": [
+        24,
+        44
+      ]
+    },
+    {
+      "id": "v07",
+      "track": "V1",
+      "rec": [
+        124,
+        143
+      ],
+      "src": [
+        24,
+        43
+      ]
+    },
+    {
+      "id": "v08",
+      "track": "V1",
+      "rec": [
+        143,
+        164
+      ],
+      "src": [
+        24,
+        45
+      ]
+    },
+    {
+      "id": "v09",
+      "track": "V1",
+      "rec": [
+        164,
+        185
+      ],
+      "src": [
+        24,
+        45
+      ]
+    },
+    {
+      "id": "v10",
+      "track": "V1",
+      "rec": [
+        185,
+        200
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "v11",
+      "track": "V1",
+      "rec": [
+        200,
+        214
+      ],
+      "src": [
+        24,
+        38
+      ]
+    },
+    {
+      "id": "v12",
+      "track": "V1",
+      "rec": [
+        214,
+        230
+      ],
+      "src": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "v13",
+      "track": "V1",
+      "rec": [
+        230,
+        246
+      ],
+      "src": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "v14",
+      "track": "V1",
+      "rec": [
+        246,
+        262
+      ],
+      "src": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "v15",
+      "track": "V1",
+      "rec": [
+        262,
+        276
+      ],
+      "src": [
+        24,
+        38
+      ]
+    },
+    {
+      "id": "v16",
+      "track": "V1",
+      "rec": [
+        276,
+        287
+      ],
+      "src": [
+        24,
+        35
+      ]
+    },
+    {
+      "id": "v17",
+      "track": "V1",
+      "rec": [
+        287,
+        302
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "v18",
+      "track": "V1",
+      "rec": [
+        302,
+        313
+      ],
+      "src": [
+        24,
+        35
+      ]
+    },
+    {
+      "id": "v19",
+      "track": "V1",
+      "rec": [
+        313,
+        327
+      ],
+      "src": [
+        24,
+        38
+      ]
+    },
+    {
+      "id": "v20",
+      "track": "V1",
+      "rec": [
+        327,
+        348
+      ],
+      "src": [
+        24,
+        45
+      ]
+    },
+    {
+      "id": "v21",
+      "track": "V1",
+      "rec": [
+        348,
+        363
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "v22",
+      "track": "V1",
+      "rec": [
+        363,
+        379
+      ],
+      "src": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "v23",
+      "track": "V1",
+      "rec": [
+        379,
+        394
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "v24",
+      "track": "V1",
+      "rec": [
+        394,
+        409
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "v25",
+      "track": "V1",
+      "rec": [
+        409,
+        431
+      ],
+      "src": [
+        24,
+        46
+      ]
+    },
+    {
+      "id": "v26",
+      "track": "V1",
+      "rec": [
+        431,
+        445
+      ],
+      "src": [
+        24,
+        38
+      ]
+    },
+    {
+      "id": "v27",
+      "track": "V1",
+      "rec": [
+        445,
+        460
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "v28",
+      "track": "V1",
+      "rec": [
+        460,
+        480
+      ],
+      "src": [
+        24,
+        44
+      ]
+    },
+    {
+      "id": "v29",
+      "track": "V1",
+      "rec": [
+        480,
+        492
+      ],
+      "src": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "v30",
+      "track": "V1",
+      "rec": [
+        492,
+        511
+      ],
+      "src": [
+        24,
+        43
+      ]
+    },
+    {
+      "id": "v31",
+      "track": "V1",
+      "rec": [
+        511,
+        527
+      ],
+      "src": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "v32",
+      "track": "V1",
+      "rec": [
+        527,
+        542
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "v33",
+      "track": "V1",
+      "rec": [
+        542,
+        557
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "v34",
+      "track": "V1",
+      "rec": [
+        557,
+        573
+      ],
+      "src": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "v35",
+      "track": "V1",
+      "rec": [
+        573,
+        591
+      ],
+      "src": [
+        24,
+        42
+      ]
+    },
+    {
+      "id": "v36",
+      "track": "V1",
+      "rec": [
+        591,
+        608
+      ],
+      "src": [
+        24,
+        41
+      ]
+    },
+    {
+      "id": "v37",
+      "track": "V1",
+      "rec": [
+        608,
+        625
+      ],
+      "src": [
+        24,
+        41
+      ]
+    },
+    {
+      "id": "v38",
+      "track": "V1",
+      "rec": [
+        625,
+        639
+      ],
+      "src": [
+        24,
+        38
+      ]
+    },
+    {
+      "id": "v39",
+      "track": "V1",
+      "rec": [
+        639,
+        654
+      ],
+      "src": [
+        24,
+        39
+      ]
+    },
+    {
+      "id": "u03",
+      "track": "V4",
+      "rec": [
+        0,
+        165
+      ],
+      "src": [
+        0,
+        165
+      ]
+    },
+    {
+      "id": "tr1",
+      "track": "V2",
+      "rec": [
+        159,
+        169
+      ],
+      "src": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tr2",
+      "track": "V2",
+      "rec": [
+        620,
+        630
+      ],
+      "src": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "music",
+      "track": "A1",
+      "rec": [
+        0,
+        654
+      ]
+    },
+    {
+      "id": "a02",
+      "track": "A2",
+      "rec": [
+        105,
+        165
+      ]
+    },
+    {
+      "id": "a_wh0",
+      "track": "A3",
+      "rec": [
+        157,
+        171
+      ]
+    },
+    {
+      "id": "a_wh1",
+      "track": "A3",
+      "rec": [
+        618,
+        632
+      ]
+    }
+  ],
+  "settings": {
+    "timelineResolutionWidth": {
+      "ok": true,
+      "readback": "1920"
+    },
+    "timelineResolutionHeight": {
+      "ok": true,
+      "readback": "1080"
+    },
+    "timelineFrameRate": {
+      "ok": true,
+      "readback": 24.0
+    },
+    "timelinePlaybackFrameRate": {
+      "ok": false,
+      "readback": "24"
+    }
+  },
+  "v1_route": "fcpxml",
+  "start_frame": 0,
+  "markers": 1,
+  "errors": [],
+  "calls": 147
+}

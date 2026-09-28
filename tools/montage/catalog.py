@@ -57,7 +57,8 @@ def decode(path: str, hdr: bool, long_side: int = LONG, fps: float = FPS_A, stil
 
 
 def shots_for(path: str, dur: float) -> list[tuple[float, float]]:
-    if dur < 3.0:
+    import os
+    if dur < float(os.environ.get("MONTAGE_SCENE_MIN_S", "3.0")):  # short takes are one shot; skip the full-rate decode
         return [(0.0, dur)]
     from scenedetect import ContentDetector, detect
     try:
