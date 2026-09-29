@@ -5,6 +5,13 @@ Beats/downbeats: beat_this (GPU) -> fallback librosa. Structure: energy per beat
 HyperFrames music-to-video analyzer's audiomap (energy phases, key moments, phrases).
 Section: options.section "a-b" (seconds), else the build into the drop / the strongest part,
 starting on a downbeat, a whole number of phrases (4 bars) long, 15-30 s (or options.length).
+Options for a hand-analysed track (all seconds in the ORIGINAL song):
+  section_exact: true    use options.section as given (no snap; for quiet passages without detected downbeats)
+  fade_out_s: X          fade the section's last X seconds
+  grid_beat_s + grid_downbeat_s [+ grid_subdiv]   constant tempo grid (beat length, one bar-1 downbeat); replaces beats,
+                         downbeats and drum_grid (beat_this / drum-fit can lock onto the wrong grid)
+  phrases: "1:intro,4:verse,12:build,20:drop"   section labels by bar (bar 1 = first grid downbeat in the
+                         section); the "drop" bar becomes music.drop
 Writes music/full.wav, music/section.wav (<=20 ms edge fades; a longer fade-out only if the
 ending does not resolve), music/music.json (all times relative to the section start).
 With no music input: picks from library/music/ by tempo/energy vs the brief, or exits 20.
@@ -170,6 +177,8 @@ def drum_transcribe(wav: Path, stem_dir: Path) -> dict:
     import numpy as np
     import soundfile as sf
     from scipy import signal
+    import hashlib
+    stem_dir = Path(stem_dir) / hashlib.sha1(Path(wav).read_bytes()).hexdigest()[:10]  # keyed by content: a new section never reuses old stems
     drums = stem_dir / "htdemucs" / Path(wav).stem / "drums.wav"
     if not drums.exists():
         subprocess.run([sys.executable, "-m", "demucs.separate", "-n", "htdemucs", "-o", str(stem_dir), str(wav)],
@@ -183,16 +192,17 @@ def drum_transcribe(wav: Path, stem_dir: Path) -> dict:
 
     def hits(x, rel, min_gap):
         hop = int(sr * 0.002)
+        dt = hop / sr  # the real hop (1.9955 ms at 44.1 kHz): using 0.002 made every time 0.23% late
         e = np.sqrt(np.convolve(x ** 2, np.ones(hop * 3) / (hop * 3), mode="same"))[::hop]   # 2 ms RMS envelope
         d = np.diff(e, prepend=e[0])
         d[d < 0] = 0
-        pk, _ = signal.find_peaks(d, height=rel * np.percentile(d, 99.5), distance=max(1, int(min_gap / 0.002)))
+        pk, _ = signal.find_peaks(d, height=rel * np.percentile(d, 99.5), distance=max(1, int(min_gap / dt)))
         out = []
         for q in pk:  # attack start: walk back while the rise continues
             i = q
             while i > 0 and d[i - 1] > 0.2 * d[q]:
                 i -= 1
-            out.append((i * 0.002, float(e[min(len(e) - 1, q + 5)])))
+            out.append((i * dt, float(e[min(len(e) - 1, q + 5)])))
         mx = max((v for _, v in out), default=1.0) or 1.0
         return [{"t": round(t, 4), "s": round(v / mx, 3)} for t, v in out]
 
@@ -225,6 +235,8 @@ def choose_section(an: dict, opts: dict) -> dict:
     bar = float(np.median(np.diff(downs))) if len(downs) > 1 else 2.0
     if opts.get("section"):
         a, b = [float(x) for x in str(opts["section"]).split("-")]
+        if opts.get("section_exact"):
+            return {"start": a, "end": min(b, dur), "bars": round((min(b, dur) - a) / bar), "why": "user section (exact)", "natural_end": False}
         s0 = min(downs, key=lambda d: abs(d - a))
         s1 = min(downs + [dur], key=lambda d: abs(d - b))
         return {"start": s0, "end": s1, "bars": round((s1 - s0) / bar), "why": "user section (snapped to downbeats)"}
@@ -310,7 +322,7 @@ def main() -> None:
     s0, s1 = sec["start"], sec["end"]
     md = jd / "music"
     md.mkdir(exist_ok=True)
-    fade_out = 0.02 if sec.get("natural_end", True) else 1.0
+    fade_out = float(opts["fade_out_s"]) if opts.get("fade_out_s") else 0.02 if sec.get("natural_end", True) else 1.0
     ffmpeg("-ss", f"{s0:.4f}", "-to", f"{s1:.4f}", "-i", str(wav), "-af",
            f"afade=t=in:d=0.02,afade=t=out:st={max(0, s1 - s0 - fade_out):.4f}:d={fade_out}",
            "-c:a", "pcm_s16le", "-ar", str(SR), str(md / "section.wav"))
@@ -346,6 +358,29 @@ def main() -> None:
                              f"(fit residual {g['residual_ms']} ms): beats rebuilt from the drums")
             out["beat_this_beats"] = out["beats"]
             out["beats"], out["tempo"] = grid_beats, g["bpm"]
+    if opts.get("grid_beat_s") and opts.get("grid_downbeat_s") is not None:  # hand-verified constant grid wins
+        B, D0 = float(opts["grid_beat_s"]), float(opts["grid_downbeat_s"])
+        d = out["section"]["duration"]
+        k0 = int(-((D0 - s0) // B))  # first beat index at/after the section start
+        bts = [round(D0 + k * B - s0, 4) for k in range(k0 - 1, k0 + int(d / B) + 2)]
+        out["beat_this_beats"] = out.get("beat_this_beats") or out["beats"]
+        out["beats"] = [b for b in bts if -1e-3 <= b < d]
+        out["downbeats"] = [b for b, k in zip(bts, range(k0 - 1, k0 + int(d / B) + 2)) if k % 4 == 0 and -1e-3 <= b < d]
+        out["tempo"] = round(60 / B, 3)
+        sub = int(opts.get("grid_subdiv", 2))  # grid points per beat (3 for a triplet/12-8 pulse)
+        out["drum_grid"] = {"unit": round(B / sub, 5), "phase": round((D0 - s0) % (B / sub), 4), "beat": B, "bar": round(4 * B, 4),
+                            "bpm": out["tempo"], "residual_ms": 0.0, "source": "options grid"}
+        decide(jd, "M3", f"tempo grid from options: {out['tempo']} BPM, bar-1 downbeat at {D0}s (beat_this/drum fit overridden)")
+    if opts.get("phrases") and out.get("downbeats"):
+        dn, d = out["downbeats"], out["section"]["duration"]
+        marks = sorted((int(x.split(":")[0]), x.split(":")[1]) for x in str(opts["phrases"]).split(","))
+        out["sections"] = [{"t0": dn[b - 1] if b > 1 else 0.0, "t1": (dn[marks[i + 1][0] - 1] if i + 1 < len(marks) else d),
+                            "bars": (marks[i + 1][0] if i + 1 < len(marks) else len(dn) + 1) - b, "label": lab, "level":
+                            "high" if lab in ("drop", "chorus") else "mid" if lab == "build" else "low"}
+                           for i, (b, lab) in enumerate(marks) if b - 1 < len(dn)]
+        drop = next((x["t0"] for x in out["sections"] if x["label"] == "drop"), None)
+        if drop is not None:
+            out["drop"] = drop
     save_json(md / "music.json", out)
     decide(jd, "M3", f"song section {s0:.2f}-{s1:.2f}s of {Path(src).name} ({sec['why']}), tempo {an['tempo']:.1f} BPM via {an['engine']}")
     job["stage"] = "M3"

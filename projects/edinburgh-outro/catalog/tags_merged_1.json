@@ -1,0 +1,1180 @@
+{
+  "c01s1": {
+    "subject": "two travellers walking away down Old Town street",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast daylight",
+    "mood": "calm",
+    "colors": [
+      "slate blue",
+      "stone grey"
+    ],
+    "hero": 2,
+    "best": [
+      3.5,
+      7.0
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.63
+  },
+  "c02s1": {
+    "subject": "bronze equestrian statue against Gothic building",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast, blown sky",
+    "mood": "epic",
+    "colors": [
+      "bronze",
+      "stone grey"
+    ],
+    "hero": 3,
+    "best": [
+      1.0,
+      3.5
+    ],
+    "flags": [
+      "grid-friendly"
+    ],
+    "subject_x": 0.41
+  },
+  "c03s1": {
+    "subject": "archway strung with fairy lights, figures passing through",
+    "place": null,
+    "size": "wide",
+    "tod": "night",
+    "light": "warm string lights, deep shadow",
+    "mood": "moody",
+    "colors": [
+      "amber",
+      "black"
+    ],
+    "hero": 3,
+    "best": [
+      0.3,
+      2.8
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.46
+  },
+  "c04s1": {
+    "subject": "leaves framing a red cafe sign across the street",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "green",
+      "red"
+    ],
+    "hero": 2,
+    "best": [
+      0.5,
+      3.0
+    ],
+    "flags": [],
+    "subject_x": 0.66
+  },
+  "c05s1": {
+    "subject": "Edinburgh Castle ramparts against blue sky",
+    "place": "Edinburgh Castle",
+    "size": "wide",
+    "tod": "day",
+    "light": "bright sun, blue sky",
+    "mood": "epic",
+    "colors": [
+      "stone tan",
+      "sky blue"
+    ],
+    "hero": 4,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [
+      "behind-subject-friendly",
+      "grid-friendly"
+    ],
+    "subject_x": 0.49
+  },
+  "c06s1": {
+    "subject": "obelisk gravestones under green trees",
+    "place": "Greyfriars Kirkyard, Edinburgh",
+    "size": "wide",
+    "tod": "day",
+    "light": "dappled shade",
+    "mood": "moody",
+    "colors": [
+      "green",
+      "grey stone"
+    ],
+    "hero": 3,
+    "best": [
+      1.5,
+      4.5
+    ],
+    "flags": [
+      "grid-friendly"
+    ],
+    "subject_x": 0.63
+  },
+  "c07s1": {
+    "subject": "gothic tracery window detail through railings",
+    "place": null,
+    "size": "close",
+    "tod": "day",
+    "light": "flat, slightly blown sky",
+    "mood": "calm",
+    "colors": [
+      "stone tan",
+      "sky white"
+    ],
+    "hero": 2,
+    "best": [
+      0.3,
+      2.7
+    ],
+    "flags": [],
+    "subject_x": 0.57
+  },
+  "c08s1": {
+    "subject": "kilted bagpiper busking on the street",
+    "place": "Royal Mile, Edinburgh",
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "energetic",
+    "colors": [
+      "tartan red",
+      "stone grey"
+    ],
+    "hero": 3,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [
+      "opener",
+      "people"
+    ],
+    "subject_x": 0.54
+  },
+  "c09s1": {
+    "subject": "park path with benches under trees, whip pan blur",
+    "place": null,
+    "size": "wide",
+    "tod": "day",
+    "light": "dappled daylight",
+    "mood": "energetic",
+    "colors": [
+      "green",
+      "brown"
+    ],
+    "hero": 2,
+    "best": [
+      1.8,
+      2.6
+    ],
+    "flags": [
+      "motion-right",
+      "people"
+    ],
+    "subject_x": 0.55
+  },
+  "c10s1": {
+    "subject": "Darwin memorial plaque on stone wall, soft focus",
+    "place": "University of Edinburgh",
+    "size": "close",
+    "tod": "day",
+    "light": "flat, soft",
+    "mood": "calm",
+    "colors": [
+      "dark bronze",
+      "stone tan"
+    ],
+    "hero": 1,
+    "best": [
+      0.5,
+      2.5
+    ],
+    "flags": [
+      "reject"
+    ],
+    "subject_x": 0.58
+  },
+  "c11s1": {
+    "subject": "University of Edinburgh street sign, tilt up",
+    "place": "University of Edinburgh",
+    "size": "close",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "blue",
+      "white"
+    ],
+    "hero": 2,
+    "best": [
+      0.3,
+      2.3
+    ],
+    "flags": [
+      "motion-up"
+    ],
+    "subject_x": 0.52
+  },
+  "c12s1": {
+    "subject": "person walking down stone steps by lawn",
+    "place": null,
+    "size": "wide",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "green",
+      "grey stone"
+    ],
+    "hero": 2,
+    "best": [
+      0.5,
+      2.5
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.55
+  },
+  "c13s1": {
+    "subject": "red phone box amid a crowd of tourists",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "playful",
+    "colors": [
+      "red",
+      "stone grey"
+    ],
+    "hero": 3,
+    "best": [
+      1.0,
+      3.5
+    ],
+    "flags": [
+      "people",
+      "grid-friendly"
+    ],
+    "subject_x": 0.48
+  },
+  "c14s1": {
+    "subject": "busy hillside street with a double-decker bus",
+    "place": null,
+    "size": "wide",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "energetic",
+    "colors": [
+      "grey",
+      "muted colour"
+    ],
+    "hero": 3,
+    "best": [
+      3.0,
+      6.5
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.7
+  },
+  "c15s1": {
+    "subject": "New College sign carved on stone facade",
+    "place": "New College, University of Edinburgh",
+    "size": "close",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "sandstone",
+      "dark bronze"
+    ],
+    "hero": 2,
+    "best": [
+      0.2,
+      1.8
+    ],
+    "flags": [],
+    "subject_x": 0.6
+  },
+  "c16s1": {
+    "subject": "people descending stone steps through archway, tilt down",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "stone grey",
+      "muted colour"
+    ],
+    "hero": 2,
+    "best": [
+      0.1,
+      0.9
+    ],
+    "flags": [
+      "motion-down",
+      "people"
+    ],
+    "subject_x": 0.54
+  },
+  "c17s1": {
+    "subject": "gothic clock spire against hazy sky",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "backlit haze, blown sky",
+    "mood": "moody",
+    "colors": [
+      "stone grey",
+      "sky white"
+    ],
+    "hero": 2,
+    "best": [
+      0.2,
+      2.2
+    ],
+    "flags": [],
+    "subject_x": 0.75
+  },
+  "c18s1": {
+    "subject": "cobbled Royal Mile crowded with pedestrians under bunting",
+    "place": "Royal Mile, Edinburgh",
+    "size": "wide",
+    "tod": "day",
+    "light": "overcast, even light",
+    "mood": "energetic",
+    "colors": [
+      "cobble grey",
+      "bunting colour"
+    ],
+    "hero": 4,
+    "best": [
+      2.0,
+      5.5
+    ],
+    "flags": [
+      "people",
+      "grid-friendly"
+    ],
+    "subject_x": 0.55
+  },
+  "c19s1": {
+    "subject": "Edinburgh Castle lit gold at low sun",
+    "place": "Edinburgh Castle",
+    "size": "wide",
+    "tod": "golden",
+    "light": "warm low sun, blue sky",
+    "mood": "epic",
+    "colors": [
+      "gold",
+      "sky blue"
+    ],
+    "hero": 4,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [
+      "behind-subject-friendly",
+      "grid-friendly"
+    ],
+    "subject_x": 0.48
+  },
+  "c20s1": {
+    "subject": "Scott Monument spire with construction crane",
+    "place": "Scott Monument, Edinburgh",
+    "size": "wide",
+    "tod": "day",
+    "light": "flat hazy light",
+    "mood": "calm",
+    "colors": [
+      "stone grey",
+      "sky white"
+    ],
+    "hero": 2,
+    "best": [
+      0.5,
+      3.0
+    ],
+    "flags": [],
+    "subject_x": 0.47
+  },
+  "c21s1": {
+    "subject": "silhouetted trees and railing spikes at sunset, pan",
+    "place": null,
+    "size": "wide",
+    "tod": "golden",
+    "light": "strong backlight, warm glow",
+    "mood": "romantic",
+    "colors": [
+      "amber",
+      "black silhouette"
+    ],
+    "hero": 4,
+    "best": [
+      0.3,
+      2.7
+    ],
+    "flags": [
+      "motion-left",
+      "behind-subject-friendly"
+    ],
+    "subject_x": 0.37
+  },
+  "c22s1": {
+    "subject": "Union Jack and dark flag against blue sky",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "clear blue sky",
+    "mood": "calm",
+    "colors": [
+      "flag colour",
+      "sky blue"
+    ],
+    "hero": 3,
+    "best": [
+      0.5,
+      3.2
+    ],
+    "flags": [
+      "grid-friendly"
+    ],
+    "subject_x": 0.54
+  },
+  "c23s1": {
+    "subject": "street violinist performing at dusk by railings",
+    "place": null,
+    "size": "medium",
+    "tod": "blue",
+    "light": "blue hour ambient light",
+    "mood": "romantic",
+    "colors": [
+      "indigo",
+      "warm skin tone"
+    ],
+    "hero": 3,
+    "best": [
+      1.5,
+      4.5
+    ],
+    "flags": [
+      "people",
+      "behind-subject-friendly"
+    ],
+    "subject_x": 0.61
+  },
+  "c24s1": {
+    "subject": "castle battlements silhouetted against pink sunset sky",
+    "place": "Edinburgh Castle",
+    "size": "wide",
+    "tod": "golden",
+    "light": "dusk pastel sky",
+    "mood": "epic",
+    "colors": [
+      "pink",
+      "silhouette black"
+    ],
+    "hero": 4,
+    "best": [
+      0.5,
+      3.2
+    ],
+    "flags": [
+      "behind-subject-friendly"
+    ],
+    "subject_x": 0.48
+  },
+  "c25s1": {
+    "subject": "soft, out-of-focus dusk clouds",
+    "place": null,
+    "size": "wide",
+    "tod": "blue",
+    "light": "dusk, soft focus",
+    "mood": "calm",
+    "colors": [
+      "dusky pink",
+      "blue grey"
+    ],
+    "hero": 1,
+    "best": [
+      0.5,
+      3.5
+    ],
+    "flags": [
+      "reject"
+    ],
+    "subject_x": 0.5
+  },
+  "c26s1": {
+    "subject": "city rooftops and coastline at dusk from a hilltop",
+    "place": "Calton Hill, Edinburgh",
+    "size": "wide",
+    "tod": "blue",
+    "light": "blue hour, city lights",
+    "mood": "calm",
+    "colors": [
+      "deep blue",
+      "amber lights"
+    ],
+    "hero": 4,
+    "best": [
+      0.3,
+      2.7
+    ],
+    "flags": [
+      "grid-friendly"
+    ],
+    "subject_x": 0.52
+  },
+  "c27s1": {
+    "subject": "hooded silhouette watching city lights, pan",
+    "place": "Calton Hill, Edinburgh",
+    "size": "medium",
+    "tod": "blue",
+    "light": "dusk bokeh lights",
+    "mood": "moody",
+    "colors": [
+      "indigo",
+      "amber bokeh"
+    ],
+    "hero": 3,
+    "best": [
+      0.5,
+      3.2
+    ],
+    "flags": [
+      "motion-right",
+      "people",
+      "behind-subject-friendly"
+    ],
+    "subject_x": 0.48
+  },
+  "c28s1": {
+    "subject": "busy street below a distant spired skyline",
+    "place": null,
+    "size": "wide",
+    "tod": "day",
+    "light": "flat daylight",
+    "mood": "calm",
+    "colors": [
+      "stone grey",
+      "muted colour"
+    ],
+    "hero": 3,
+    "best": [
+      1.0,
+      4.0
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.66
+  },
+  "c29s1": {
+    "subject": "railed walkway through greenery with people",
+    "place": "Dean Village, Edinburgh",
+    "size": "wide",
+    "tod": "day",
+    "light": "dappled daylight",
+    "mood": "calm",
+    "colors": [
+      "green",
+      "stone grey"
+    ],
+    "hero": 3,
+    "best": [
+      2.5,
+      6.0
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.5
+  },
+  "c30s1": {
+    "subject": "person walking a railed path through trees, brief lens obstruction mid-shot",
+    "place": "Dean Village, Edinburgh",
+    "size": "medium",
+    "tod": "day",
+    "light": "dappled daylight",
+    "mood": "calm",
+    "colors": [
+      "green",
+      "beige"
+    ],
+    "hero": 2,
+    "best": [
+      0.5,
+      5.5
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.45
+  },
+  "c31s1": {
+    "subject": "sunlit green leaf canopy, pan",
+    "place": null,
+    "size": "close",
+    "tod": "day",
+    "light": "bright dappled sun",
+    "mood": "calm",
+    "colors": [
+      "green",
+      "white highlight"
+    ],
+    "hero": 2,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [
+      "motion-right"
+    ],
+    "subject_x": 0.43
+  },
+  "c32s1": {
+    "subject": "walking POV of a backpack through foliage, soft and shaky",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "dappled, soft focus",
+    "mood": "calm",
+    "colors": [
+      "green",
+      "beige"
+    ],
+    "hero": 1,
+    "best": [
+      0.5,
+      3.5
+    ],
+    "flags": [
+      "reject",
+      "motion-right",
+      "people"
+    ],
+    "subject_x": 0.29
+  },
+  "c33s1": {
+    "subject": "cascading weir waterfall over rocks",
+    "place": "Water of Leith, Dean Village, Edinburgh",
+    "size": "medium",
+    "tod": "day",
+    "light": "bright daylight",
+    "mood": "epic",
+    "colors": [
+      "white water",
+      "green"
+    ],
+    "hero": 5,
+    "best": [
+      0.3,
+      2.7
+    ],
+    "flags": [
+      "grid-friendly",
+      "closer"
+    ],
+    "subject_x": 0.62
+  },
+  "c34s1": {
+    "subject": "walking past colourful Dean Village houses, motion",
+    "place": "Dean Village, Edinburgh",
+    "size": "medium",
+    "tod": "day",
+    "light": "soft daylight",
+    "mood": "cosy",
+    "colors": [
+      "terracotta",
+      "cream"
+    ],
+    "hero": 4,
+    "best": [
+      1.5,
+      4.5
+    ],
+    "flags": [
+      "motion-left"
+    ],
+    "subject_x": 0.72
+  },
+  "c35s1": {
+    "subject": "clock tower against blue sky",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "clear blue sky",
+    "mood": "calm",
+    "colors": [
+      "sandstone",
+      "sky blue"
+    ],
+    "hero": 3,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [
+      "grid-friendly"
+    ],
+    "subject_x": 0.39
+  },
+  "c36s1": {
+    "subject": "distant church spire against blue sky with clouds",
+    "place": null,
+    "size": "wide",
+    "tod": "day",
+    "light": "bright, blown highlights",
+    "mood": "calm",
+    "colors": [
+      "stone grey",
+      "sky blue"
+    ],
+    "hero": 3,
+    "best": [
+      0.5,
+      3.5
+    ],
+    "flags": [
+      "grid-friendly"
+    ],
+    "subject_x": 0.55
+  },
+  "c37s1": {
+    "subject": "tourists walking through a stone-walled castle path",
+    "place": "Edinburgh Castle",
+    "size": "wide",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "stone grey",
+      "muted colour"
+    ],
+    "hero": 3,
+    "best": [
+      3.0,
+      7.0
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.69
+  },
+  "c38s1": {
+    "subject": "Saltire flag flying against a clear blue sky",
+    "place": "Edinburgh Castle",
+    "size": "medium",
+    "tod": "day",
+    "light": "clear blue sky",
+    "mood": "epic",
+    "colors": [
+      "blue",
+      "white"
+    ],
+    "hero": 3,
+    "best": [
+      0.3,
+      3.0
+    ],
+    "flags": [
+      "behind-subject-friendly",
+      "grid-friendly"
+    ],
+    "subject_x": 0.44
+  },
+  "c39s1": {
+    "subject": "equestrian war memorial statue, pan",
+    "place": "Earl Haig Memorial, Edinburgh Castle",
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "epic",
+    "colors": [
+      "bronze",
+      "stone tan"
+    ],
+    "hero": 3,
+    "best": [
+      0.2,
+      2.2
+    ],
+    "flags": [
+      "motion-left"
+    ],
+    "subject_x": 0.58
+  },
+  "c40s1": {
+    "subject": "telephoto compressed view of a red sandstone terrace",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "flat daylight",
+    "mood": "calm",
+    "colors": [
+      "terracotta",
+      "green"
+    ],
+    "hero": 3,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [
+      "grid-friendly"
+    ],
+    "subject_x": 0.65
+  },
+  "c41s1": {
+    "subject": "equestrian war memorial statue against castle building",
+    "place": "Earl Haig Memorial, Edinburgh Castle",
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "epic",
+    "colors": [
+      "bronze",
+      "stone tan"
+    ],
+    "hero": 3,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [],
+    "subject_x": 0.38
+  },
+  "c42s1": {
+    "subject": "castle tower and courtyard buildings",
+    "place": "Edinburgh Castle",
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "stone tan",
+      "stone grey"
+    ],
+    "hero": 2,
+    "best": [
+      1.5,
+      5.0
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.53
+  },
+  "c43s1": {
+    "subject": "Union Jack flag against flat grey sky",
+    "place": "Edinburgh Castle",
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast, hazy",
+    "mood": "calm",
+    "colors": [
+      "red",
+      "grey sky"
+    ],
+    "hero": 2,
+    "best": [
+      0.5,
+      3.2
+    ],
+    "flags": [
+      "grid-friendly"
+    ],
+    "subject_x": 0.51
+  },
+  "c44s1": {
+    "subject": "castle clock tower against overcast sky, blown sky",
+    "place": "Edinburgh Castle",
+    "size": "medium",
+    "tod": "day",
+    "light": "flat, blown sky",
+    "mood": "calm",
+    "colors": [
+      "stone grey",
+      "sky white"
+    ],
+    "hero": 2,
+    "best": [
+      0.3,
+      2.7
+    ],
+    "flags": [],
+    "subject_x": 0.5
+  },
+  "c45s1": {
+    "subject": "royal crest plaque on castle wall",
+    "place": "Edinburgh Castle",
+    "size": "close",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "gold",
+      "stone tan"
+    ],
+    "hero": 2,
+    "best": [
+      0.2,
+      1.8
+    ],
+    "flags": [],
+    "subject_x": 0.35
+  },
+  "c46s1": {
+    "subject": "view of the city through a cannon embrasure, pan",
+    "place": "Edinburgh Castle",
+    "size": "medium",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "epic",
+    "colors": [
+      "stone grey",
+      "sky white"
+    ],
+    "hero": 3,
+    "best": [
+      0.3,
+      2.7
+    ],
+    "flags": [
+      "motion-left"
+    ],
+    "subject_x": 0.44
+  },
+  "c47s1": {
+    "subject": "distant spire seen through castle wall gap, hazy blown sky",
+    "place": "Edinburgh Castle",
+    "size": "wide",
+    "tod": "day",
+    "light": "hazy, heavily blown sky",
+    "mood": "calm",
+    "colors": [
+      "sky white",
+      "stone grey"
+    ],
+    "hero": 1,
+    "best": [
+      0.3,
+      3.0
+    ],
+    "flags": [
+      "reject"
+    ],
+    "subject_x": 0.6
+  },
+  "c48s1": {
+    "subject": "stained glass window figure",
+    "place": "Edinburgh Castle",
+    "size": "close",
+    "tod": "indoor",
+    "light": "warm interior, coloured glass",
+    "mood": "epic",
+    "colors": [
+      "blue",
+      "green",
+      "gold"
+    ],
+    "hero": 3,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [],
+    "subject_x": 0.5
+  },
+  "c49s1": {
+    "subject": "tourists passing through the castle gate archway",
+    "place": "Edinburgh Castle",
+    "size": "wide",
+    "tod": "day",
+    "light": "flat overcast",
+    "mood": "calm",
+    "colors": [
+      "stone grey",
+      "green lawn"
+    ],
+    "hero": 2,
+    "best": [
+      8.0,
+      12.0
+    ],
+    "flags": [
+      "people"
+    ],
+    "subject_x": 0.41
+  },
+  "c50s1": {
+    "subject": "dark spire silhouette against blue sky",
+    "place": null,
+    "size": "medium",
+    "tod": "day",
+    "light": "backlit, clear blue sky",
+    "mood": "calm",
+    "colors": [
+      "dark stone",
+      "sky blue"
+    ],
+    "hero": 3,
+    "best": [
+      0.2,
+      1.8
+    ],
+    "flags": [
+      "behind-subject-friendly"
+    ],
+    "subject_x": 0.32
+  },
+  "c51s1": {
+    "subject": "extreme close-up of grass",
+    "place": null,
+    "size": "detail",
+    "tod": "day",
+    "light": "flat daylight",
+    "mood": "calm",
+    "colors": [
+      "green"
+    ],
+    "hero": 1,
+    "best": [
+      0.5,
+      3.5
+    ],
+    "flags": [
+      "reject"
+    ],
+    "subject_x": 0.5
+  },
+  "c52s1": {
+    "subject": "Dugald Stewart Monument overlooking the city at dusk",
+    "place": "Calton Hill, Edinburgh",
+    "size": "wide",
+    "tod": "blue",
+    "light": "dusk ambient light",
+    "mood": "calm",
+    "colors": [
+      "dusk blue",
+      "warm horizon"
+    ],
+    "hero": 5,
+    "best": [
+      0.2,
+      2.3
+    ],
+    "flags": [
+      "closer",
+      "behind-subject-friendly",
+      "grid-friendly"
+    ],
+    "subject_x": 0.39
+  },
+  "c53s1": {
+    "subject": "clock tower silhouette through branches at dusk, pan",
+    "place": "Calton Hill, Edinburgh",
+    "size": "medium",
+    "tod": "blue",
+    "light": "dusk, soft focus",
+    "mood": "moody",
+    "colors": [
+      "indigo",
+      "warm horizon"
+    ],
+    "hero": 3,
+    "best": [
+      0.3,
+      2.7
+    ],
+    "flags": [
+      "motion-right"
+    ],
+    "subject_x": 0.43
+  },
+  "c54s1": {
+    "subject": "branch silhouettes over city lights at dusk, pan",
+    "place": "Calton Hill, Edinburgh",
+    "size": "medium",
+    "tod": "blue",
+    "light": "dusk bokeh, soft focus",
+    "mood": "moody",
+    "colors": [
+      "black silhouette",
+      "amber lights"
+    ],
+    "hero": 2,
+    "best": [
+      0.3,
+      2.7
+    ],
+    "flags": [
+      "motion-right"
+    ],
+    "subject_x": 0.3
+  },
+  "c55s1": {
+    "subject": "two hooded figures silhouetted against dusk skyline, pan",
+    "place": "Calton Hill, Edinburgh",
+    "size": "medium",
+    "tod": "blue",
+    "light": "dusk ambient light",
+    "mood": "romantic",
+    "colors": [
+      "silhouette black",
+      "dusk orange"
+    ],
+    "hero": 4,
+    "best": [
+      0.5,
+      3.0
+    ],
+    "flags": [
+      "people",
+      "behind-subject-friendly",
+      "motion-right"
+    ],
+    "subject_x": 0.4
+  },
+  "c56s1": {
+    "subject": "soft, blurred silhouette profile against dusk sky, pan",
+    "place": "Calton Hill, Edinburgh",
+    "size": "close",
+    "tod": "blue",
+    "light": "dusk, very soft focus",
+    "mood": "moody",
+    "colors": [
+      "silhouette black",
+      "dusk blue"
+    ],
+    "hero": 1,
+    "best": [
+      0.2,
+      1.8
+    ],
+    "flags": [
+      "reject",
+      "motion-right"
+    ],
+    "subject_x": 0.37
+  }
+}

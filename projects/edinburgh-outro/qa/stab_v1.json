@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "zoom_pct": 7.0,
+  "shots": [
+    {
+      "id": "v01",
+      "shot": "c48s1",
+      "jitter_raw": 0.11,
+      "jitter_stab": 0.03,
+      "improvement": 4.02,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v02",
+      "shot": "c03s1",
+      "jitter_raw": 0.03,
+      "jitter_stab": 0.02,
+      "improvement": 1.51,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v03",
+      "shot": "c07s1",
+      "jitter_raw": 0.25,
+      "jitter_stab": 0.15,
+      "improvement": 1.7,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v04",
+      "shot": "c05s1",
+      "jitter_raw": 0.02,
+      "jitter_stab": 0.02,
+      "improvement": 1.01,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v05",
+      "shot": "c18s1_1",
+      "jitter_raw": 0.1,
+      "jitter_stab": 0.03,
+      "improvement": 2.96,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v06",
+      "shot": "c08s1",
+      "jitter_raw": 0.35,
+      "jitter_stab": 0.14,
+      "improvement": 2.53,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v07",
+      "shot": "c14s1_1",
+      "jitter_raw": 0.02,
+      "jitter_stab": 0.02,
+      "improvement": 0.98,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v08",
+      "shot": "c02s1",
+      "jitter_raw": 0.36,
+      "jitter_stab": 0.18,
+      "improvement": 2.0,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v09",
+      "shot": "c13s1",
+      "jitter_raw": 0.02,
+      "jitter_stab": 0.02,
+      "improvement": 1.15,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v10",
+      "shot": "c01s1",
+      "jitter_raw": 0.34,
+      "jitter_stab": 0.05,
+      "improvement": 6.5,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v11",
+      "shot": "c40s1",
+      "jitter_raw": 0.02,
+      "jitter_stab": 0.02,
+      "improvement": 0.93,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v12",
+      "shot": "c36s1",
+      "jitter_raw": 0.05,
+      "jitter_stab": 0.02,
+      "improvement": 2.43,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v13",
+      "shot": "c34s1",
+      "jitter_raw": 0.25,
+      "jitter_stab": 0.05,
+      "improvement": 5.32,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v14",
+      "shot": "c33s1",
+      "jitter_raw": 0.2,
+      "jitter_stab": 0.22,
+      "improvement": 0.94,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v15",
+      "shot": "c29s1",
+      "jitter_raw": 0.04,
+      "jitter_stab": 0.02,
+      "improvement": 2.42,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v16",
+      "shot": "c31s1",
+      "jitter_raw": 0.09,
+      "jitter_stab": 0.02,
+      "improvement": 4.24,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v17",
+      "shot": "c06s1",
+      "jitter_raw": 0.02,
+      "jitter_stab": 0.02,
+      "improvement": 1.21,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v18",
+      "shot": "c12s1",
+      "jitter_raw": 0.15,
+      "jitter_stab": 0.18,
+      "improvement": 0.85,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v19",
+      "shot": "c37s1",
+      "jitter_raw": 0.06,
+      "jitter_stab": 0.04,
+      "improvement": 1.28,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v20",
+      "shot": "c46s1",
+      "jitter_raw": 0.09,
+      "jitter_stab": 0.04,
+      "improvement": 2.22,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v21",
+      "shot": "c38s1",
+      "jitter_raw": 0.19,
+      "jitter_stab": 0.19,
+      "improvement": 1.03,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v22",
+      "shot": "c22s1",
+      "jitter_raw": 0.07,
+      "jitter_stab": 0.03,
+      "improvement": 2.74,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v23",
+      "shot": "c35s1",
+      "jitter_raw": 0.06,
+      "jitter_stab": 0.03,
+      "improvement": 2.4,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v24",
+      "shot": "c17s1",
+      "jitter_raw": 0.13,
+      "jitter_stab": 0.06,
+      "improvement": 2.21,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v25",
+      "shot": "c19s1",
+      "jitter_raw": 0.03,
+      "jitter_stab": 0.03,
+      "improvement": 1.1,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v26",
+      "shot": "c28s1",
+      "jitter_raw": 0.06,
+      "jitter_stab": 0.02,
+      "improvement": 2.41,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v27",
+      "shot": "c16s1",
+      "jitter_raw": 0.08,
+      "jitter_stab": 0.04,
+      "improvement": 1.89,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v28",
+      "shot": "c09s1",
+      "jitter_raw": 0.06,
+      "jitter_stab": 0.06,
+      "improvement": 1.0,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v29",
+      "shot": "c18s1_2",
+      "jitter_raw": 0.15,
+      "jitter_stab": 0.07,
+      "improvement": 2.09,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v30",
+      "shot": "c39s1",
+      "jitter_raw": 0.06,
+      "jitter_stab": 0.02,
+      "improvement": 2.76,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v31",
+      "shot": "c20s1",
+      "jitter_raw": 0.05,
+      "jitter_stab": 0.02,
+      "improvement": 2.28,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v32",
+      "shot": "c14s1_2",
+      "jitter_raw": 0.02,
+      "jitter_stab": 0.01,
+      "improvement": 1.5,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v33",
+      "shot": "c42s1",
+      "jitter_raw": 0.08,
+      "jitter_stab": 0.03,
+      "improvement": 2.34,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v34",
+      "shot": "c30s1",
+      "jitter_raw": 0.33,
+      "jitter_stab": 0.17,
+      "improvement": 1.94,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v35",
+      "shot": "c41s1",
+      "jitter_raw": 0.04,
+      "jitter_stab": 0.02,
+      "improvement": 1.5,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v36",
+      "shot": "c49s1",
+      "jitter_raw": 0.07,
+      "jitter_stab": 0.02,
+      "improvement": 3.67,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v37",
+      "shot": "c24s1",
+      "jitter_raw": 0.02,
+      "jitter_stab": 0.02,
+      "improvement": 1.55,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v38",
+      "shot": "c21s1",
+      "jitter_raw": 0.14,
+      "jitter_stab": 0.04,
+      "improvement": 3.44,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v39",
+      "shot": "c23s1",
+      "jitter_raw": 0.25,
+      "jitter_stab": 0.19,
+      "improvement": 1.35,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v40",
+      "shot": "c55s1",
+      "jitter_raw": 0.16,
+      "jitter_stab": 0.04,
+      "improvement": 3.91,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v41",
+      "shot": "c53s1",
+      "jitter_raw": 0.05,
+      "jitter_stab": 0.03,
+      "improvement": 2.0,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v42",
+      "shot": "c26s1",
+      "jitter_raw": 0.03,
+      "jitter_stab": 0.02,
+      "improvement": 1.29,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v43",
+      "shot": "c27s1",
+      "jitter_raw": 0.07,
+      "jitter_stab": 0.06,
+      "improvement": 1.16,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v44",
+      "shot": "c54s1",
+      "jitter_raw": 0.11,
+      "jitter_stab": 0.06,
+      "improvement": 1.8,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v45",
+      "shot": "c50s1",
+      "jitter_raw": 0.07,
+      "jitter_stab": 0.03,
+      "improvement": 2.01,
+      "zoom_pct": 7.0,
+      "ok": true
+    },
+    {
+      "id": "v46",
+      "shot": "c52s1",
+      "jitter_raw": 0.18,
+      "jitter_stab": 0.03,
+      "improvement": 5.24,
+      "zoom_pct": 7.0,
+      "ok": true
+    }
+  ],
+  "flagged": []
+}

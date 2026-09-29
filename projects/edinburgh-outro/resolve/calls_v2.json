@@ -1,0 +1,1113 @@
+[
+ {
+  "tool": "project_manager",
+  "action": "get_current",
+  "params": "",
+  "ms": 451
+ },
+ {
+  "tool": "timeline",
+  "action": "list",
+  "params": "",
+  "ms": 770
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineResolutionWidth\", \"value\": \"1920\"}",
+  "ms": 298
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineResolutionWidth\"}",
+  "ms": 330
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineResolutionHeight\", \"value\": \"1080\"}",
+  "ms": 342
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineResolutionHeight\"}",
+  "ms": 299
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelineFrameRate\", \"value\": \"24\"}",
+  "ms": 294
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelineFrameRate\"}",
+  "ms": 299
+ },
+ {
+  "tool": "project_settings",
+  "action": "set_setting",
+  "params": "{\"name\": \"timelinePlaybackFrameRate\", \"value\": \"24\"}",
+  "ms": 235,
+  "error": "success:false"
+ },
+ {
+  "tool": "project_settings",
+  "action": "get_setting",
+  "params": "{\"name\": \"timelinePlaybackFrameRate\"}",
+  "ms": 231
+ },
+ {
+  "tool": "media_pool",
+  "action": "get_root_folder",
+  "params": "",
+  "ms": 357
+ },
+ {
+  "tool": "media_pool",
+  "action": "add_subfolder",
+  "params": "{\"name\": \"Montage \\u2014 Working\"}",
+  "ms": 406
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/Montage \\u2014 Working\"}",
+  "ms": 375
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"26dbb77b-dbf4-4f06-a3ae-2bb7b4c639c1\"}",
+  "ms": 3640
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"6b990186-465d-439a-a247-c14a5438e67a\"}",
+  "ms": 3558
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"005c2ad5-5b68-40d4-aa03-b1cde1c077df\"}",
+  "ms": 3346
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"dcacb62d-5e8f-4224-9da2-7e8d1c32e39e\"}",
+  "ms": 3541
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"0198f96d-aa25-4c8c-bc43-920e28d6bd03\"}",
+  "ms": 3013
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"0a47239e-ae21-437a-b083-181102d9140e\"}",
+  "ms": 3705
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"b0f60777-606d-40fe-93c2-4839ec187a28\"}",
+  "ms": 3627
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"f54e25b4-3d6c-4f02-8b76-b2bb4edb5e3b\"}",
+  "ms": 3625
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"004c3fd1-6a85-417c-a743-2717e7c208b3\"}",
+  "ms": 3700
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"6c38344e-63ea-401b-b8b8-e0be6446638a\"}",
+  "ms": 4094
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"8e544bff-85c0-47d2-ab56-c167ca81a25a\"}",
+  "ms": 3972
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"e3ea08a4-d523-4e76-8dc5-70a2e80ddda9\"}",
+  "ms": 3985
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"179bfdb3-d799-46df-804d-7eb0cd645418\"}",
+  "ms": 3987
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"3e2504a6-ebab-4fd9-8066-7100fe0c380b\"}",
+  "ms": 3888
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"1782df73-a234-4770-b8a7-3c47980d6693\"}",
+  "ms": 3846
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"6879f0d9-0944-4607-b40d-e48c5e867b23\"}",
+  "ms": 4110
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"a9c26178-579d-402a-82f5-b833af083dc1\"}",
+  "ms": 3633
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"c33557df-c3c9-4a10-9e23-42da30a6ecc3\"}",
+  "ms": 4046
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"42f03f3a-e7d0-477f-83a6-e800662c61dd\"}",
+  "ms": 4404
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"ef28acd5-1bf2-4be5-93d7-bd370419a487\"}",
+  "ms": 4410
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"d610075d-f706-4df4-a058-28fa72a8a3ec\"}",
+  "ms": 4186
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"44904ba5-c27e-4b39-a99a-1a36f2616761\"}",
+  "ms": 3805
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"789058e4-197a-4bbc-9e21-07fef4eae483\"}",
+  "ms": 3914
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"59d05809-eaa6-4ef3-a7ce-f1a2b3310a38\"}",
+  "ms": 4118
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"b59639c5-8d78-4c90-a1dc-7de2b13af239\"}",
+  "ms": 4239
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"9ee4135a-5bc6-41a6-b671-d7167163c0e1\"}",
+  "ms": 4422
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"892ffb56-5857-4457-acb2-acb0ce5a9acf\"}",
+  "ms": 4128
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"5e0457e2-1f98-432f-93ae-c4dfb0c6bad8\"}",
+  "ms": 4459
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"024869a2-1bb7-4de2-9547-4320bc266378\"}",
+  "ms": 4094
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"c995abb2-5ea0-4e3f-9c6d-9d16fd1858bf\"}",
+  "ms": 4070
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"17c6d707-0fba-4e28-ba58-64bd626e4fbe\"}",
+  "ms": 4196
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"a761e1d7-9e6a-4988-882e-ab6f547ca754\"}",
+  "ms": 4697
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"579a071f-4aa3-4324-ac9e-5a7370862780\"}",
+  "ms": 4567
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"8935d92f-e783-48fa-b1d0-37fa68ca8225\"}",
+  "ms": 4498
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"1c31e98b-2794-4c5a-b899-fbc79d871ece\"}",
+  "ms": 4242
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"cb748ddc-f234-439e-bd65-287f6c37b33f\"}",
+  "ms": 4554
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"11deec04-0796-43ed-a9e8-81eb4d54077c\"}",
+  "ms": 4620
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"cc6751b6-26fa-4fba-9ade-e72c0986b620\"}",
+  "ms": 4670
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"287f94ba-b26a-43b3-aae8-1cb0611a23a2\"}",
+  "ms": 4539
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"1aa1850c-df50-4e30-88d5-9a79847ddce6\"}",
+  "ms": 4657
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"d7b6d6fe-65ee-4eb2-aa57-34de8d8b1446\"}",
+  "ms": 4544
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"6a6be2e6-3148-4f03-b271-7aef58f38bfb\"}",
+  "ms": 4553
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"0b1e3a3c-827e-40d6-bd22-f5a8617f06ec\"}",
+  "ms": 4489
+ },
+ {
+  "tool": "media_pool",
+  "action": "safe_import_media",
+  "params": "{\"paths\": [\"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\edinburgh-outro\\\\media\\\\v03_00a7ec39191b.mp4\", \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\edinburgh-outro\\\\media\\\\v37_a4884c058d43.mp4\", \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\edinburgh-outro\\\\media\\\\v45_b7fdb2a050d...",
+  "ms": 529
+ },
+ {
+  "tool": "media_pool",
+  "action": "add_subfolder",
+  "params": "{\"name\": \"Montage \\u2014 Graphics\"}",
+  "ms": 407
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/Montage \\u2014 Graphics\"}",
+  "ms": 406
+ },
+ {
+  "tool": "media_pool",
+  "action": "safe_import_media",
+  "params": "{\"paths\": [\"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\edinburgh-outro\\\\graphics\\\\text_t01_v2.mov\"]}",
+  "ms": 393
+ },
+ {
+  "tool": "media_pool",
+  "action": "add_subfolder",
+  "params": "{\"name\": \"Montage \\u2014 Music\"}",
+  "ms": 357
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/Montage \\u2014 Music\"}",
+  "ms": 376
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_name",
+  "params": "{\"clip_id\": \"2f1a1683-f479-45ad-9387-165a71faa327\"}",
+  "ms": 986
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master\"}",
+  "ms": 299
+ },
+ {
+  "tool": "media_pool",
+  "action": "get_root_folder",
+  "params": "",
+  "ms": 311
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master/Montage \\u2014 Working\"}",
+  "ms": 454
+ },
+ {
+  "tool": "media_pool",
+  "action": "import_timeline",
+  "params": "{\"path\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\edinburgh-outro\\\\resolve\\\\v1_v2.fcpxml\", \"options\": {\"timelineName\": \"Edinburgh \\u2014 Outro v2\", \"importSourceClips\": true, \"sourceClipsPath\": \"C:\\\\Users\\\\Vector\\\\Movies\\\\video-editor\\\\projects\\\\edinburgh-outro\\\\media\"}}",
+  "ms": 1318
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"Edinburgh \\u2014 Outro v2\"}",
+  "ms": 794
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 336
+ },
+ {
+  "tool": "timeline",
+  "action": "probe_timeline_structure",
+  "params": "{\"track_types\": [\"video\"]}",
+  "ms": 9765
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"26dbb77b-dbf4-4f06-a3ae-2bb7b4c639c1\", \"key\": \"File Path\"}",
+  "ms": 3806
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"6b990186-465d-439a-a247-c14a5438e67a\", \"key\": \"File Path\"}",
+  "ms": 4225
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"599ee9c5-124d-4927-8295-214980db1641\", \"key\": \"File Path\"}",
+  "ms": 4828
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"005c2ad5-5b68-40d4-aa03-b1cde1c077df\", \"key\": \"File Path\"}",
+  "ms": 4153
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"dcacb62d-5e8f-4224-9da2-7e8d1c32e39e\", \"key\": \"File Path\"}",
+  "ms": 3925
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"0198f96d-aa25-4c8c-bc43-920e28d6bd03\", \"key\": \"File Path\"}",
+  "ms": 4027
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"0a47239e-ae21-437a-b083-181102d9140e\", \"key\": \"File Path\"}",
+  "ms": 3987
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"b0f60777-606d-40fe-93c2-4839ec187a28\", \"key\": \"File Path\"}",
+  "ms": 3857
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"f54e25b4-3d6c-4f02-8b76-b2bb4edb5e3b\", \"key\": \"File Path\"}",
+  "ms": 3964
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"004c3fd1-6a85-417c-a743-2717e7c208b3\", \"key\": \"File Path\"}",
+  "ms": 4394
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"6c38344e-63ea-401b-b8b8-e0be6446638a\", \"key\": \"File Path\"}",
+  "ms": 3892
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"8e544bff-85c0-47d2-ab56-c167ca81a25a\", \"key\": \"File Path\"}",
+  "ms": 3775
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"e3ea08a4-d523-4e76-8dc5-70a2e80ddda9\", \"key\": \"File Path\"}",
+  "ms": 4016
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"179bfdb3-d799-46df-804d-7eb0cd645418\", \"key\": \"File Path\"}",
+  "ms": 4112
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"3e2504a6-ebab-4fd9-8066-7100fe0c380b\", \"key\": \"File Path\"}",
+  "ms": 3900
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"1782df73-a234-4770-b8a7-3c47980d6693\", \"key\": \"File Path\"}",
+  "ms": 4165
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"6879f0d9-0944-4607-b40d-e48c5e867b23\", \"key\": \"File Path\"}",
+  "ms": 3935
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"a9c26178-579d-402a-82f5-b833af083dc1\", \"key\": \"File Path\"}",
+  "ms": 3975
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"c33557df-c3c9-4a10-9e23-42da30a6ecc3\", \"key\": \"File Path\"}",
+  "ms": 4110
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"42f03f3a-e7d0-477f-83a6-e800662c61dd\", \"key\": \"File Path\"}",
+  "ms": 3891
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"ef28acd5-1bf2-4be5-93d7-bd370419a487\", \"key\": \"File Path\"}",
+  "ms": 3598
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"d610075d-f706-4df4-a058-28fa72a8a3ec\", \"key\": \"File Path\"}",
+  "ms": 3672
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"44904ba5-c27e-4b39-a99a-1a36f2616761\", \"key\": \"File Path\"}",
+  "ms": 4450
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"789058e4-197a-4bbc-9e21-07fef4eae483\", \"key\": \"File Path\"}",
+  "ms": 3741
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"59d05809-eaa6-4ef3-a7ce-f1a2b3310a38\", \"key\": \"File Path\"}",
+  "ms": 4104
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"b59639c5-8d78-4c90-a1dc-7de2b13af239\", \"key\": \"File Path\"}",
+  "ms": 4115
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"9ee4135a-5bc6-41a6-b671-d7167163c0e1\", \"key\": \"File Path\"}",
+  "ms": 3618
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"892ffb56-5857-4457-acb2-acb0ce5a9acf\", \"key\": \"File Path\"}",
+  "ms": 3906
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"5e0457e2-1f98-432f-93ae-c4dfb0c6bad8\", \"key\": \"File Path\"}",
+  "ms": 4298
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"024869a2-1bb7-4de2-9547-4320bc266378\", \"key\": \"File Path\"}",
+  "ms": 3959
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"c995abb2-5ea0-4e3f-9c6d-9d16fd1858bf\", \"key\": \"File Path\"}",
+  "ms": 3912
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"17c6d707-0fba-4e28-ba58-64bd626e4fbe\", \"key\": \"File Path\"}",
+  "ms": 4286
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"a761e1d7-9e6a-4988-882e-ab6f547ca754\", \"key\": \"File Path\"}",
+  "ms": 4160
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"579a071f-4aa3-4324-ac9e-5a7370862780\", \"key\": \"File Path\"}",
+  "ms": 4698
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"8935d92f-e783-48fa-b1d0-37fa68ca8225\", \"key\": \"File Path\"}",
+  "ms": 4221
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"1c31e98b-2794-4c5a-b899-fbc79d871ece\", \"key\": \"File Path\"}",
+  "ms": 3902
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"ee8af659-0f03-46c4-bfd5-fce4fd55f427\", \"key\": \"File Path\"}",
+  "ms": 3948
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"cb748ddc-f234-439e-bd65-287f6c37b33f\", \"key\": \"File Path\"}",
+  "ms": 3976
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"11deec04-0796-43ed-a9e8-81eb4d54077c\", \"key\": \"File Path\"}",
+  "ms": 4256
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"cc6751b6-26fa-4fba-9ade-e72c0986b620\", \"key\": \"File Path\"}",
+  "ms": 4258
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"287f94ba-b26a-43b3-aae8-1cb0611a23a2\", \"key\": \"File Path\"}",
+  "ms": 4433
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"1aa1850c-df50-4e30-88d5-9a79847ddce6\", \"key\": \"File Path\"}",
+  "ms": 4259
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"d7b6d6fe-65ee-4eb2-aa57-34de8d8b1446\", \"key\": \"File Path\"}",
+  "ms": 4274
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"6a6be2e6-3148-4f03-b271-7aef58f38bfb\", \"key\": \"File Path\"}",
+  "ms": 4131
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"3ab74780-ef7c-4449-b204-d269e0b772b1\", \"key\": \"File Path\"}",
+  "ms": 4445
+ },
+ {
+  "tool": "media_pool_item",
+  "action": "get_clip_property",
+  "params": "{\"clip_id\": \"0b1e3a3c-827e-40d6-bd22-f5a8617f06ec\", \"key\": \"File Path\"}",
+  "ms": 4509
+ },
+ {
+  "tool": "media_pool",
+  "action": "get_root_folder",
+  "params": "",
+  "ms": 360
+ },
+ {
+  "tool": "media_pool",
+  "action": "set_current_folder",
+  "params": "{\"path\": \"Master\"}",
+  "ms": 372
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"Edinburgh \\u2014 Outro v2\"}",
+  "ms": 684
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 296
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_sub_type",
+  "params": "{\"track_type\": \"audio\", \"index\": 1}",
+  "ms": 222
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"audio\", \"options\": {\"audioType\": \"stereo\"}}",
+  "ms": 3717
+ },
+ {
+  "tool": "timeline",
+  "action": "delete_track",
+  "params": "{\"track_type\": \"audio\", \"index\": 1}",
+  "ms": 692
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_sub_type",
+  "params": "{\"track_type\": \"audio\", \"index\": 1}",
+  "ms": 296
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 299
+ },
+ {
+  "tool": "timeline",
+  "action": "add_track",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 470
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"video\"}",
+  "ms": 295
+ },
+ {
+  "tool": "timeline",
+  "action": "get_track_count",
+  "params": "{\"track_type\": \"audio\"}",
+  "ms": 221
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"a83ce088-14d9-4db4-b254-86985584d64e\", \"start_frame\": 0, \"end_frame\": 70, \"record_frame\": 244, \"record_frame_mode\": \"relative\", \"track_index\": 2, \"media_type\": 1}]}",
+  "ms": 6276
+ },
+ {
+  "tool": "media_pool",
+  "action": "append_to_timeline",
+  "params": "{\"clip_infos\": [{\"clip_id\": \"2f1a1683-f479-45ad-9387-165a71faa327\", \"start_frame\": 0, \"end_frame\": 2141, \"record_frame\": 0, \"record_frame_mode\": \"relative\", \"track_index\": 1, \"media_type\": 2}]}",
+  "ms": 2900
+ },
+ {
+  "tool": "timeline",
+  "action": "set_current",
+  "params": "{\"name\": \"Edinburgh \\u2014 Outro v2\"}",
+  "ms": 781
+ },
+ {
+  "tool": "timeline",
+  "action": "get_current",
+  "params": "",
+  "ms": 373
+ },
+ {
+  "tool": "timeline",
+  "action": "probe_timeline_structure",
+  "params": "{\"track_types\": [\"video\", \"audio\"]}",
+  "ms": 9448
+ },
+ {
+  "tool": "lut",
+  "action": "install",
+  "params": "{\"name\": \"edinburgh-outro_v2.cube\", \"source_path\": \"C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/grade_v2.cube\", \"overwrite\": true}",
+  "ms": 203
+ },
+ {
+  "tool": "project_settings",
+  "action": "refresh_luts",
+  "params": "",
+  "ms": 390
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 0, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 468
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 2, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 345
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 4, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 420
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 5, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 535
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 6, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 454
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 7, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 359
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 8, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 452
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 9, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 455
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 10, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 500
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 11, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 560
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 12, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 427
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 14, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 485
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 15, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 486
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 16, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 404
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 17, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 579
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 18, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 487
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 19, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 465
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 20, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 596
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 21, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 420
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 22, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 563
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 23, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 529
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 24, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 326
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 25, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 534
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 26, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 548
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 27, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 534
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 28, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 535
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 29, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 302
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 30, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 309
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 31, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 548
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 32, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 457
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 33, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 268
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 34, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 594
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 35, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 440
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 36, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 402
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 37, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 504
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 38, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 437
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 39, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 481
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 40, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 566
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 41, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 439
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 42, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 514
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 43, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 485
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 44, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 237
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 45, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 498
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 46, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 532
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 47, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 285
+ },
+ {
+  "tool": "graph",
+  "action": "set_lut",
+  "params": "{\"source\": \"item\", \"track_type\": \"video\", \"track_index\": 1, \"item_index\": 48, \"node_index\": 1, \"lut_path\": \"MCP/edinburgh-outro_v2.cube\"}",
+  "ms": 484
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "add",
+  "params": "{\"frame\": 0, \"color\": \"Red\", \"name\": \"degraded\", \"note\": \"text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front\", \"duration\": 1}",
+  "ms": 514
+ },
+ {
+  "tool": "timeline",
+  "action": "probe_timeline_structure",
+  "params": "{\"track_types\": [\"video\", \"audio\"]}",
+  "ms": 8966
+ },
+ {
+  "tool": "timeline_markers",
+  "action": "get_all",
+  "params": "",
+  "ms": 326
+ },
+ {
+  "tool": "project_manager",
+  "action": "save",
+  "params": "",
+  "ms": 250
+ }
+]

@@ -11,7 +11,7 @@ This file is the source of truth. Keep it short and current: fix stale lines rat
 - `python` is 3.12 (not `python3`). Node 24 and npx, Git, and FFmpeg/ffprobe are installed. Venv interpreters live at `<venv>/Scripts/python.exe`.
 - Set `PYTHONUTF8=1` in every script, wrapper and MCP env. Otherwise cp1252 crashes on characters like ✓ and →.
 - GPU: RTX 5080 Laptop (Blackwell, sm_120), 16 GB, driver 591.44 (CUDA 13.1). Blackwell needs torch wheels built for CUDA 12.8 or later.
-- Disk C: about 18 GB free (2026-09-28). Montage M1/M6 stop below 10 GB free. Check free space before large renders or intermediates.
+- Disk C: about 8.9 GB free (2026-09-29) — below the 10 GB montage floor; Cannonball working files (2.5 GB) are the obvious candidate if the user agrees. Montage M1/M6 stop below 10 GB free. Check free space before large renders or intermediates.
 - **Resolve: free edition 21.0.4, pinned.** Never update it and never suggest updating (21.1 drops free-edition scripting). Studio-only features are unavailable: external scripting, noise reduction, voice isolation, most AI tools, output above UHD. Never plan around them.
 - Resolve MCP: `C:/Users/Vector/davinci-resolve-mcp` (samuelgursky). It reaches Resolve only through the **in-app bridge**, which the user starts each session with Workspace ▸ Scripts ▸ resolve_bridge. Never re-clone it and never switch it to external scripting.
 
@@ -138,6 +138,17 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
   - Fast pacing: `use_hats` + `subshots`, which splits long takes into moments with a `parent`.
     - "Story" order windows over the next 5 **fresh takes**. `take_gap` penalises reusing a take within N shots, and `subshots_per_take` caps moments per take. Without these, sub-shots ping-pong A-B-A.
   - Audit every cut: within 1 frame of a real kick/snare/hat, or of the grid only in drumless stretches. Check the contact sheet for repeated takes.
+- **Music analysis, learned on edinburgh-outro (M83 "Outro", 2026-09-29):**
+  - Fixed: `drum_transcribe` timed hits with a 2 ms hop but the real hop is 88/44100 s, so every hit was **0.23% late** (~60 ms at 27 s, ~120 ms at 53 s). Cannonball v1–v4 carry that drift. The Demucs stem cache is now keyed by audio content; before, a changed section silently reused old stems.
+  - On slow, orchestral or live-drum tracks, `beat_this` and the drum fit can both be wrong (Outro: 75.2 and 145 reported; true 72.63 BPM on a triplet pulse of 0.2754 s). Verify by hand:
+    - a windowed tempo/phase fit on the onset envelope;
+    - chroma change per beat phase (gives the downbeat);
+    - drum-stem attack envelopes at 10 ms (librosa onset peaks sit ~50 ms late).
+    - Then pin the result with options `grid_beat_s`, `grid_downbeat_s` and `grid_subdiv`, plus `phrases: "1:intro,4:verse,…,20:drop"`, `section_exact` and `fade_out_s`.
+  - M4 rewrites `reference/style.json` whenever there's no reference, so write a hand style *after* M4 (or mark M4 done).
+  - Revisions: the grade-match median is pinned per job (`media/grade_median.json`), so swapping a few shots re-renders only those shots. The disk guard counts only missing working files.
+- **MCP auto-versioning:** every destructive op (e.g. the build's A1 `delete_track`) duplicates the current timeline as `<name>_archived_vNN` in an `Archive` bin. There's no preference to turn it off; tell the user and offer cleanup.
+- **Bridge stalls:** after the footage card was re-inserted, Resolve went unresponsive in bursts ("bridge enabled but not answering", `stale_handle`); retrying after ~30 s worked. `media_pool delete_clips` on ~46 clips hung twice, so don't batch-delete pool clips through the bridge.
 - **Media-pool source jobs:** `inputs.files` (paths analysed in place, read-only), `resolve.project` (the open project), options `bin_prefix` (new "Montage — …" bins), `timeline_name`, `markers: "red"`, `music_peak_db`.
 - **Slow motion from 120 fps:** `slowmo_all` conforms 1:1 with `setpts=N/(F*TB),fps=F`. Without the fps pin the file is 23.976 (119.88/5), and Resolve reads 1 s as frame 23.
   - Handles are 1 s of *timeline* time.

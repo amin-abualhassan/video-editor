@@ -1,0 +1,37 @@
+# edinburgh-outro decisions
+- [M1/M2] footage probe + catalog reused from edinburgh-cannonball (same 56 clips, tags, rejects)
+- [M3] beat_this tempo 75.2 BPM does not match the drum grid 144.9 BPM (fit residual 17.4 ms): beats rebuilt from the drums
+- [M3] song section 91.28-199.29s of Outro - M83 Instrumental.mp3 (user section (snapped to downbeats)), tempo 75.2 BPM via beat_this
+- [M3] beat_this tempo 75.2 BPM does not match the drum grid 144.9 BPM (fit residual 17.4 ms): beats rebuilt from the drums
+- [M3] tempo grid from options: 72.639 BPM, bar-1 downbeat at 85.911s (beat_this/drum fit overridden)
+- [M3] song section 85.91-175.12s of Outro - M83 Instrumental.mp3 (user section (exact)), tempo 75.2 BPM via beat_this
+- [M3] beat_this tempo 75.2 BPM does not match the drum grid 144.9 BPM (fit residual 15.8 ms): beats rebuilt from the drums
+- [M3] tempo grid from options: 72.639 BPM, bar-1 downbeat at 85.911s (beat_this/drum fit overridden)
+- [M3] song section 85.91-175.12s of Outro - M83 Instrumental.mp3 (user section (exact)), tempo 75.2 BPM via beat_this
+- [M3] beat_this tempo 75.2 BPM does not match the drum grid 145.4 BPM (fit residual 18.3 ms): beats rebuilt from the drums
+- [M3] tempo grid from options: 72.639 BPM, bar-1 downbeat at 85.911s (beat_this/drum fit overridden)
+- [M3] song section 85.91-175.12s of Outro - M83 Instrumental.mp3 (user section (exact)), tempo 75.2 BPM via beat_this
+- [M3] beat_this tempo 75.2 BPM does not match the drum grid 145.4 BPM (fit residual 17.2 ms): beats rebuilt from the drums
+- [M3] tempo grid from options: 72.632 BPM, bar-1 downbeat at 85.859s (beat_this/drum fit overridden)
+- [M3] song section 85.86-175.08s of Outro - M83 Instrumental.mp3 (user section (exact)), tempo 75.2 BPM via beat_this
+- [M4] no reference: style from brief + 72.632 BPM music (beats/shot drop 2, text minimal)
+- [M5] degraded grid moment: fewer than 4 usable portrait shots
+- [M4] style.json written by hand from the brief + music analysis (see style.md); M4's generic brief style replaced
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M5] review: cut grid kept (bars -> build snares -> snare roll -> climax backbeats); shots hand-assigned to the arc dark details -> castle reveal+title -> day city -> golden hour -> dusk/night -> Dugald Stewart; dissolves at bars 2, 3 and 12 only; no SFX
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 44 shots
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 44 shots
+- [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -17.7 LUFS, TP -5.7
+- [M6] grade LUT: edinburgh look (contrast 0.12, saturation -0.12, slate shadows / warm highlights, lifted blacks)
+- [M8 visual QA v1] swaps for v2: bar 3 c07 (soft, blurry railing blobs) -> c45 crest plaque; slot before the ending c50 (blue-sky spire breaks the dusk run) -> c24 second moment (pink sunset battlements)
+- [M5] degraded text behind subject: no people shot tagged behind-subject-friendly under a text event; text in front
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 43 shots
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 43 shots
+- [M6] grade: per-shot colour match toward the group median (gains capped +-8%) on 43 shots
+- [M6] audio: music peaks -6.0 dBFS as briefed (no loudness mastering); pre-mix -17.7 LUFS, TP -5.7
+- [M6] grade LUT: edinburgh look (contrast 0.12, saturation -0.12, slate shadows / warm highlights, lifted blacks)
+- [M6] v2 reused 42 of 46 working files: grade-match median now pinned per job (media/grade_median.json), disk estimate counts only missing working files
+- [M7] "Edinburgh — Outro v2" built: 46 clips, 3 real dissolves, stereo A1, LUT 46/46; v1 draft timeline deleted (superseded, never delivered)
+- [M8] QA (throwaway 960x540 render, deleted): 42/42 hard cuts at planned frames (0 offset), all within 20.2 ms of a real kick/snare or bar line; stabilisation 0 flagged; no final render (brief: user exports)

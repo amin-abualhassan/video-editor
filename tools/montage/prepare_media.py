@@ -140,6 +140,21 @@ def cutout_file(jd: Path, it: dict, host: dict, F: int, W: int, H: int) -> dict:
     return {"media": out.as_posix(), "src_in": 0, "src_out": L}
 
 
+def working_path(jd: Path, it: dict, F: int, W: int, H: int):
+    """(out path, source probe, a, b, hs) of a V1 item's working file; the path encodes every render parameter."""
+    s = it["source"]
+    src = s["file"]
+    info = probe_v(src)
+    fdur = float(info["format"]["duration"])
+    speed = float(s.get("speed", 1.0))
+    t_in, t_out = float(s["t_in"]), float(s["t_out"])
+    hs = HANDLE * speed if (speed < 1 and (s.get("fps") or 0) > 45) else HANDLE
+    a, b = t_in - min(hs, t_in), t_out + min(hs, max(0.0, fdur - t_out - 0.05))
+    tracked = (it.get("reframe") or {}).get("mode") == "tracked"
+    key = params_hash(src, round(a, 3), round(b, 3), speed, F, bool(s.get("hdr")), tracked, W, H, 4, STAB, GRADE_MATCH.get(it.get("parent") or it.get("shot")))
+    return jd / "media" / f"{it['id']}_{key}.mp4"
+
+
 def working_file(jd: Path, it: dict, F: int, W: int, H: int) -> dict:
     s = it["source"]
     if s.get("photo"):
@@ -363,12 +378,19 @@ def main() -> None:
                 and (it.get("parent") or it.get("shot")) in nums]
         if used:
             import statistics
-            med = [statistics.median(nums[u]["mean_rgb"][c] for u in used) for c in range(3)]
+            mf = jd / "media" / "grade_median.json"  # pinned per job: a revision that swaps a few shots must not re-grade (and re-render) the rest
+            if mf.exists():
+                med = json.loads(mf.read_text(encoding="utf-8"))["median_rgb"]
+            else:
+                med = [statistics.median(nums[u]["mean_rgb"][c] for u in used) for c in range(3)]
+                mf.write_text(json.dumps({"median_rgb": med}), encoding="utf-8")
             for u in set(used):
                 m = nums[u]["mean_rgb"]
                 GRADE_MATCH[u] = tuple(max(0.92, min(1.08, (med[c] / max(1.0, m[c])) ** 0.5)) for c in range(3))
             decide(jd, "M6", f"grade: per-shot colour match toward the group median (gains capped +-8%) on {len(set(used))} shots")
-    est = sum((it["rec_out"] - it["rec_in"]) / F + 2 for tk in plan["tracks"].values() for it in tk if "source" in it) * 25e6 / 8 / 1e9
+    todo = [it for tk in plan["tracks"].values() for it in tk if "source" in it
+            and (it["source"].get("photo") or not working_path(jd, it, F, W, H).exists())]  # cached working files cost nothing
+    est = sum((it["rec_out"] - it["rec_in"]) / F + 2 for it in todo) * 25e6 / 8 / 1e9
     if free_gb() - est < 10:
         print(f"DISK: ~{est:.1f} GB of working files would leave < 10 GB free")
         sys.exit(30)

@@ -1,0 +1,91 @@
+{
+  "source": "brief (Edinburgh x M83 Outro from 1:25.9, cinematic, 0.2x slow motion, 16:9)",
+  "cuts": {
+    "beats_per_shot": {
+      "intro": 4,
+      "verse": 4,
+      "build": 4,
+      "chorus": 2,
+      "drop": 2,
+      "outro": 4
+    },
+    "early_frames_on_hits": 0,
+    "stutter": false,
+    "mode": "drums",
+    "drum_min_s": {
+      "intro": 3.2,
+      "verse": 3.2,
+      "build": 1.5,
+      "chorus": 0.5,
+      "drop": 0.9,
+      "outro": 3.2
+    },
+    "drum_max_s": {
+      "intro": 3.4,
+      "verse": 3.4,
+      "build": 3.4,
+      "chorus": 1.0,
+      "drop": 2.3,
+      "outro": 3.4
+    },
+    "accent_min": 0.35,
+    "use_hats": false,
+    "hat_min": 0.12,
+    "subshots": true,
+    "subshot_spacing_s": 1.2,
+    "subshots_max": 3,
+    "cut_cost": 0.25,
+    "take_gap": 8,
+    "subshots_per_take": 2
+  },
+  "text": {
+    "approach": "minimal",
+    "preset": "outline-fill",
+    "y": 46,
+    "color": "#ffffff",
+    "accent": "#ffd400",
+    "behind_subject": true,
+    "size": 110
+  },
+  "layouts": {
+    "grid_moments": 0
+  },
+  "transitions": {
+    "hard_cut_share": 0.9,
+    "flash_on_section_change": false,
+    "light_leak": false,
+    "hit_types": [],
+    "max_hit": 0,
+    "calm_types": [
+      "dissolve"
+    ],
+    "max_calm": 3,
+    "frames": {
+      "dissolve": 12,
+      "whip": 10,
+      "zoom": 10
+    }
+  },
+  "effects": {
+    "grain": 0.0,
+    "vignette": false,
+    "letterbox": false,
+    "punch_in_on_accents": false,
+    "speed_ramp": false
+  },
+  "grade": {
+    "look": "edinburgh",
+    "warmth": 0.05,
+    "contrast": 0.12,
+    "saturation": -0.12
+  },
+  "sfx": {
+    "whoosh_on_section_changes": false,
+    "whoosh_per_cut": 0.0,
+    "riser_into_drop": false,
+    "impact_on_drop": false,
+    "ambience": 0.0
+  },
+  "hook": "quiet dark details over the 3-bar pickup, bright castle reveal + EDINBURGH title on the bar-4 swell",
+  "ending": "Dugald Stewart Monument at dusk held through the last-bar fade"
+}

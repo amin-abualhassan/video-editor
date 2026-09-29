@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.9">
+  <resources>
+    <format id="r1" name="FFVideoFormatRateUndefined" frameDuration="1/24s" width="1920" height="1080"/>
+    <effect id="r2" name="Cross Dissolve" uid="FxPlug:4731E73A-8DAC-4113-9A30-AE85B1761265"/>
+    <asset id="r3" name="v01_e166db03e32d" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v01_e166db03e32d.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r4" name="v02_e953e3418517" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v02_e953e3418517.mp4" start="0s" duration="129/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r5" name="v03_413d92518822" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v03_413d92518822.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r6" name="v04_c083880ac2e5" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v04_c083880ac2e5.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r7" name="v05_60b60bbd0e4a" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v05_60b60bbd0e4a.mp4" start="0s" duration="129/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r8" name="v06_018f6bee15a8" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v06_018f6bee15a8.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r9" name="v07_5099ebddf1e8" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v07_5099ebddf1e8.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r10" name="v08_385f0e45e789" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v08_385f0e45e789.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r11" name="v09_3f4f02681842" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v09_3f4f02681842.mp4" start="0s" duration="129/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r12" name="v10_d77891e7e102" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v10_d77891e7e102.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r13" name="v11_0b8f00635570" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v11_0b8f00635570.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r14" name="v12_c16599594aa6" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v12_c16599594aa6.mp4" start="0s" duration="129/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r15" name="v13_a14b6daf06ae" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v13_a14b6daf06ae.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r16" name="v14_f3ee7ab41213" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v14_f3ee7ab41213.mp4" start="0s" duration="101/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r17" name="v15_1b66a0139ce9" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v15_1b66a0139ce9.mp4" start="0s" duration="127/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r18" name="v16_3478a36f9f93" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v16_3478a36f9f93.mp4" start="0s" duration="101/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r19" name="v17_0145c5b1a777" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v17_0145c5b1a777.mp4" start="0s" duration="101/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r20" name="v18_2a675d787460" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v18_2a675d787460.mp4" start="0s" duration="101/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r21" name="v19_6067b8de0d29" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v19_6067b8de0d29.mp4" start="0s" duration="101/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r22" name="v20_eca8de8599cb" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v20_eca8de8599cb.mp4" start="0s" duration="101/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r23" name="v21_540a6a64e2c7" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v21_540a6a64e2c7.mp4" start="0s" duration="89/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r24" name="v22_84ee75e12a61" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v22_84ee75e12a61.mp4" start="0s" duration="61/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r25" name="v23_1307fc42e9e5" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v23_1307fc42e9e5.mp4" start="0s" duration="62/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r26" name="v24_58715febcecb" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v24_58715febcecb.mp4" start="0s" duration="61/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r27" name="v25_60614fd43f83" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v25_60614fd43f83.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r28" name="v26_f350c817cdcb" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v26_f350c817cdcb.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r29" name="v27_95321bf23f34" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v27_95321bf23f34.mp4" start="0s" duration="76/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r30" name="v28_0c811272b739" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v28_0c811272b739.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r31" name="v29_28b42821aea1" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v29_28b42821aea1.mp4" start="0s" duration="76/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r32" name="v30_68f61f492e3f" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v30_68f61f492e3f.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r33" name="v31_972b0a8bd108" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v31_972b0a8bd108.mp4" start="0s" duration="76/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r34" name="v32_69f179309a93" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v32_69f179309a93.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r35" name="v33_b541cade6ae1" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v33_b541cade6ae1.mp4" start="0s" duration="76/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r36" name="v34_00eb697367b8" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v34_00eb697367b8.mp4" start="0s" duration="78/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r37" name="v35_388b10c9527c" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v35_388b10c9527c.mp4" start="0s" duration="72/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r38" name="v36_4a400eca306a" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v36_4a400eca306a.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r39" name="v37_005ea0560e8f" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v37_005ea0560e8f.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r40" name="v38_1616c4c66b33" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v38_1616c4c66b33.mp4" start="0s" duration="76/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r41" name="v39_ef0186d54367" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v39_ef0186d54367.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r42" name="v40_2df70b134bcf" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v40_2df70b134bcf.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r43" name="v41_0d42be67d991" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v41_0d42be67d991.mp4" start="0s" duration="76/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r44" name="v42_beb051479eb9" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v42_beb051479eb9.mp4" start="0s" duration="76/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r45" name="v43_8b3160a23074" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v43_8b3160a23074.mp4" start="0s" duration="74/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r46" name="v44_1db00d8daf44" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v44_1db00d8daf44.mp4" start="0s" duration="90/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r47" name="v45_f7f6b432768f" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v45_f7f6b432768f.mp4" start="0s" duration="72/24s" hasVideo="1" hasAudio="0" format="r1"/>
+    <asset id="r48" name="v46_b5a4739a382f" src="file:///C:/Users/Vector/Movies/video-editor/projects/edinburgh-outro/media/v46_b5a4739a382f.mp4" start="0s" duration="114/24s" hasVideo="1" hasAudio="0" format="r1"/>
+  </resources>
+  <library>
+    <event name="Edinburgh — Outro v1">
+      <project name="Edinburgh — Outro v1">
+        <sequence format="r1" duration="2141/24s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip ref="r3" offset="0/24s" name="v01_e166db03e32d" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <transition name="Cross Dissolve" offset="71/24s" duration="16/24s"><filter-video ref="r2" name="Cross Dissolve"/></transition>
+            <asset-clip ref="r4" offset="79/24s" name="v02_e953e3418517" start="24/24s" duration="80/24s" format="r1" tcFormat="NDF"/>
+            <transition name="Cross Dissolve" offset="151/24s" duration="16/24s"><filter-video ref="r2" name="Cross Dissolve"/></transition>
+            <asset-clip ref="r5" offset="159/24s" name="v03_413d92518822" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r6" offset="238/24s" name="v04_c083880ac2e5" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r7" offset="317/24s" name="v05_60b60bbd0e4a" start="24/24s" duration="80/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r8" offset="397/24s" name="v06_018f6bee15a8" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r9" offset="476/24s" name="v07_5099ebddf1e8" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r10" offset="555/24s" name="v08_385f0e45e789" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r11" offset="634/24s" name="v09_3f4f02681842" start="24/24s" duration="80/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r12" offset="714/24s" name="v10_d77891e7e102" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r13" offset="793/24s" name="v11_0b8f00635570" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <transition name="Cross Dissolve" offset="866/24s" duration="12/24s"><filter-video ref="r2" name="Cross Dissolve"/></transition>
+            <asset-clip ref="r14" offset="872/24s" name="v12_c16599594aa6" start="24/24s" duration="80/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r15" offset="952/24s" name="v13_a14b6daf06ae" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r16" offset="1031/24s" name="v14_f3ee7ab41213" start="24/24s" duration="53/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r17" offset="1084/24s" name="v15_1b66a0139ce9" start="24/24s" duration="79/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r18" offset="1163/24s" name="v16_3478a36f9f93" start="24/24s" duration="53/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r19" offset="1216/24s" name="v17_0145c5b1a777" start="24/24s" duration="53/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r20" offset="1269/24s" name="v18_2a675d787460" start="24/24s" duration="53/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r21" offset="1322/24s" name="v19_6067b8de0d29" start="24/24s" duration="52/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r22" offset="1374/24s" name="v20_eca8de8599cb" start="24/24s" duration="53/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r23" offset="1427/24s" name="v21_540a6a64e2c7" start="24/24s" duration="40/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r24" offset="1467/24s" name="v22_84ee75e12a61" start="24/24s" duration="13/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r25" offset="1480/24s" name="v23_1307fc42e9e5" start="24/24s" duration="14/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r26" offset="1494/24s" name="v24_58715febcecb" start="24/24s" duration="13/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r27" offset="1507/24s" name="v25_60614fd43f83" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r28" offset="1533/24s" name="v26_f350c817cdcb" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r29" offset="1559/24s" name="v27_95321bf23f34" start="24/24s" duration="27/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r30" offset="1586/24s" name="v28_0c811272b739" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r31" offset="1612/24s" name="v29_28b42821aea1" start="24/24s" duration="27/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r32" offset="1639/24s" name="v30_68f61f492e3f" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r33" offset="1665/24s" name="v31_972b0a8bd108" start="24/24s" duration="27/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r34" offset="1692/24s" name="v32_69f179309a93" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r35" offset="1718/24s" name="v33_b541cade6ae1" start="24/24s" duration="27/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r36" offset="1745/24s" name="v34_00eb697367b8" start="24/24s" duration="29/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r37" offset="1774/24s" name="v35_388b10c9527c" start="24/24s" duration="24/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r38" offset="1798/24s" name="v36_4a400eca306a" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r39" offset="1824/24s" name="v37_005ea0560e8f" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r40" offset="1850/24s" name="v38_1616c4c66b33" start="24/24s" duration="27/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r41" offset="1877/24s" name="v39_ef0186d54367" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r42" offset="1903/24s" name="v40_2df70b134bcf" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r43" offset="1929/24s" name="v41_0d42be67d991" start="24/24s" duration="27/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r44" offset="1956/24s" name="v42_beb051479eb9" start="24/24s" duration="27/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r45" offset="1983/24s" name="v43_8b3160a23074" start="24/24s" duration="26/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r46" offset="2009/24s" name="v44_1db00d8daf44" start="24/24s" duration="42/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r47" offset="2051/24s" name="v45_f7f6b432768f" start="24/24s" duration="24/24s" format="r1" tcFormat="NDF"/>
+            <asset-clip ref="r48" offset="2075/24s" name="v46_b5a4739a382f" start="24/24s" duration="66/24s" format="r1" tcFormat="NDF"/>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>
