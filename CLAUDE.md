@@ -163,10 +163,12 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
 5. The registration or its env is wrong (the server env needs `DAVINCI_RESOLVE_BRIDGE=1` and `PYTHONUTF8=1`).
 
 ## Verified tool facts
-- MCP repo at v4.8.20 (commit 6337d8c). Its venv is `davinci-resolve-mcp/venv/` (**not** `.venv`): Python 3.12.10, mcp 1.30.0.
+- MCP repo at v4.8.20 (commit 6337d8c) plus one upstream fix, b6500f9 (#326, bridge honours the roots). It's committed as `4aeca2a` on the local branch **`local/bridge-roots-fix`**, which must stay checked out because the installer deploys the working tree. Switching back to `main` without updating, then re-running the installer, would deploy the unpatched bridge. v4.16.0+ already contains the fix. `tests/test_resolve_bridge.py` has 11 failures on Windows that predate the patch (macOS/POSIX installer tests, a port-conflict test, and "no bridge" while one is live). Its venv is `davinci-resolve-mcp/venv/` (**not** `.venv`): Python 3.12.10, mcp 1.30.0.
 - Bridge config: `~/.config/davinci-resolve-mcp/bridge.json` with host 127.0.0.1 and port 49632.
-  - `allowed_media_roots` = `C:/Users/Vector`, so footage elsewhere must be copied under home first.
-  - `allowed_output_roots` = `C:/Users/Vector/Movies`.
+  - Configured roots: media `C:/Users/Vector` + `E:/Imperial_Reel`; output `C:/Users/Vector/Movies` + `E:/Imperial_Reel`. The user authorised E:/Imperial_Reel (removable exFAT) on 2026-10-31. Never add another root, and never use media outside these roots, without asking.
+  - Change roots this way (the installer has no roots flag): edit the canonical file, then re-run `scripts/install_resolve_bridge.py` (no flags; never `--rotate-token`). It keeps the roots and copies the file to both `.davinci_mcp_runtime/bridge.json` copies (`%APPDATA%/…/Support/Fusion/` and `%ProgramData%/…/Fusion/`). The launcher reads the runtime copy first.
+  - Unpatched v4.8.20 dropped both lists in `load_config`, so the live policy was always `C:/Users/Vector`; b6500f9 fixes that. The roots gate only the bridge's own named ops (`list_media` masks paths outside them). The MCP goes through the generic `call` op, which has no path checks: `media_storage get_subfolders E:/Imperial_Reel` worked even before the fix. Staying inside the roots is our rule, not something the bridge enforces.
+  - Check: `tools/bridge_health.py --expect-root E:/Imperial_Reel` (read-only) compares live `health.policy` with all three copies. A bridge restart, or its `--reload`, re-reads the config; the MCP server never reads the roots.
 - The bridge runs as `fuscript.exe`, a child of `Resolve.exe`. Its host probe reports free 21.0.4.5.
 - Registration: project `.mcp.json` names the server `davinci-resolve` (venv python + `src/server.py`, compound mode with 37 tools). Its env is the installer's four vars (`RESOLVE_SCRIPT_API`, `RESOLVE_SCRIPT_LIB`, `PYTHONPATH`, `PYTHONHOME`) plus `DAVINCI_RESOLVE_BRIDGE=1` (forces the bridge only, no silent fallback) and `PYTHONUTF8=1`. Nothing is registered at user scope.
 - MCP tools are `mcp__davinci-resolve__<tool>(action, params)`. Smoke test: `resolve_control get_version` and `project_manager get_current`. `get_version` returns a long `unavailable_on_this_build` list.
@@ -218,6 +220,12 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
     - `embedded-captions` (local, but it burns captions into the video, which breaks "source stays untouched". Use its matte step, `remove-background`, directly).
   - **Cloud; never use without asking:** `media-use resolve` for bgm/sfx/image/icon/voice (HeyGen login), CDN LUT downloads, `cloud`/`lambda`/`cloudrun` rendering, and `publish`.
   - Install `music-to-video` and `embedded-captions` with `skills update <name>`; its manifest fetch can time out, so retry once.
+- **Media swap without touching the timeline** (verified 2026-10-12, denoise of 2 clips):
+  - `media_pool_item replace_clip {clip_id, path}` keeps every timeline item, grade/LUT, transition and clip property. Only File Path, Clip Directory and the file dates change.
+  - It isn't on the MCP destructive list, so there's no `_archived` copy.
+  - Clip property `Usage` counts uses across all timelines, including `_archived` copies.
+  - `tools/resolve_snapshot.py snapshot|diff` gives a read-only before/after proof. `timeline_item get_property` with an empty key returns nothing, so read named keys or `get_transform/crop/composite/retime`.
+  - `project_settings export_frame_as_still {path}` exports the graded viewer frame (uncompressed PNG; move the playhead with `timeline_markers set_current_timecode`).
 - `import_media` returns only a count. `safe_import_media` returns clips `{id, name, file_path}`.
   - New projects default to mismatched-resolution `scaleToFit`, so a landscape clip in 9:16 needs Zoom = cover/fit plus Pan (computed in `plan.py reframe`).
   - `project_manager delete` returns False for a project that doesn't exist.
@@ -234,7 +242,7 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
 ## Gotchas
 - `catalog.json` must carry `file`, `src_w` and `src_h`. Without the source size, landscape shots aren't reframed and come out letterboxed. Visual QA of the first self-test caught this.
 - An ffmpeg `apad` without `whole_dur` never ends a stream, and the mux hangs.
-- The bridge only imports from under `C:/Users/Vector`. Montage working files live in `projects/<job>/media/`.
+- Import media only from the configured bridge roots (`C:/Users/Vector`, `E:/Imperial_Reel`); the MCP's `call` path doesn't enforce it. Montage working files live in `projects/<job>/media/`.
 - **Montage QA:** scene detection can't see a stutter (same shot) or a cut under a flash overlay. `qa.py` verifies those by readback and ignores detected cuts on overlay edges.
 - **Photos:** ffprobe ignores EXIF orientation. `probe_footage`, `catalog` and `prepare_media` read photos with PIL `exif_transpose`. In M6 each photo becomes a pre-rendered Ken Burns clip (cover crop at `subject_x`, zoom 1.00 to 1.06).
 - **Text behind the subject:** hyperframes `remove-background` works (verified). The first run took ~8 min (weights + runtime download); warm, it takes ~20 s per 1.5 s of footage.
