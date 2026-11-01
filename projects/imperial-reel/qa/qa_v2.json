@@ -1,0 +1,468 @@
+{
+  "mezzanine": "E:/Imperial_Reel/exports/imperial-reel_master_4k_v2.mov",
+  "plan_version": 2,
+  "files": {
+    "mezzanine": {
+      "codec": "prores",
+      "profile": "HQ",
+      "size": [
+        3840,
+        2160
+      ],
+      "fps": "24000/1001",
+      "pix_fmt": "yuv422p10le",
+      "tag": "apch",
+      "color": [
+        "bt709",
+        "bt709",
+        "bt709"
+      ],
+      "frames": 1848,
+      "duration": 77.077,
+      "bitrate_mbps": 681.8,
+      "audio": [
+        {
+          "codec": "pcm_s24le",
+          "sr": "48000",
+          "ch": 2,
+          "bits": "24"
+        }
+      ],
+      "fps_ok": true,
+      "frames_ok": true
+    },
+    "keepsake": {
+      "codec": "hevc",
+      "profile": "Main 10",
+      "size": [
+        3840,
+        2160
+      ],
+      "fps": "24000/1001",
+      "pix_fmt": "yuv420p10le",
+      "tag": "hvc1",
+      "color": [
+        "bt709",
+        "bt709",
+        "bt709"
+      ],
+      "frames": 1848,
+      "duration": 77.077,
+      "bitrate_mbps": 70.3,
+      "audio": [
+        {
+          "codec": "aac",
+          "sr": "48000",
+          "ch": 2,
+          "bits": null
+        }
+      ],
+      "fps_ok": true,
+      "same_frames_as_mezz": true
+    },
+    "reel": {
+      "codec": "h264",
+      "profile": "High",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": "24000/1001",
+      "pix_fmt": "yuv420p",
+      "tag": "avc1",
+      "color": [
+        "bt709",
+        "bt709",
+        "bt709"
+      ],
+      "frames": 1848,
+      "duration": 77.077,
+      "bitrate_mbps": 17.5,
+      "audio": [
+        {
+          "codec": "aac",
+          "sr": "48000",
+          "ch": 2,
+          "bits": null
+        }
+      ],
+      "fps_ok": true,
+      "same_frames_as_mezz": true
+    }
+  },
+  "real_4k": {
+    "frames": [
+      {
+        "shot": 6,
+        "clip": "C0536",
+        "tl_frame": 491,
+        "src_frame": 1437,
+        "lapvar_mezz": 65.6,
+        "lapvar_proxy_up": 11.0,
+        "ratio": 5.94,
+        "psnr_vs_original_by_offset": {
+          "-2": 25.65,
+          "-1": 27.86,
+          "0": 51.54,
+          "1": 27.75,
+          "2": 25.74
+        },
+        "best_offset": 0
+      },
+      {
+        "shot": 11,
+        "clip": "C0562",
+        "tl_frame": 786,
+        "src_frame": 547,
+        "lapvar_mezz": 148.8,
+        "lapvar_proxy_up": 28.6,
+        "ratio": 5.2,
+        "psnr_vs_original_by_offset": {
+          "-2": 28.67,
+          "-1": 31.66,
+          "0": 51.3,
+          "1": 31.54,
+          "2": 28.23
+        },
+        "best_offset": 0
+      },
+      {
+        "shot": 16,
+        "clip": "C0577",
+        "tl_frame": 1227,
+        "src_frame": 3512,
+        "lapvar_mezz": 47.7,
+        "lapvar_proxy_up": 61.0,
+        "ratio": 0.78,
+        "psnr_vs_original_by_offset": {
+          "-2": 41.79,
+          "-1": 44.63,
+          "0": 48.63,
+          "1": 45.59,
+          "2": 43.31
+        },
+        "best_offset": 0
+      }
+    ],
+    "ok": false
+  },
+  "cuts": {
+    "planned": 19,
+    "exact": 19,
+    "detail": [
+      {
+        "plan": 70,
+        "peak": 70,
+        "delta": 0,
+        "strength": 77.1
+      },
+      {
+        "plan": 139,
+        "peak": 139,
+        "delta": 0,
+        "strength": 51.7
+      },
+      {
+        "plan": 281,
+        "peak": 281,
+        "delta": 0,
+        "strength": 55.8
+      },
+      {
+        "plan": 385,
+        "peak": 385,
+        "delta": 0,
+        "strength": 69.8
+      },
+      {
+        "plan": 421,
+        "peak": 421,
+        "delta": 0,
+        "strength": 68.0
+      },
+      {
+        "plan": 561,
+        "peak": 561,
+        "delta": 0,
+        "strength": 76.4
+      },
+      {
+        "plan": 605,
+        "peak": 605,
+        "delta": 0,
+        "strength": 70.3
+      },
+      {
+        "plan": 649,
+        "peak": 649,
+        "delta": 0,
+        "strength": 63.5
+      },
+      {
+        "plan": 702,
+        "peak": 702,
+        "delta": 0,
+        "strength": 59.4
+      },
+      {
+        "plan": 757,
+        "peak": 757,
+        "delta": 0,
+        "strength": 66.0
+      },
+      {
+        "plan": 815,
+        "peak": 815,
+        "delta": 0,
+        "strength": 50.4
+      },
+      {
+        "plan": 912,
+        "peak": 912,
+        "delta": 0,
+        "strength": 95.9
+      },
+      {
+        "plan": 1010,
+        "peak": 1010,
+        "delta": 0,
+        "strength": 42.4
+      },
+      {
+        "plan": 1120,
+        "peak": 1120,
+        "delta": 0,
+        "strength": 45.5
+      },
+      {
+        "plan": 1192,
+        "peak": 1192,
+        "delta": 0,
+        "strength": 69.1
+      },
+      {
+        "plan": 1262,
+        "peak": 1262,
+        "delta": 0,
+        "strength": 40.9
+      },
+      {
+        "plan": 1377,
+        "peak": 1377,
+        "delta": 0,
+        "strength": 56.1
+      },
+      {
+        "plan": 1413,
+        "peak": 1413,
+        "delta": 0,
+        "strength": 48.1
+      },
+      {
+        "plan": 1543,
+        "peak": 1543,
+        "delta": 0,
+        "strength": 72.6
+      }
+    ],
+    "unplanned_strong_changes": [],
+    "ok": true
+  },
+  "picture": {
+    "black_frames": 44,
+    "black_before_end": [],
+    "black_from": 1804,
+    "frozen_frames_before_end": [],
+    "ok": true
+  },
+  "wobble": {
+    "shots": [
+      {
+        "shot": 1,
+        "clip": "C0569",
+        "max": 0.03,
+        "p95": 0.03,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 2,
+        "clip": "C0522",
+        "max": 0.37,
+        "p95": 0.34,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 3,
+        "clip": "C0531",
+        "max": 0.24,
+        "p95": 0.21,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 4,
+        "clip": "C0532",
+        "max": 0.22,
+        "p95": 0.2,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 5,
+        "clip": "C0534",
+        "max": 0.42,
+        "p95": 0.39,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 6,
+        "clip": "C0536",
+        "max": 0.89,
+        "p95": 0.74,
+        "run_ge_0.8": 2,
+        "wobbly": false
+      },
+      {
+        "shot": 7,
+        "clip": "C0540",
+        "max": 0.1,
+        "p95": 0.1,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 8,
+        "clip": "C0541",
+        "max": 0.69,
+        "p95": 0.65,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 9,
+        "clip": "C0554",
+        "max": 0.36,
+        "p95": 0.32,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 10,
+        "clip": "C0555",
+        "max": 0.49,
+        "p95": 0.46,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 11,
+        "clip": "C0562",
+        "max": 0.52,
+        "p95": 0.47,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 12,
+        "clip": "C0563",
+        "max": 0.66,
+        "p95": 0.62,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 13,
+        "clip": "C0573",
+        "max": 0.74,
+        "p95": 0.55,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 14,
+        "clip": "C0575",
+        "max": 0.64,
+        "p95": 0.47,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 15,
+        "clip": "C0583",
+        "max": 1.13,
+        "p95": 1.02,
+        "run_ge_0.8": 6,
+        "wobbly": false
+      },
+      {
+        "shot": 16,
+        "clip": "C0577",
+        "max": 0.63,
+        "p95": 0.51,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 17,
+        "clip": "C0582",
+        "max": 0.49,
+        "p95": 0.34,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 18,
+        "clip": "C0597",
+        "max": 0.29,
+        "p95": 0.28,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 19,
+        "clip": "C0595",
+        "max": 0.38,
+        "p95": 0.3,
+        "run_ge_0.8": 0,
+        "wobbly": false
+      },
+      {
+        "shot": 20,
+        "clip": "C0568",
+        "max": 0.99,
+        "p95": 0.7,
+        "run_ge_0.8": 5,
+        "wobbly": false
+      }
+    ],
+    "ok": true
+  },
+  "caption": {
+    "tl_frame": 1768,
+    "psnr_outside_text": 52.38,
+    "text_region_diff": 10.8,
+    "ok": true
+  },
+  "audio": {
+    "mezz": {
+      "I": -14.0,
+      "LRA": 6.9,
+      "TP": -1.6
+    },
+    "null_vs_premix_db": null,
+    "vo_over_music_db": null,
+    "ok": true
+  },
+  "reel": {
+    "frame": 94,
+    "psnr_vs_clockwise": 46.64,
+    "psnr_vs_counterclockwise": 8.61,
+    "top_on_right_edge": true,
+    "intro_last_frame_vs_rotated_master_psnr": 37.93,
+    "ok": true
+  },
+  "ok": false
+}

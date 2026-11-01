@@ -1,0 +1,2317 @@
+{
+ "C0522_0": {
+  "desc": "two friends walk away down leafy park path, low angle, golden light",
+  "place": "park path",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk along path",
+  "direction": "away",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   5.0,
+   14.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "motion-away"
+  ],
+  "setup": "park-path-wide-trees",
+  "notes": "path empty to ~4.5s; pair enters at lens, shrinks"
+ },
+ "C0522_1": {
+  "desc": "two friends far down leafy path walk away, then turn back toward camera",
+  "place": "park path",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk along path",
+  "direction": "away",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   14.5,
+   19.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "closer",
+   "motion-away"
+  ],
+  "setup": "park-path-wide-trees",
+  "notes": "turn around ~20s, approach 22-28s"
+ },
+ "C0522_2": {
+  "desc": "two friends walk toward camera down park path, faces visible, golden light",
+  "place": "park path",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk along path",
+  "direction": "toward",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   29.0,
+   36.5
+  ],
+  "issues": [],
+  "flags": [
+   "opener",
+   "hook",
+   "people",
+   "faces",
+   "motion-toward"
+  ],
+  "setup": "park-path-wide-trees",
+  "notes": "right friend clipped at frame edge from ~37s; cut before"
+ },
+ "C0524_0": {
+  "desc": "handheld low view down park path, strangers far away, golden light",
+  "place": "park path",
+  "setting": "park",
+  "people": "distant strangers",
+  "action": "strangers walk far down path",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 1,
+  "best": [
+   2.0,
+   10.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [],
+  "setup": "park-path-handheld-far",
+  "notes": "wobbly handheld; no subject"
+ },
+ "C0525_0": {
+  "desc": "strangers with prams walk by in park, low static angle",
+  "place": "park path",
+  "setting": "park",
+  "people": "distant strangers with prams",
+  "action": "strangers stroll across park",
+  "direction": "mixed",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   5.0,
+   10.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "park-path-prams",
+  "notes": ""
+ },
+ "C0528_0": {
+  "desc": "golden autumn leaves close-up, handheld shake, soft sunlight",
+  "place": "park path",
+  "setting": "park",
+  "people": "none",
+  "action": "leaves sway in light",
+  "direction": "static",
+  "size": "detail",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   0.5,
+   5.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [],
+  "setup": "park-leaves-detail",
+  "notes": "tiny passerby at lower left at end"
+ },
+ "C0529_0": {
+  "desc": "golden leaves sway, shallow focus bokeh, backlit",
+  "place": "park path",
+  "setting": "park",
+  "people": "none",
+  "action": "leaves sway in light",
+  "direction": "static",
+  "size": "detail",
+  "tod": "golden",
+  "mood": "nostalgic",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   1.0,
+   8.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [],
+  "setup": "park-leaves-bokeh",
+  "notes": "pretty b-roll; slight wobble"
+ },
+ "C0531_0": {
+  "desc": "low angle on dirt path, friends' legs pass lens then walk away",
+  "place": "park dirt path",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk on path",
+  "direction": "away",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   15.0,
+   22.6
+  ],
+  "issues": [],
+  "flags": [
+   "hook",
+   "people",
+   "motion-away"
+  ],
+  "setup": "park-dirt-path-low",
+  "notes": "legs enter at lens ~15s; walk away after"
+ },
+ "C0531_1": {
+  "desc": "two friends walk away down leafy dirt path, low angle, golden light",
+  "place": "park dirt path",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk on path",
+  "direction": "away",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   22.8,
+   34.0
+  ],
+  "issues": [],
+  "flags": [
+   "closer",
+   "people",
+   "motion-away"
+  ],
+  "setup": "park-dirt-path-low",
+  "notes": ""
+ },
+ "C0531_2": {
+  "desc": "two small figures far down dirt path, drifting slowly",
+  "place": "park dirt path",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk on path",
+  "direction": "mixed",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   35.0,
+   45.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "park-dirt-path-low",
+  "notes": "subjects tiny; slow movement"
+ },
+ "C0531_3": {
+  "desc": "two friends walk toward camera on dirt path, talking, pass lens",
+  "place": "park dirt path",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk on path",
+  "direction": "toward",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   47.0,
+   54.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces",
+   "motion-toward"
+  ],
+  "setup": "park-dirt-path-low",
+  "notes": "legs pass lens ~55s; cut before"
+ },
+ "C0532_0": {
+  "desc": "one friend sits on log, other walks up and sits on ground, park chat",
+  "place": "park, log sculpture",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and talk on logs, one hops down at end",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "warm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   8.0,
+   14.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-log-wide",
+  "notes": "B arrives ~3s, sits ~8s"
+ },
+ "C0532_1": {
+  "desc": "two friends talk, one on log one on ground, golden park light",
+  "place": "park, log sculpture",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and talk on logs, one hops down at end",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "warm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   15.0,
+   28.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-log-wide",
+  "notes": "static; near duplicate of C0532_2/3"
+ },
+ "C0532_2": {
+  "desc": "two friends talk, one on log one on ground, golden park light",
+  "place": "park, log sculpture",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and talk on logs, one hops down at end",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "warm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   29.5,
+   43.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-log-wide",
+  "notes": "static; walkers tiny far right ~38s"
+ },
+ "C0532_3": {
+  "desc": "two friends talk, one on log one on ground, golden park light",
+  "place": "park, log sculpture",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and talk on logs, one hops down at end",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "warm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   44.5,
+   57.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-log-wide",
+  "notes": "static; B smiling mid-chat"
+ },
+ "C0534_0": {
+  "desc": "fallen autumn leaves sharp in foreground, tree and park blurred behind",
+  "place": "park, under big tree",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and rest against tree",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   7.5,
+   20.5
+  ],
+  "issues": [],
+  "flags": [],
+  "setup": "park-tree-low-leaves",
+  "notes": "no friends yet; stranger blurry far ~10s"
+ },
+ "C0534_1": {
+  "desc": "friends walk in and settle at tree, blurred behind sharp leaves",
+  "place": "park, under big tree",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and rest against tree",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   28.0,
+   35.5
+  ],
+  "issues": [
+   "soft-focus"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "park-tree-low-leaves",
+  "notes": "subjects out of focus; one sits, one crouches"
+ },
+ "C0534_2": {
+  "desc": "two friends sit against tree, blurred behind sharp leaves",
+  "place": "park, under big tree",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and rest against tree",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   38.5,
+   46.5
+  ],
+  "issues": [
+   "soft-focus"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "park-tree-low-leaves",
+  "notes": "focus on leaves; passerby legs ~47s"
+ },
+ "C0534_3": {
+  "desc": "focus lands on friend seated at tree; second friend walks in and crouches",
+  "place": "park, under big tree",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and rest against tree",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   56.0,
+   65.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-tree-low-leaves",
+  "notes": "sharp from ~56s; B enters ~59s, crouches ~62s"
+ },
+ "C0534_4": {
+  "desc": "friend rests against big tree in autumn light, low angle, second joins",
+  "place": "park, under big tree",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and rest against tree",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   66.0,
+   72.8
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-tree-low-leaves",
+  "notes": "B walks behind tree ~74s, sits ~77s; both seated from 77s"
+ },
+ "C0534_5": {
+  "desc": "two friends sit by tree; one jumps up and they leave, empty tree",
+  "place": "park, under big tree",
+  "setting": "park",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "sit and rest against tree",
+  "direction": "mixed",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   80.5,
+   85.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces",
+   "closer"
+  ],
+  "setup": "park-tree-low-leaves",
+  "notes": "A stands ~88s; tree empty 90-93s; legs pass lens ~94s"
+ },
+ "C0536_0": {
+  "desc": "man arrives, sits on park bench, golden autumn trees, passersby behind",
+  "place": "park bench",
+  "setting": "park",
+  "people": "1 friend (A: dark coat)",
+  "action": "sits on bench, leg up, people and dogs pass behind",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   16.0,
+   24.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "park-bench-profile",
+  "notes": "stands at bench ~10s, sits ~14s; cyclists behind"
+ },
+ "C0536_1": {
+  "desc": "man sits on park bench looking at phone, autumn trees behind",
+  "place": "park bench",
+  "setting": "park",
+  "people": "1 friend (A: dark coat)",
+  "action": "sits on bench, leg up, people and dogs pass behind",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   25.5,
+   38.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-bench-profile",
+  "notes": "static; near duplicate of C0536_2"
+ },
+ "C0536_2": {
+  "desc": "man sits on park bench with phone, strangers pass behind",
+  "place": "park bench",
+  "setting": "park",
+  "people": "1 friend (A: dark coat)",
+  "action": "sits on bench, leg up, people and dogs pass behind",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   40.0,
+   53.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-bench-profile",
+  "notes": "static; near duplicate of C0536_1"
+ },
+ "C0536_3": {
+  "desc": "man lounges on bench in profile, leg up; cyclists ride past behind",
+  "place": "park bench",
+  "setting": "park",
+  "people": "1 friend (A: dark coat)",
+  "action": "sits on bench, leg up, people and dogs pass behind",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   54.5,
+   66.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-bench-profile",
+  "notes": "clean profile; cyclists cross 57-63s"
+ },
+ "C0536_4": {
+  "desc": "man in profile on bench; couple and dog walkers pass behind",
+  "place": "park bench",
+  "setting": "park",
+  "people": "1 friend (A: dark coat)",
+  "action": "sits on bench, leg up, people and dogs pass behind",
+  "direction": "static",
+  "size": "medium",
+  "tod": "golden",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   69.0,
+   78.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "park-bench-profile",
+  "notes": "dogs block bench from ~79s; lowers head ~82s"
+ },
+ "C0537_0": {
+  "desc": "dark trees with sun flare, silhouettes leave frame, handheld",
+  "place": "park path",
+  "setting": "park",
+  "people": "silhouettes",
+  "action": "sun through dark trees, flare",
+  "direction": "left",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   2.0,
+   10.5
+  ],
+  "issues": [
+   "looks-shaky",
+   "too-dark"
+  ],
+  "flags": [],
+  "setup": "park-trees-sunflare",
+  "notes": "two silhouettes at left leave by ~1.5s; best after"
+ },
+ "C0537_1": {
+  "desc": "sun through dark tree silhouettes, lens flare, figures pass at left",
+  "place": "park path",
+  "setting": "park",
+  "people": "silhouettes",
+  "action": "sun through dark trees, flare",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   11.0,
+   16.5
+  ],
+  "issues": [
+   "looks-shaky",
+   "too-dark"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "park-trees-sunflare",
+  "notes": "figures enter at left ~17s"
+ },
+ "C0538_0": {
+  "desc": "squirrel forages on grass behind railings, low handheld",
+  "place": "park path",
+  "setting": "park",
+  "people": "none",
+  "action": "squirrel forages by railings",
+  "direction": "right",
+  "size": "medium",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   1.5,
+   7.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "motion-right"
+  ],
+  "setup": "park-squirrel",
+  "notes": "squirrel exits right late; cute b-roll"
+ },
+ "C0540_0": {
+  "desc": "Albert Memorial spire golden against sky from below, trees right",
+  "place": "Albert Memorial",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static look up at monument",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   18.8,
+   23.5
+  ],
+  "issues": [
+   "passerby-blocks"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "albert-memorial-0",
+  "notes": "strangers enter bottom ~24s, block lens from ~26s"
+ },
+ "C0540_1": {
+  "desc": "Albert Memorial spire glowing in low sun, trees right",
+  "place": "Albert Memorial",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static look up at monument",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   30.0,
+   37.5
+  ],
+  "issues": [
+   "passerby-blocks"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "albert-memorial-0",
+  "notes": "passerby blocks lens at 28-29s; clean from ~30s"
+ },
+ "C0541_0": {
+  "desc": "base of Albert Memorial, statues and autumn leaves, low angle",
+  "place": "Albert Memorial",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static look up at monument",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   10.8,
+   13.0
+  ],
+  "issues": [],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "albert-memorial-1",
+  "notes": "very short usable clip (2.3s)"
+ },
+ "C0542_0": {
+  "desc": "Albert Memorial gilded spire against deep blue sky, slight drift",
+  "place": "Albert Memorial",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static look up at monument",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   0.5,
+   6.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "albert-memorial-2",
+  "notes": "slow drift; near duplicate of C0543"
+ },
+ "C0543_0": {
+  "desc": "Albert Memorial gilded spire against deep blue sky, steady",
+  "place": "Albert Memorial",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static look up at monument",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   3.0,
+   5.5
+  ],
+  "issues": [],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "albert-memorial-3",
+  "notes": "short; near duplicate of C0542_0"
+ },
+ "C0544_0": {
+  "desc": "Royal Albert Hall dome and brick facade in golden light, tree right",
+  "place": "Royal Albert Hall",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static view of hall",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   5.5,
+   13.5
+  ],
+  "issues": [],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "rah-C0544",
+  "notes": "static; tiny red figure at door"
+ },
+ "C0544_1": {
+  "desc": "Royal Albert Hall dome in warm low sun, tree right",
+  "place": "Royal Albert Hall",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static view of hall",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   15.0,
+   22.5
+  ],
+  "issues": [],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "rah-C0544",
+  "notes": "near duplicate of C0544_0; warmer"
+ },
+ "C0545_0": {
+  "desc": "Royal Albert Hall entrance with cars and passersby, handheld",
+  "place": "Royal Albert Hall",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static view of hall",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   1.0,
+   7.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "rah-C0545",
+  "notes": ""
+ },
+ "C0546_0": {
+  "desc": "curved Royal Albert Hall wall in warm light, handheld",
+  "place": "Royal Albert Hall",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static view of hall",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   0.5,
+   4.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "rah-C0546",
+  "notes": ""
+ },
+ "C0547_0": {
+  "desc": "Royal Albert Hall side with red banners and crowd at railings",
+  "place": "Royal Albert Hall",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static view of hall",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 1,
+  "best": [
+   11.0,
+   11.5
+  ],
+  "issues": [],
+  "flags": [
+   "landmark",
+   "people"
+  ],
+  "setup": "rah-C0547",
+  "notes": "half-second clip only"
+ },
+ "C0549_0": {
+  "desc": "dark brick building edge, dome tower in sky, passerby leaves frame",
+  "place": "brick buildings near Albert Hall",
+  "setting": "campus",
+  "people": "silhouette passerby",
+  "action": "passerby leaves frame",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   6.6,
+   8.0
+  ],
+  "issues": [
+   "too-dark"
+  ],
+  "flags": [],
+  "setup": "dome-between-buildings",
+  "notes": "silhouette leaves ~6s; usable from 6.6"
+ },
+ "C0550_0": {
+  "desc": "handheld plaza near Albert Hall with pedestrians crossing, brick building behind",
+  "place": "plaza near Royal Albert Hall",
+  "setting": "street",
+  "people": "strangers",
+  "action": "crowd crosses plaza",
+  "direction": "mixed",
+  "size": "wide",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 1,
+  "best": [
+   1.0,
+   6.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "plaza-handheld",
+  "notes": "busy, no subject"
+ },
+ "C0551_0": {
+  "desc": "handheld look up at red-brick tower and old lamp, warm light",
+  "place": "red-brick building",
+  "setting": "campus",
+  "people": "none",
+  "action": "look up at brick tower and lamp",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   1.0,
+   8.0
+  ],
+  "issues": [
+   "looks-shaky",
+   "too-dark"
+  ],
+  "flags": [],
+  "setup": "brick-tower-lamp",
+  "notes": ""
+ },
+ "C0552_0": {
+  "desc": "old lamp post before red-brick building, trees, steady",
+  "place": "red-brick building",
+  "setting": "campus",
+  "people": "none",
+  "action": "static, lamp post foreground",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   9.0,
+   14.5
+  ],
+  "issues": [],
+  "flags": [],
+  "setup": "brick-lamp",
+  "notes": "static; lamp centre"
+ },
+ "C0553_0": {
+  "desc": "red-brick buildings with turrets at golden hour, walkway with strangers",
+  "place": "red-brick building",
+  "setting": "campus",
+  "people": "few distant strangers",
+  "action": "static wide of brick buildings and walkway",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   4.5,
+   16.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "brick-courtyard-wide",
+  "notes": "few walkers enter left at start"
+ },
+ "C0554_0": {
+  "desc": "red-brick buildings with turrets, black lamp post, golden hour wide",
+  "place": "red-brick building",
+  "setting": "campus",
+  "people": "few distant strangers",
+  "action": "static wide with lamp post, tilts to balustrade at end",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   4.0,
+   17.5
+  ],
+  "issues": [],
+  "flags": [],
+  "setup": "brick-courtyard-lamp",
+  "notes": "static; walkers tiny"
+ },
+ "C0554_1": {
+  "desc": "red-brick buildings, lamp post, golden hour wide",
+  "place": "red-brick building",
+  "setting": "campus",
+  "people": "few distant strangers",
+  "action": "static wide with lamp post, tilts to balustrade at end",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   19.0,
+   32.5
+  ],
+  "issues": [],
+  "flags": [],
+  "setup": "brick-courtyard-lamp",
+  "notes": "near duplicate of C0554_0; passerby bottom left early"
+ },
+ "C0555_0": {
+  "desc": "Royal Albert Hall dome glowing gold at sunset with statue, blue sky",
+  "place": "Royal Albert Hall",
+  "setting": "landmark",
+  "people": "distant strangers",
+  "action": "static wide of hall from steps",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   4.5,
+   16.5
+  ],
+  "issues": [],
+  "flags": [
+   "opener",
+   "landmark"
+  ],
+  "setup": "rah-steps-golden",
+  "notes": "person walks up steps at left early; tripod steady"
+ },
+ "C0556_0": {
+  "desc": "handheld look up between brick buildings, Albert Hall dome far",
+  "place": "campus street",
+  "setting": "campus",
+  "people": "none",
+  "action": "handheld look up between brick buildings",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 1,
+  "best": [
+   1.0,
+   12.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [],
+  "setup": "street-lookup",
+  "notes": "drifting framing"
+ },
+ "C0559_0": {
+  "desc": "low street view with parked red car, then tilts up at building",
+  "place": "campus street",
+  "setting": "street",
+  "people": "none",
+  "action": "handheld street view then tilt up building",
+  "direction": "mixed",
+  "size": "wide",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 1,
+  "best": [
+   0.0,
+   3.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [],
+  "setup": "street-handheld",
+  "notes": "swings up quickly after ~4s"
+ },
+ "C0560_0": {
+  "desc": "handheld low angle up at ornate stone facade with statue, blue sky",
+  "place": "stone college building",
+  "setting": "campus",
+  "people": "none",
+  "action": "handheld low angle up at ornate facade",
+  "direction": "static",
+  "size": "wide",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   1.0,
+   10.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "facade-lowangle",
+  "notes": "slight swaying"
+ },
+ "C0562_0": {
+  "desc": "two friends walk up college entrance steps toward glass doors, low angle",
+  "place": "college entrance steps",
+  "setting": "campus",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk up steps to door, then back down",
+  "direction": "away",
+  "size": "wide",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   12.5,
+   15.9
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "motion-away"
+  ],
+  "setup": "entrance-steps-low",
+  "notes": "steps empty until ~12s; they reach door at ~16s"
+ },
+ "C0562_1": {
+  "desc": "two friends walk down entrance steps toward camera, college doors behind",
+  "place": "college entrance steps",
+  "setting": "campus",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk up steps to door, then back down",
+  "direction": "toward",
+  "size": "wide",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   20.5,
+   26.5
+  ],
+  "issues": [],
+  "flags": [
+   "opener",
+   "hook",
+   "people",
+   "faces",
+   "motion-toward"
+  ],
+  "setup": "entrance-steps-low",
+  "notes": "descend 21-27s, A fills left at ~25s; B at right edge ~27s"
+ },
+ "C0563_0": {
+  "desc": "copper-domed tower in golden light against blue sky, modern glass edge",
+  "place": "domed tower",
+  "setting": "campus",
+  "people": "none",
+  "action": "static look up at copper dome",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   21.0,
+   32.0
+  ],
+  "issues": [],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "dome-tower-blue-sky",
+  "notes": "steady; strong colour contrast"
+ },
+ "C0565_0": {
+  "desc": "Abdus Salam Library sign with spiky plant, handheld",
+  "place": "Abdus Salam Library",
+  "setting": "library",
+  "people": "none",
+  "action": "static on library sign, plant sways",
+  "direction": "static",
+  "size": "medium",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   0.5,
+   9.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "library-sign",
+  "notes": "identifier shot; slight drift"
+ },
+ "C0565_1": {
+  "desc": "Abdus Salam Library sign with spiky plant, handheld",
+  "place": "Abdus Salam Library",
+  "setting": "library",
+  "people": "none",
+  "action": "static on library sign, plant sways",
+  "direction": "static",
+  "size": "medium",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   10.5,
+   19.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "library-sign",
+  "notes": "near duplicate of C0565_0; framing slips ~20s"
+ },
+ "C0566_0": {
+  "desc": "student sits on bench behind palm plant, handheld",
+  "place": "campus plaza",
+  "setting": "campus",
+  "people": "student on bench, passersby",
+  "action": "student on bench with palm, passersby cross",
+  "direction": "static",
+  "size": "medium",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   0.5,
+   12.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "plaza-palm-bench",
+  "notes": "static; no passersby"
+ },
+ "C0566_1": {
+  "desc": "student on bench behind palm; two passersby cross, then clear",
+  "place": "campus plaza",
+  "setting": "campus",
+  "people": "student on bench, passersby",
+  "action": "student on bench with palm, passersby cross",
+  "direction": "static",
+  "size": "medium",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   20.5,
+   26.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "plaza-palm-bench",
+  "notes": "passersby cross 14-19s, clear after"
+ },
+ "C0568_0": {
+  "desc": "two friends' legs pass lens, then walk away across plaza at dusk",
+  "place": "campus plaza",
+  "setting": "campus",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk through plaza",
+  "direction": "away",
+  "size": "wide",
+  "tod": "blue",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   4.5,
+   14.5
+  ],
+  "issues": [],
+  "flags": [
+   "hook",
+   "people",
+   "motion-away",
+   "closer"
+  ],
+  "setup": "plaza-dusk-low",
+  "notes": "legs pass lens 3-6s; walk away calmly"
+ },
+ "C0568_1": {
+  "desc": "two friends walk away across plaza at dusk, then turn back",
+  "place": "campus plaza",
+  "setting": "campus",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk through plaza",
+  "direction": "away",
+  "size": "wide",
+  "tod": "blue",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   15.5,
+   21.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "closer",
+   "motion-away"
+  ],
+  "setup": "plaza-dusk-low",
+  "notes": "turn ~22s; faces readable ~26s"
+ },
+ "C0568_2": {
+  "desc": "two friends walk toward camera across plaza at dusk, faces visible",
+  "place": "campus plaza",
+  "setting": "campus",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "walk through plaza",
+  "direction": "toward",
+  "size": "wide",
+  "tod": "blue",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   29.8,
+   38.0
+  ],
+  "issues": [],
+  "flags": [
+   "hook",
+   "people",
+   "faces",
+   "motion-toward"
+  ],
+  "setup": "plaza-dusk-low",
+  "notes": "legs pass lens ~40s; stranger enters ~40s"
+ },
+ "C0569_0": {
+  "desc": "Queen's Tower glowing orange against blue sky, low angle, tree right",
+  "place": "Queen's Tower",
+  "setting": "landmark",
+  "people": "none",
+  "action": "static low angle up at tower",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "nostalgic",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   0.5,
+   7.5
+  ],
+  "issues": [],
+  "flags": [
+   "opener",
+   "landmark"
+  ],
+  "setup": "queens-tower",
+  "notes": "steady; Imperial landmark"
+ },
+ "C0572_0": {
+  "desc": "Huxley Building sign, blue panel, handheld",
+  "place": "Huxley Building",
+  "setting": "campus",
+  "people": "none",
+  "action": "handheld on Huxley Building sign",
+  "direction": "static",
+  "size": "medium",
+  "tod": "day",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   0.3,
+   2.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "huxley-sign",
+  "notes": "sign identifies Imperial building; short"
+ },
+ "C0573_0": {
+  "desc": "empty dark lecture theatre seen from front of aisle",
+  "place": "lecture theatre",
+  "setting": "lecture",
+  "people": "1 friend (silhouette)",
+  "action": "figure walks down aisle to camera",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   0.5,
+   9.0
+  ],
+  "issues": [
+   "too-dark"
+  ],
+  "flags": [],
+  "setup": "lecture-aisle-low",
+  "notes": "person enters at lens ~10s"
+ },
+ "C0573_1": {
+  "desc": "silhouette walks away up lecture theatre aisle, low angle",
+  "place": "lecture theatre",
+  "setting": "lecture",
+  "people": "1 friend (silhouette)",
+  "action": "figure walks down aisle to camera",
+  "direction": "away",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   10.8,
+   20.0
+  ],
+  "issues": [
+   "too-dark"
+  ],
+  "flags": [
+   "people",
+   "motion-away"
+  ],
+  "setup": "lecture-aisle-low",
+  "notes": "leaves from lens at ~11s, far figure by 14s"
+ },
+ "C0573_2": {
+  "desc": "silhouette walks back down lecture theatre aisle toward camera",
+  "place": "lecture theatre",
+  "setting": "lecture",
+  "people": "1 friend (silhouette)",
+  "action": "figure walks down aisle to camera",
+  "direction": "toward",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   21.5,
+   28.5
+  ],
+  "issues": [
+   "too-dark"
+  ],
+  "flags": [
+   "people",
+   "motion-toward"
+  ],
+  "setup": "lecture-aisle-low",
+  "notes": "passes lens ~29s; cut before"
+ },
+ "C0575_0": {
+  "desc": "blue Huxley 311 cube on lecture desk, lecture hall behind, low angle",
+  "place": "Huxley 311 lecture theatre",
+  "setting": "lecture",
+  "people": "tiny figures far",
+  "action": "static on Huxley 311 cube on desk",
+  "direction": "static",
+  "size": "detail",
+  "tod": "indoor",
+  "mood": "calm",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   0.5,
+   9.0
+  ],
+  "issues": [],
+  "flags": [
+   "landmark"
+  ],
+  "setup": "lecture-huxley311",
+  "notes": "tiny figures far in hall"
+ },
+ "C0577_0": {
+  "desc": "man with backpack walks into lounge, sunset window light",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   7.0,
+   15.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "enters left ~4s, puts bag down ~7s, then stands with phone"
+ },
+ "C0577_1": {
+  "desc": "man stands far in sunset-lit study lounge looking at phone",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   16.5,
+   29.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "static; near duplicate of _0 end"
+ },
+ "C0577_2": {
+  "desc": "man in lounge walks toward tables and sits far right",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   31.0,
+   43.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "moves right 35-41s, sits ~41s"
+ },
+ "C0577_3": {
+  "desc": "man walks to a far table and sits, sunset light",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   45.0,
+   58.0
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "small in frame; settles ~50s"
+ },
+ "C0577_4": {
+  "desc": "man moves chairs and tables in lounge, far",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   59.0,
+   63.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "sits far left; starts moving around ~64s"
+ },
+ "C0577_5": {
+  "desc": "man crouches, sits, then walks to tables, far",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   73.5,
+   79.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "moves around table from ~81s"
+ },
+ "C0577_6": {
+  "desc": "man sits on a table, then settles in chair far right, facing camera",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   95.0,
+   101.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "sits on table ~87-93s; seated from ~95s"
+ },
+ "C0577_7": {
+  "desc": "man sits relaxed far right in lounge, golden window light",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   102.0,
+   115.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces",
+   "closer"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "no movement all segment; cleanest hold"
+ },
+ "C0577_8": {
+  "desc": "man stands, walks toward camera and sits close in lounge",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   119.5,
+   127.5
+  ],
+  "issues": [
+   "reaching-to-camera"
+  ],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "leans forward ~129s, avoid end"
+ },
+ "C0577_9": {
+  "desc": "man seated close to camera in lounge, looks to lens, window light",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   137.5,
+   143.5
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "leans/adjusts at 130-133s, avoid start"
+ },
+ "C0577_10": {
+  "desc": "man seated close in sunset lounge, steady portrait, looks to camera",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   144.5,
+   152.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "faces",
+   "closer"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "shifts sleeve ~153s; otherwise still"
+ },
+ "C0577_11": {
+  "desc": "man seated close, leans to table, then stands near camera",
+  "place": "study lounge, sunset light",
+  "setting": "study",
+  "people": "1 friend (dark clothes, A or B unclear)",
+  "action": "man sits, shifts and leans in lounge",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   165.8,
+   170.8
+  ],
+  "issues": [
+   "reaching-to-camera"
+  ],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "lounge-sunset-wide",
+  "notes": "stands and moves toward lens ~172s: reaching-to-camera"
+ },
+ "C0579_0": {
+  "desc": "rooftop sunset over London skyline, soft golden glow, slight wobble",
+  "place": "rooftop at sunset",
+  "setting": "other",
+  "people": "none",
+  "action": "static skyline at sunset",
+  "direction": "static",
+  "size": "wide",
+  "tod": "golden",
+  "mood": "nostalgic",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   0.0,
+   4.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "closer"
+  ],
+  "setup": "rooftop-sunset",
+  "notes": "calm end-of-day mood"
+ },
+ "C0582_0": {
+  "desc": "long study corridor with sofas, one student far at desk",
+  "place": "study corridor",
+  "setting": "study",
+  "people": "1 student far",
+  "action": "long corridor, student at far desk",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   7.0,
+   15.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "corridor-sofas",
+  "notes": "person tiny at far end"
+ },
+ "C0582_1": {
+  "desc": "long study corridor with sofas, student at far desk then gone",
+  "place": "study corridor",
+  "setting": "study",
+  "people": "1 student far",
+  "action": "long corridor, student at far desk",
+  "direction": "static",
+  "size": "wide",
+  "tod": "indoor",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   17.5,
+   23.0
+  ],
+  "issues": [],
+  "flags": [
+   "people",
+   "closer"
+  ],
+  "setup": "corridor-sofas",
+  "notes": "empty corridor from ~23s"
+ },
+ "C0583_0": {
+  "desc": "pen on notebook, hand picks it up and starts writing, green bottle",
+  "place": "study desk",
+  "setting": "study",
+  "people": "hand only",
+  "action": "hand writes in notebook",
+  "direction": "static",
+  "size": "close",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   6.5,
+   12.0
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "desk-notebook-hand",
+  "notes": "hand enters ~5s, picks pen; writes from ~7s"
+ },
+ "C0583_1": {
+  "desc": "hand writes maths notes on notebook, green bottle behind",
+  "place": "study desk",
+  "setting": "study",
+  "people": "hand only",
+  "action": "hand writes in notebook",
+  "direction": "static",
+  "size": "close",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   13.0,
+   22.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "desk-notebook-hand",
+  "notes": "close detail; steady"
+ },
+ "C0583_2": {
+  "desc": "hand writes maths notes on notebook, green bottle behind",
+  "place": "study desk",
+  "setting": "study",
+  "people": "hand only",
+  "action": "hand writes in notebook",
+  "direction": "static",
+  "size": "close",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   24.0,
+   33.5
+  ],
+  "issues": [],
+  "flags": [
+   "people"
+  ],
+  "setup": "desk-notebook-hand",
+  "notes": "near duplicate of C0583_1"
+ },
+ "C0587_0": {
+  "desc": "hand starts writing equation on chalkboard, handheld close",
+  "place": "lecture room board",
+  "setting": "lecture",
+  "people": "hand only",
+  "action": "hand writes equation on blackboard",
+  "direction": "static",
+  "size": "close",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   0.3,
+   7.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "blackboard-equation",
+  "notes": "equation starts at 'L(' and grows"
+ },
+ "C0587_1": {
+  "desc": "hand finishes equation on chalkboard and underlines it",
+  "place": "lecture room board",
+  "setting": "lecture",
+  "people": "hand only",
+  "action": "hand writes equation on blackboard",
+  "direction": "static",
+  "size": "close",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   8.0,
+   15.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "blackboard-equation",
+  "notes": "hand dips out ~12s; underline appears ~13.8s"
+ },
+ "C0588_0": {
+  "desc": "hand wipes chalk equation off board, handheld",
+  "place": "lecture room board",
+  "setting": "lecture",
+  "people": "hand only",
+  "action": "hand wipes equation off blackboard",
+  "direction": "static",
+  "size": "close",
+  "tod": "indoor",
+  "mood": "reflective",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   3.5,
+   9.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "people"
+  ],
+  "setup": "blackboard-equation",
+  "notes": "eraser enters ~5s; board clear by 9s"
+ },
+ "C0590_0": {
+  "desc": "two friends stand in blue lift, B films on phone, A looks down",
+  "place": "lift interior",
+  "setting": "indoor",
+  "people": "2 friends (A: long dark coat; B: dark jacket)",
+  "action": "stand in lift, B holds phone",
+  "direction": "static",
+  "size": "medium",
+  "tod": "indoor",
+  "mood": "playful",
+  "milestone": null,
+  "hero": 4,
+  "best": [
+   0.5,
+   6.5
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "people",
+   "faces"
+  ],
+  "setup": "lift-two-friends",
+  "notes": "both visible throughout; slight handheld sway"
+ },
+ "C0595_0": {
+  "desc": "low cobbled lane at dusk, warm street lamps, focus pulls to bokeh",
+  "place": "cobbled street at dusk",
+  "setting": "street",
+  "people": "none",
+  "action": "static low cobbles with focus pulls",
+  "direction": "static",
+  "size": "wide",
+  "tod": "blue",
+  "mood": "nostalgic",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   0.8,
+   7.5
+  ],
+  "issues": [],
+  "flags": [
+   "closer"
+  ],
+  "setup": "cobbled-street-low",
+  "notes": "sharp 0-7s; rack to bokeh ~8s, back by ~11s"
+ },
+ "C0595_1": {
+  "desc": "cobbled dusk lane, bokeh lamps resolve to sharp lane",
+  "place": "cobbled street at dusk",
+  "setting": "street",
+  "people": "none",
+  "action": "static low cobbles with focus pulls",
+  "direction": "static",
+  "size": "wide",
+  "tod": "blue",
+  "mood": "nostalgic",
+  "milestone": null,
+  "hero": 3,
+  "best": [
+   21.5,
+   26.5
+  ],
+  "issues": [
+   "soft-focus"
+  ],
+  "flags": [
+   "closer"
+  ],
+  "setup": "cobbled-street-low",
+  "notes": "soft 14-21s; sharp 22-26s; softens ~27s"
+ },
+ "C0597_0": {
+  "desc": "fallen leaves on dusk pavement by brick wall, blue sky behind",
+  "place": "path by brick wall",
+  "setting": "street",
+  "people": "none",
+  "action": "static on fallen leaves at dusk",
+  "direction": "static",
+  "size": "detail",
+  "tod": "blue",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   0.0,
+   1.9
+  ],
+  "issues": [],
+  "flags": [],
+  "setup": "wall-leaves-dusk",
+  "notes": "under 2s"
+ },
+ "C0599_0": {
+  "desc": "street lamp bokeh and railings at night, handheld",
+  "place": "railings and street lamp",
+  "setting": "night-city",
+  "people": "none",
+  "action": "handheld bokeh lamp and railings",
+  "direction": "static",
+  "size": "detail",
+  "tod": "night",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   0.5,
+   6.0
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [],
+  "setup": "railing-lamp-bokeh",
+  "notes": ""
+ },
+ "C0601_0": {
+  "desc": "dark park path at night, distant lamps, silhouette stands far",
+  "place": "park path at night",
+  "setting": "park",
+  "people": "tiny silhouette far",
+  "action": "static dark path with distant lamps",
+  "direction": "static",
+  "size": "wide",
+  "tod": "night",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   5.0,
+   14.5
+  ],
+  "issues": [
+   "too-dark"
+  ],
+  "flags": [
+   "closer"
+  ],
+  "setup": "night-path-lamps",
+  "notes": "tiny silhouette at far end from ~6s"
+ },
+ "C0601_1": {
+  "desc": "dark night path with lamps, faint figure far",
+  "place": "park path at night",
+  "setting": "park",
+  "people": "tiny silhouette far",
+  "action": "static dark path with distant lamps",
+  "direction": "static",
+  "size": "wide",
+  "tod": "night",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   16.0,
+   29.0
+  ],
+  "issues": [
+   "too-dark"
+  ],
+  "flags": [
+   "closer"
+  ],
+  "setup": "night-path-lamps",
+  "notes": "near duplicate of C0601_0"
+ },
+ "C0601_2": {
+  "desc": "dark night path with lamps, silhouette stands far",
+  "place": "park path at night",
+  "setting": "park",
+  "people": "tiny silhouette far",
+  "action": "static dark path with distant lamps",
+  "direction": "static",
+  "size": "wide",
+  "tod": "night",
+  "mood": "lonely",
+  "milestone": null,
+  "hero": 2,
+  "best": [
+   30.0,
+   43.0
+  ],
+  "issues": [
+   "too-dark"
+  ],
+  "flags": [
+   "closer"
+  ],
+  "setup": "night-path-lamps",
+  "notes": "near duplicate of C0601_0"
+ },
+ "C0602_0": {
+  "desc": "train rushes past tube platform, then platform and tracks settle at night",
+  "place": "tube platform",
+  "setting": "night-city",
+  "people": "commuters",
+  "action": "train passes, platform settles",
+  "direction": "mixed",
+  "size": "wide",
+  "tod": "night",
+  "mood": "nostalgic",
+  "milestone": "leaving at end of the evening (tube home)",
+  "hero": 3,
+  "best": [
+   2.6,
+   4.9
+  ],
+  "issues": [
+   "looks-shaky"
+  ],
+  "flags": [
+   "closer",
+   "people"
+  ],
+  "setup": "tube-platform",
+  "notes": "train passes 0-2.5s; handheld"
+ }
+}

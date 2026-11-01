@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=3840, height=2160" />
+    <title>Imperial Reel: VO caption</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cap"; src: url("fonts/Inter.ttf"); font-weight: 100 900; }
+      html, body { margin: 0; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Cap", sans-serif; }
+      .clip { position: absolute; inset: 0; }
+      /* Safe band after the Reel rotation: x 14%..75% of 3840 (538..2880 px), centre 1709 px; out of the top 12%. */
+      .line { position: absolute; left: 1709px; top: 1880px; white-space: nowrap;
+              font-size: 84px; font-weight: 450; letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.95);
+              text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72), 0 0 4px rgba(0, 0, 0, 0.5); opacity: 0; }
+      #yeah { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="3840" data-height="2160" data-duration="4.629625" data-fps="24000/1001">
+      <section id="caption" class="clip" data-start="0" data-duration="4.629625">
+        <div id="c1" class="line">I guess they were right,</div>
+        <div id="c2" class="line">it does end on a random Tuesday,<span id="yeah"> yeah.</span></div>
+      </section>
+    </div>
+    <script>
+      // Word times (s from the overlay start, frame 1693): "I" 0.068, "right" ends 0.889, "It" 1.610, "Yeah" 3.453.
+      gsap.set(".line", { xPercent: -50, yPercent: -50 });
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#c1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 0.0);
+      tl.to("#c1", { opacity: 0, duration: 0.22, ease: "power1.in" }, 1.36);
+      tl.fromTo("#c2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 1.56);
+      tl.fromTo("#yeah", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power1.out" }, 3.40);
+      tl.set({}, {}, 4.629625);
+      document.fonts.load('84px "Cap"').then(function () { window.__timelines["main"] = tl; });
+    </script>
+  </body>
+</html>

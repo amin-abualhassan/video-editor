@@ -1,0 +1,43 @@
+{
+  "timeline": "Imperial Reel — master 4K v5",
+  "version": 5,
+  "log": [],
+  "start_frame": 86400,
+  "timeline_settings": {
+    "timelineFrameRate": 23.976,
+    "timelineResolutionWidth": "3840",
+    "timelineResolutionHeight": "2160"
+  },
+  "a1_subtype_initial": "stereo",
+  "a2_subtype_initial": "stereo",
+  "checks": [
+    {
+      "track": "v1",
+      "want": 52,
+      "got": 52,
+      "ok": true
+    },
+    {
+      "track": "v2",
+      "want": 1,
+      "got": 1,
+      "ok": true
+    },
+    {
+      "track": "a1",
+      "want": 1,
+      "got": 1,
+      "ok": true
+    },
+    {
+      "track": "a2",
+      "want": 1,
+      "got": 1,
+      "ok": true
+    }
+  ],
+  "mismatches": [],
+  "duration_frames": 1848,
+  "markers": 7,
+  "saved": true
+}

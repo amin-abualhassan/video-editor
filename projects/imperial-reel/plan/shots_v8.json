@@ -1,0 +1,487 @@
+{
+ "timeline": "Imperial Reel — master 4K v5",
+ "duration_frames": 1848,
+ "picture_end": 1804,
+ "exports_dir": "E:/Imperial_Reel/exports",
+ "mezzanine_stem": "imperial-reel_master_4k",
+ "chapters": [
+  {
+   "name": "Arrival",
+   "start": 0,
+   "note": "Queen's Tower, the park paths"
+  },
+  {
+   "name": "The people",
+   "start": 281,
+   "note": "the log, the tree, the bench"
+  },
+  {
+   "name": "The place",
+   "start": 562,
+   "note": "Albert Memorial, Albert Hall, red brick, the library, the steps, the dome"
+  },
+  {
+   "name": "The work",
+   "start": 912,
+   "note": "lecture theatre, Huxley 311, the chalkboard, notes, the lounge, the corridor"
+  },
+  {
+   "name": "Looking back",
+   "start": 1123,
+   "note": "the lounge at sunset, the empty corridor, the places and the two of us again, dusk"
+  },
+  {
+   "name": "Leaving",
+   "start": 1614,
+   "note": "walking away on the final chord; VO"
+  }
+ ],
+ "shots": [
+  {
+   "clip": "C0569",
+   "src_s": 1.0,
+   "rec_in": 0,
+   "rec_out": 70,
+   "chapter": 1,
+   "why": "opener: Queen's Tower; the Reel intro lands on the bar-17 downbeat"
+  },
+  {
+   "clip": "C0522",
+   "src_s": 32.6,
+   "rec_in": 70,
+   "rec_out": 105,
+   "chapter": 1,
+   "why": "the two of us walk toward camera on the leafy path"
+  },
+  {
+   "clip": "C0525",
+   "src_s": 5.5,
+   "rec_in": 105,
+   "rec_out": 126,
+   "chapter": 1,
+   "why": "park life: prams in the golden light"
+  },
+  {
+   "clip": "C0537",
+   "src_s": 7.2,
+   "rec_in": 126,
+   "rec_out": 140,
+   "chapter": 1,
+   "why": "sun flare through the trees (pickup insert)"
+  },
+  {
+   "clip": "C0531",
+   "src_s": 18.4,
+   "rec_in": 140,
+   "rec_out": 175,
+   "chapter": 1,
+   "why": "low dirt path, walking away together"
+  },
+  {
+   "clip": "C0534",
+   "src_s": 12.0,
+   "rec_in": 175,
+   "rec_out": 211,
+   "chapter": 1,
+   "why": "autumn leaves sharp in front, the park behind"
+  },
+  {
+   "clip": "C0522",
+   "src_s": 9.5,
+   "rec_in": 211,
+   "rec_out": 246,
+   "chapter": 1,
+   "why": "walking away down the leafy path"
+  },
+  {
+   "clip": "C0532",
+   "src_s": 5.5,
+   "rec_in": 246,
+   "rec_out": 281,
+   "chapter": 1,
+   "why": "one of us walks up and sits by the log"
+  },
+  {
+   "clip": "C0536",
+   "src_s": 13.6,
+   "rec_in": 281,
+   "rec_out": 316,
+   "chapter": 2,
+   "why": "bench: arriving and sitting down"
+  },
+  {
+   "clip": "C0534",
+   "src_s": 81.0,
+   "rec_in": 316,
+   "rec_out": 350,
+   "chapter": 2,
+   "why": "back to back under the big tree"
+  },
+  {
+   "clip": "C0531",
+   "src_s": 48.0,
+   "rec_in": 350,
+   "rec_out": 386,
+   "chapter": 2,
+   "why": "walking back toward camera, talking"
+  },
+  {
+   "clip": "C0532",
+   "src_s": 20.0,
+   "rec_in": 386,
+   "rec_out": 408,
+   "chapter": 2,
+   "why": "talking on the log"
+  },
+  {
+   "clip": "C0525",
+   "src_s": 8.0,
+   "rec_in": 408,
+   "rec_out": 421,
+   "chapter": 2,
+   "why": "park life (pickup insert)"
+  },
+  {
+   "clip": "C0536",
+   "src_s": 58.0,
+   "rec_in": 421,
+   "rec_out": 456,
+   "chapter": 2,
+   "why": "bench profile, cyclists crossing behind (cut on the strong pickup)"
+  },
+  {
+   "clip": "C0534",
+   "src_s": 87.6,
+   "rec_in": 456,
+   "rec_out": 491,
+   "chapter": 2,
+   "why": "getting up and leaving the tree"
+  },
+  {
+   "clip": "C0531",
+   "src_s": 38.0,
+   "rec_in": 491,
+   "rec_out": 525,
+   "chapter": 2,
+   "why": "two small figures far down the dirt path"
+  },
+  {
+   "clip": "C0532",
+   "src_s": 50.0,
+   "rec_in": 525,
+   "rec_out": 562,
+   "chapter": 2,
+   "why": "smiling mid-conversation"
+  },
+  {
+   "clip": "C0540",
+   "src_s": 31.0,
+   "rec_in": 562,
+   "rec_out": 596,
+   "chapter": 3,
+   "why": "Albert Memorial spire in low sun"
+  },
+  {
+   "clip": "C0541",
+   "src_s": 10.8,
+   "rec_in": 596,
+   "rec_out": 632,
+   "chapter": 3,
+   "why": "Albert Memorial base statues"
+  },
+  {
+   "clip": "C0543",
+   "src_s": 3.0,
+   "rec_in": 632,
+   "rec_out": 650,
+   "chapter": 3,
+   "why": "gilded spire against deep blue (1 beat)"
+  },
+  {
+   "clip": "C0544",
+   "src_s": 8.0,
+   "rec_in": 650,
+   "rec_out": 667,
+   "chapter": 3,
+   "why": "Royal Albert Hall dome and facade (1 beat)"
+  },
+  {
+   "clip": "C0552",
+   "src_s": 10.0,
+   "rec_in": 667,
+   "rec_out": 686,
+   "chapter": 3,
+   "why": "lamp post and red brick (1 beat)"
+  },
+  {
+   "clip": "C0560",
+   "src_s": 2.6,
+   "rec_in": 686,
+   "rec_out": 702,
+   "chapter": 3,
+   "why": "ornate stone facade with statue (1 beat)"
+  },
+  {
+   "clip": "C0555",
+   "src_s": 8.0,
+   "rec_in": 702,
+   "rec_out": 737,
+   "chapter": 3,
+   "why": "Royal Albert Hall dome glowing at sunset"
+  },
+  {
+   "clip": "C0554",
+   "src_s": 10.0,
+   "rec_in": 737,
+   "rec_out": 772,
+   "chapter": 3,
+   "why": "red-brick turrets and lamp, golden wide"
+  },
+  {
+   "clip": "C0565",
+   "src_s": 11.0,
+   "rec_in": 772,
+   "rec_out": 807,
+   "chapter": 3,
+   "why": "Abdus Salam Library sign"
+  },
+  {
+   "clip": "C0562",
+   "src_s": 21.2,
+   "rec_in": 807,
+   "rec_out": 842,
+   "chapter": 3,
+   "why": "the two of us come down the college steps toward camera"
+  },
+  {
+   "clip": "C0566",
+   "src_s": 13.8,
+   "rec_in": 842,
+   "rec_out": 877,
+   "chapter": 3,
+   "why": "a student on the bench behind the palm"
+  },
+  {
+   "clip": "C0563",
+   "src_s": 22.0,
+   "rec_in": 877,
+   "rec_out": 912,
+   "chapter": 3,
+   "why": "copper dome against blue sky"
+  },
+  {
+   "clip": "C0573",
+   "src_s": 12.0,
+   "rec_in": 912,
+   "rec_out": 930,
+   "chapter": 4,
+   "why": "silhouette walks up the lecture theatre aisle (1 beat)"
+  },
+  {
+   "clip": "C0587",
+   "src_s": 7.5,
+   "rec_in": 930,
+   "rec_out": 947,
+   "chapter": 4,
+   "why": "the equation on the chalkboard (1 beat)"
+  },
+  {
+   "clip": "C0575",
+   "src_s": 5.0,
+   "rec_in": 947,
+   "rec_out": 970,
+   "chapter": 4,
+   "why": "Huxley 311"
+  },
+  {
+   "clip": "C0588",
+   "src_s": 3.6,
+   "rec_in": 970,
+   "rec_out": 983,
+   "chapter": 4,
+   "why": "the finished equation (pickup insert)"
+  },
+  {
+   "clip": "C0583",
+   "src_s": 12.0,
+   "rec_in": 983,
+   "rec_out": 1017,
+   "chapter": 4,
+   "why": "writing maths notes"
+  },
+  {
+   "clip": "C0577",
+   "src_s": 4.5,
+   "rec_in": 1017,
+   "rec_out": 1052,
+   "chapter": 4,
+   "why": "walking into the lounge with a backpack"
+  },
+  {
+   "clip": "C0582",
+   "src_s": 8.0,
+   "rec_in": 1052,
+   "rec_out": 1088,
+   "chapter": 4,
+   "why": "study corridor, a last student at the far desk"
+  },
+  {
+   "clip": "C0573",
+   "src_s": 22.5,
+   "rec_in": 1088,
+   "rec_out": 1123,
+   "chapter": 4,
+   "why": "walking back down the lecture theatre aisle"
+  },
+  {
+   "clip": "C0562",
+   "src_s": 13.0,
+   "rec_in": 1123,
+   "rec_out": 1158,
+   "chapter": 5,
+   "why": "walking up the college steps"
+  },
+  {
+   "clip": "C0553",
+   "src_s": 8.0,
+   "rec_in": 1158,
+   "rec_out": 1193,
+   "chapter": 5,
+   "why": "red-brick turrets, walkers on the path"
+  },
+  {
+   "clip": "C0582",
+   "src_s": 22.6,
+   "rec_in": 1193,
+   "rec_out": 1228,
+   "chapter": 5,
+   "why": "the corridor empties"
+  },
+  {
+   "clip": "C0536",
+   "src_s": 72.0,
+   "rec_in": 1228,
+   "rec_out": 1263,
+   "chapter": 5,
+   "why": "the bench, dog walkers passing"
+  },
+  {
+   "clip": "C0577",
+   "src_s": 145.0,
+   "rec_in": 1263,
+   "rec_out": 1298,
+   "chapter": 5,
+   "why": "seated close, looking back at the lens"
+  },
+  {
+   "clip": "C0532",
+   "src_s": 45.0,
+   "rec_in": 1298,
+   "rec_out": 1333,
+   "chapter": 5,
+   "why": "laughing on the log"
+  },
+  {
+   "clip": "C0562",
+   "src_s": 6.0,
+   "rec_in": 1333,
+   "rec_out": 1378,
+   "chapter": 5,
+   "why": "the college steps, empty"
+  },
+  {
+   "clip": "C0597",
+   "src_s": 0.1,
+   "rec_in": 1378,
+   "rec_out": 1404,
+   "chapter": 5,
+   "why": "fallen leaves on the pavement at dusk (on the note)"
+  },
+  {
+   "clip": "C0568",
+   "src_s": 31.5,
+   "rec_in": 1404,
+   "rec_out": 1438,
+   "chapter": 5,
+   "why": "walking toward camera across the plaza at dusk"
+  },
+  {
+   "clip": "C0595",
+   "src_s": 1.0,
+   "rec_in": 1438,
+   "rec_out": 1473,
+   "chapter": 5,
+   "why": "cobbled lane at dusk, warm lamps"
+  },
+  {
+   "clip": "C0531",
+   "src_s": 51.0,
+   "rec_in": 1473,
+   "rec_out": 1509,
+   "chapter": 5,
+   "why": "walking toward camera on the dirt path, close"
+  },
+  {
+   "clip": "C0522",
+   "src_s": 20.0,
+   "rec_in": 1509,
+   "rec_out": 1544,
+   "chapter": 5,
+   "why": "far down the path, turning back toward camera"
+  },
+  {
+   "clip": "C0534",
+   "src_s": 77.5,
+   "rec_in": 1544,
+   "rec_out": 1579,
+   "chapter": 5,
+   "why": "back to back under the tree again"
+  },
+  {
+   "clip": "C0573",
+   "src_s": 3.0,
+   "rec_in": 1579,
+   "rec_out": 1614,
+   "chapter": 5,
+   "why": "the lecture theatre, empty"
+  },
+  {
+   "clip": "C0568",
+   "src_s": 11.4,
+   "rec_in": 1614,
+   "rec_out": 1804,
+   "chapter": 6,
+   "why": "ending: the two of us walk away across the plaza at dusk, from the final chord; carries the VO"
+  }
+ ],
+ "v2": [
+  {
+   "media": "caption_v2.mov",
+   "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/graphics/renders/caption_v2.mov",
+   "src_in": 0,
+   "src_out": 111,
+   "rec_in": 1693,
+   "rec_out": 1804
+  }
+ ],
+ "a1": [
+  {
+   "media": "a1_music_v1.wav",
+   "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/audio/a1_music_v1.wav",
+   "src_in": 0,
+   "src_out": 1848,
+   "rec_in": 0,
+   "rec_out": 1848
+  }
+ ],
+ "a2": [
+  {
+   "media": "a2_vo_v1.wav",
+   "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/audio/a2_vo_v1.wav",
+   "src_in": 0,
+   "src_out": 169,
+   "rec_in": 1679,
+   "rec_out": 1848
+  }
+ ]
+}

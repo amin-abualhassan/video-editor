@@ -1,0 +1,231 @@
+{
+ "timeline": "Imperial Reel — master 4K v2",
+ "duration_frames": 1848,
+ "picture_end": 1804,
+ "exports_dir": "E:/Imperial_Reel/exports",
+ "mezzanine_stem": "imperial-reel_master_4k",
+ "chapters": [
+  {
+   "name": "Arrival",
+   "start": 0,
+   "note": "Queen's Tower, then the two of us on the golden park paths"
+  },
+  {
+   "name": "The people",
+   "start": 281,
+   "note": "talking on the log, back to back under the big tree, the bench"
+  },
+  {
+   "name": "The place",
+   "start": 561,
+   "note": "Albert Memorial, red-brick South Ken, Albert Hall, the college steps, the dome"
+  },
+  {
+   "name": "The work",
+   "start": 912,
+   "note": "lecture theatre, Huxley 311, notes"
+  },
+  {
+   "name": "Last light",
+   "start": 1192,
+   "note": "sunset lounge, the corridor, leaves and the lane at dusk"
+  },
+  {
+   "name": "Leaving",
+   "start": 1543,
+   "note": "the two of us walk away across the plaza at dusk; VO"
+  }
+ ],
+ "shots": [
+  {
+   "clip": "C0569",
+   "src_s": 1.0,
+   "rec_in": 0,
+   "rec_out": 70,
+   "chapter": 1,
+   "why": "opener: Queen's Tower in golden light; the Reel intro lands on the first clear beat (bar 17 hit)"
+  },
+  {
+   "clip": "C0522",
+   "src_s": 32.5,
+   "rec_in": 70,
+   "rec_out": 139,
+   "chapter": 1,
+   "why": "the two of us walk toward camera on the leafy path"
+  },
+  {
+   "clip": "C0531",
+   "src_s": 24.5,
+   "rec_in": 139,
+   "rec_out": 281,
+   "chapter": 1,
+   "why": "low dirt path, walking away together"
+  },
+  {
+   "clip": "C0532",
+   "src_s": 9.0,
+   "rec_in": 281,
+   "rec_out": 385,
+   "chapter": 2,
+   "why": "talking on the log sculpture"
+  },
+  {
+   "clip": "C0534",
+   "src_s": 81.0,
+   "rec_in": 385,
+   "rec_out": 421,
+   "chapter": 2,
+   "why": "back to back under the big tree (between the 16.06 and 17.54 hits)"
+  },
+  {
+   "clip": "C0536",
+   "src_s": 57.0,
+   "rec_in": 421,
+   "rec_out": 561,
+   "chapter": 2,
+   "why": "bench profile, cyclists crossing behind"
+  },
+  {
+   "clip": "C0540",
+   "src_s": 31.0,
+   "rec_in": 561,
+   "rec_out": 605,
+   "chapter": 3,
+   "why": "Albert Memorial spire in low sun"
+  },
+  {
+   "clip": "C0541",
+   "src_s": 10.8,
+   "rec_in": 605,
+   "rec_out": 649,
+   "chapter": 3,
+   "why": "Albert Memorial base statues"
+  },
+  {
+   "clip": "C0554",
+   "src_s": 8.0,
+   "rec_in": 649,
+   "rec_out": 702,
+   "chapter": 3,
+   "why": "red-brick turrets and lamp, golden wide"
+  },
+  {
+   "clip": "C0555",
+   "src_s": 8.0,
+   "rec_in": 702,
+   "rec_out": 757,
+   "chapter": 3,
+   "why": "Royal Albert Hall dome at sunset"
+  },
+  {
+   "clip": "C0562",
+   "src_s": 21.6,
+   "rec_in": 757,
+   "rec_out": 815,
+   "chapter": 3,
+   "why": "the two of us come down the college steps toward camera"
+  },
+  {
+   "clip": "C0563",
+   "src_s": 22.0,
+   "rec_in": 815,
+   "rec_out": 912,
+   "chapter": 3,
+   "why": "copper dome against blue sky"
+  },
+  {
+   "clip": "C0573",
+   "src_s": 11.5,
+   "rec_in": 912,
+   "rec_out": 1010,
+   "chapter": 4,
+   "why": "silhouette walks up the lecture theatre aisle"
+  },
+  {
+   "clip": "C0575",
+   "src_s": 3.6,
+   "rec_in": 1010,
+   "rec_out": 1120,
+   "chapter": 4,
+   "why": "Huxley 311 on the lecture desk"
+  },
+  {
+   "clip": "C0583",
+   "src_s": 16.0,
+   "rec_in": 1120,
+   "rec_out": 1192,
+   "chapter": 4,
+   "why": "close on the hand writing maths notes"
+  },
+  {
+   "clip": "C0577",
+   "src_s": 145.0,
+   "rec_in": 1192,
+   "rec_out": 1262,
+   "chapter": 5,
+   "why": "seated in the sunset lounge, looking back at the lens"
+  },
+  {
+   "clip": "C0582",
+   "src_s": 7.5,
+   "rec_in": 1262,
+   "rec_out": 1377,
+   "chapter": 5,
+   "why": "study corridor at the end of the day, a last student at the far desk"
+  },
+  {
+   "clip": "C0597",
+   "src_s": 0.3,
+   "rec_in": 1377,
+   "rec_out": 1413,
+   "chapter": 5,
+   "why": "fallen leaves on the pavement at dusk"
+  },
+  {
+   "clip": "C0595",
+   "src_s": 0.8,
+   "rec_in": 1413,
+   "rec_out": 1543,
+   "chapter": 5,
+   "why": "cobbled lane at dusk, warm lamps (held over bar 37: no further well-exposed stable dusk shot)"
+  },
+  {
+   "clip": "C0568",
+   "src_s": 12.31,
+   "rec_in": 1543,
+   "rec_out": 1804,
+   "chapter": 6,
+   "why": "ending: the two of us walk away across the plaza at dusk; carries the VO"
+  }
+ ],
+ "v2": [
+  {
+   "media": "caption_v2.mov",
+   "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/graphics/renders/caption_v2.mov",
+   "src_in": 0,
+   "src_out": 111,
+   "rec_in": 1693,
+   "rec_out": 1804
+  }
+ ],
+ "a1": [
+  {
+   "media": "a1_music_v1.wav",
+   "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/audio/a1_music_v1.wav",
+   "src_in": 0,
+   "src_out": 1848,
+   "rec_in": 0,
+   "rec_out": 1848
+  }
+ ],
+ "a2": [
+  {
+   "media": "a2_vo_v1.wav",
+   "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/audio/a2_vo_v1.wav",
+   "src_in": 0,
+   "src_out": 169,
+   "rec_in": 1679,
+   "rec_out": 1848
+  }
+ ]
+}

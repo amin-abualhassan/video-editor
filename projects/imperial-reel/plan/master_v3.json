@@ -1,0 +1,415 @@
+{
+  "version": 3,
+  "timeline": "Imperial Reel — master 4K v3",
+  "fps": "24000/1001",
+  "width": 3840,
+  "height": 2160,
+  "duration_frames": 1848,
+  "picture_end": 1804,
+  "v1": [
+    {
+      "n": 1,
+      "clip": "C0569",
+      "media": "C0569.MP4",
+      "src_in": 24,
+      "src_out": 94,
+      "orig_src_in": 24,
+      "orig_src_out": 94,
+      "rec_in": 0,
+      "rec_out": 70,
+      "chapter": 1,
+      "cut": "downbeat bar 16 p5.2",
+      "why": "opener: Queen's Tower; the Reel intro lands on the bar-17 downbeat",
+      "intermediate": false
+    },
+    {
+      "n": 2,
+      "clip": "C0522",
+      "media": "C0522.MP4",
+      "src_in": 779,
+      "src_out": 849,
+      "orig_src_in": 779,
+      "orig_src_out": 849,
+      "rec_in": 70,
+      "rec_out": 140,
+      "chapter": 1,
+      "cut": "downbeat bar 17 p4.6",
+      "why": "the two of us walk toward camera on the leafy path",
+      "intermediate": false
+    },
+    {
+      "n": 3,
+      "clip": "C0531",
+      "media": "C0531.MP4",
+      "src_in": 587,
+      "src_out": 728,
+      "orig_src_in": 587,
+      "orig_src_out": 728,
+      "rec_in": 140,
+      "rec_out": 281,
+      "chapter": 1,
+      "cut": "downbeat bar 18 p1.43",
+      "why": "low dirt path, walking away together (held over the soft bar 19)",
+      "intermediate": false
+    },
+    {
+      "n": 4,
+      "clip": "C0532",
+      "media": "C0532.MP4",
+      "src_in": 216,
+      "src_out": 285,
+      "orig_src_in": 216,
+      "orig_src_out": 285,
+      "rec_in": 281,
+      "rec_out": 350,
+      "chapter": 2,
+      "cut": "downbeat bar 20 p1.47",
+      "why": "talking on the log sculpture",
+      "intermediate": false
+    },
+    {
+      "n": 5,
+      "clip": "C0534",
+      "media": "C0534.MP4",
+      "src_in": 1930,
+      "src_out": 1988,
+      "orig_src_in": 1930,
+      "orig_src_out": 1988,
+      "rec_in": 350,
+      "rec_out": 408,
+      "chapter": 2,
+      "cut": "downbeat bar 21 p1.63",
+      "why": "back to back under the big tree",
+      "intermediate": false
+    },
+    {
+      "n": 6,
+      "clip": "C0536",
+      "media": "C0536.MP4",
+      "src_in": 1355,
+      "src_out": 1509,
+      "orig_src_in": 1355,
+      "orig_src_out": 1509,
+      "rec_in": 408,
+      "rec_out": 562,
+      "chapter": 2,
+      "cut": "pickup bar 21 p1.74",
+      "why": "bench profile, cyclists crossing behind (cut on the strong pickup before bar 22; held over the soft bar 23)",
+      "intermediate": false
+    },
+    {
+      "n": 7,
+      "clip": "C0540",
+      "media": "C0540.MP4",
+      "src_in": 743,
+      "src_out": 813,
+      "orig_src_in": 743,
+      "orig_src_out": 813,
+      "rec_in": 562,
+      "rec_out": 632,
+      "chapter": 3,
+      "cut": "downbeat bar 24 p1.88",
+      "why": "Albert Memorial spire in low sun",
+      "intermediate": false
+    },
+    {
+      "n": 8,
+      "clip": "C0552",
+      "media": "C0552.MP4",
+      "src_in": 216,
+      "src_out": 286,
+      "orig_src_in": 216,
+      "orig_src_out": 286,
+      "rec_in": 632,
+      "rec_out": 702,
+      "chapter": 3,
+      "cut": "downbeat bar 25 p1.9",
+      "why": "lamp post and red brick",
+      "intermediate": false
+    },
+    {
+      "n": 9,
+      "clip": "C0555",
+      "media": "C0555.MP4",
+      "src_in": 144,
+      "src_out": 284,
+      "orig_src_in": 144,
+      "orig_src_out": 284,
+      "rec_in": 702,
+      "rec_out": 842,
+      "chapter": 3,
+      "cut": "downbeat bar 26 p1.37",
+      "why": "Royal Albert Hall dome glowing at sunset (held over bar 27, no attack)",
+      "intermediate": false
+    },
+    {
+      "n": 10,
+      "clip": "C0554",
+      "media": "C0554.MP4",
+      "src_in": 192,
+      "src_out": 262,
+      "orig_src_in": 192,
+      "orig_src_out": 262,
+      "rec_in": 842,
+      "rec_out": 912,
+      "chapter": 3,
+      "cut": "downbeat bar 28 p1.31",
+      "why": "red-brick turrets, golden wide",
+      "intermediate": false
+    },
+    {
+      "n": 11,
+      "clip": "C0562",
+      "media": "C0562.MP4",
+      "src_in": 503,
+      "src_out": 574,
+      "orig_src_in": 503,
+      "orig_src_out": 574,
+      "rec_in": 912,
+      "rec_out": 983,
+      "chapter": 3,
+      "cut": "downbeat bar 29 p1.75",
+      "why": "the two of us come down the college steps toward camera",
+      "intermediate": false
+    },
+    {
+      "n": 12,
+      "clip": "C0563",
+      "media": "C0563.MP4",
+      "src_in": 527,
+      "src_out": 596,
+      "orig_src_in": 527,
+      "orig_src_out": 596,
+      "rec_in": 983,
+      "rec_out": 1052,
+      "chapter": 3,
+      "cut": "downbeat bar 30 p2.13",
+      "why": "copper dome against blue sky",
+      "intermediate": false
+    },
+    {
+      "n": 13,
+      "clip": "C0573",
+      "media": "C0573.MP4",
+      "src_in": 271,
+      "src_out": 412,
+      "orig_src_in": 271,
+      "orig_src_out": 412,
+      "rec_in": 1052,
+      "rec_out": 1193,
+      "chapter": 4,
+      "cut": "downbeat bar 31 p1.23",
+      "why": "silhouette walks up the lecture theatre aisle (held over the soft bar 32)",
+      "intermediate": false
+    },
+    {
+      "n": 14,
+      "clip": "C0583",
+      "media": "C0583.MP4",
+      "src_in": 384,
+      "src_out": 454,
+      "orig_src_in": 384,
+      "orig_src_out": 454,
+      "rec_in": 1193,
+      "rec_out": 1263,
+      "chapter": 4,
+      "cut": "downbeat bar 33 p2.07",
+      "why": "close on the hand writing maths notes",
+      "intermediate": false
+    },
+    {
+      "n": 15,
+      "clip": "C0575",
+      "media": "C0575.MP4",
+      "src_in": 13,
+      "src_out": 154,
+      "orig_src_in": 13,
+      "orig_src_out": 154,
+      "rec_in": 1263,
+      "rec_out": 1404,
+      "chapter": 4,
+      "cut": "downbeat bar 34 p1.75",
+      "why": "Huxley 311 on the lecture desk (held over bar 35, no attack)",
+      "intermediate": false
+    },
+    {
+      "n": 16,
+      "clip": "C0577",
+      "media": "C0577.MP4",
+      "src_in": 3477,
+      "src_out": 3546,
+      "orig_src_in": 3477,
+      "orig_src_out": 3546,
+      "rec_in": 1404,
+      "rec_out": 1473,
+      "chapter": 5,
+      "cut": "downbeat bar 36 p1.53",
+      "why": "seated in the sunset lounge, looking back at the lens",
+      "intermediate": false
+    },
+    {
+      "n": 17,
+      "clip": "C0582",
+      "media": "C0582.MP4",
+      "src_in": 180,
+      "src_out": 251,
+      "orig_src_in": 180,
+      "orig_src_out": 251,
+      "rec_in": 1473,
+      "rec_out": 1544,
+      "chapter": 5,
+      "cut": "downbeat bar 37 p2.49",
+      "why": "study corridor at the end of the day",
+      "intermediate": false
+    },
+    {
+      "n": 18,
+      "clip": "C0595",
+      "media": "C0595.MP4",
+      "src_in": 24,
+      "src_out": 94,
+      "orig_src_in": 24,
+      "orig_src_out": 94,
+      "rec_in": 1544,
+      "rec_out": 1614,
+      "chapter": 5,
+      "cut": "downbeat bar 38 p1.95",
+      "why": "cobbled lane at dusk, warm lamps",
+      "intermediate": false
+    },
+    {
+      "n": 19,
+      "clip": "C0568",
+      "media": "C0568.MP4",
+      "src_in": 366,
+      "src_out": 556,
+      "orig_src_in": 366,
+      "orig_src_out": 556,
+      "rec_in": 1614,
+      "rec_out": 1804,
+      "chapter": 6,
+      "cut": "downbeat bar 39 p1.08",
+      "why": "ending: the two of us walk away across the plaza at dusk, from the final chord; carries the VO",
+      "intermediate": false
+    }
+  ],
+  "v2": [
+    {
+      "media": "caption_v2.mov",
+      "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/graphics/renders/caption_v2.mov",
+      "src_in": 0,
+      "src_out": 111,
+      "rec_in": 1693,
+      "rec_out": 1804
+    }
+  ],
+  "a1": [
+    {
+      "media": "a1_music_v1.wav",
+      "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/audio/a1_music_v1.wav",
+      "src_in": 0,
+      "src_out": 1848,
+      "rec_in": 0,
+      "rec_out": 1848
+    }
+  ],
+  "a2": [
+    {
+      "media": "a2_vo_v1.wav",
+      "path": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/audio/a2_vo_v1.wav",
+      "src_in": 0,
+      "src_out": 169,
+      "rec_in": 1679,
+      "rec_out": 1848
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "color": "Blue",
+      "name": "Ch1: Arrival",
+      "note": "Queen's Tower, then the two of us on the golden park paths"
+    },
+    {
+      "frame": 281,
+      "color": "Blue",
+      "name": "Ch2: The people",
+      "note": "talking on the log, back to back under the big tree, the bench"
+    },
+    {
+      "frame": 562,
+      "color": "Blue",
+      "name": "Ch3: The place",
+      "note": "Albert Memorial, red brick, Albert Hall, the college steps, the dome"
+    },
+    {
+      "frame": 1052,
+      "color": "Blue",
+      "name": "Ch4: The work",
+      "note": "lecture theatre, Huxley 311, notes"
+    },
+    {
+      "frame": 1404,
+      "color": "Blue",
+      "name": "Ch5: Last light",
+      "note": "sunset lounge, the corridor, the lane at dusk"
+    },
+    {
+      "frame": 1614,
+      "color": "Blue",
+      "name": "Ch6: Leaving",
+      "note": "walking away across the plaza on the final chord; VO"
+    },
+    {
+      "frame": 1693,
+      "color": "Green",
+      "name": "VO caption",
+      "note": "caption overlay (V2)"
+    }
+  ],
+  "chapters": [
+    {
+      "name": "Arrival",
+      "start": 0,
+      "note": "Queen's Tower, then the two of us on the golden park paths"
+    },
+    {
+      "name": "The people",
+      "start": 281,
+      "note": "talking on the log, back to back under the big tree, the bench"
+    },
+    {
+      "name": "The place",
+      "start": 562,
+      "note": "Albert Memorial, red brick, Albert Hall, the college steps, the dome"
+    },
+    {
+      "name": "The work",
+      "start": 1052,
+      "note": "lecture theatre, Huxley 311, notes"
+    },
+    {
+      "name": "Last light",
+      "start": 1404,
+      "note": "sunset lounge, the corridor, the lane at dusk"
+    },
+    {
+      "name": "Leaving",
+      "start": 1614,
+      "note": "walking away across the plaza on the final chord; VO"
+    }
+  ],
+  "track_names": {
+    "video": {
+      "1": "Shots",
+      "2": "VO caption"
+    },
+    "audio": {
+      "1": "Music",
+      "2": "VO"
+    }
+  },
+  "exports_dir": "E:/Imperial_Reel/exports",
+  "mezzanine_stem": "imperial-reel_master_4k",
+  "intermediates": []
+}

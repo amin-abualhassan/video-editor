@@ -1,0 +1,320 @@
+{
+  "cuts": [
+    {
+      "cut": 70,
+      "attack_t": 2.95,
+      "attack_frame": 70,
+      "delta_frames": 0,
+      "prom": 4.6,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 139,
+      "attack_t": 5.874,
+      "attack_frame": 140,
+      "delta_frames": -1,
+      "prom": 1.43,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 281,
+      "attack_t": 11.726,
+      "attack_frame": 281,
+      "delta_frames": 0,
+      "prom": 1.47,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 385,
+      "attack_t": 17.034,
+      "attack_frame": 408,
+      "delta_frames": -23,
+      "prom": 1.74,
+      "cls": "pickup"
+    },
+    {
+      "cut": 421,
+      "attack_t": 17.598,
+      "attack_frame": 421,
+      "delta_frames": 0,
+      "prom": 1.12,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 561,
+      "attack_t": 23.45,
+      "attack_frame": 562,
+      "delta_frames": -1,
+      "prom": 1.88,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 605,
+      "attack_t": 26.376,
+      "attack_frame": 632,
+      "delta_frames": -27,
+      "prom": 1.9,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 649,
+      "attack_t": 26.746,
+      "attack_frame": 641,
+      "delta_frames": 8,
+      "prom": 0.53,
+      "cls": "other"
+    },
+    {
+      "cut": 702,
+      "attack_t": 29.308,
+      "attack_frame": 702,
+      "delta_frames": 0,
+      "prom": 1.37,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 757,
+      "attack_t": 30.272,
+      "attack_frame": 725,
+      "delta_frames": 32,
+      "prom": 0.63,
+      "cls": "other"
+    },
+    {
+      "cut": 815,
+      "attack_t": 32.974,
+      "attack_frame": 790,
+      "delta_frames": 25,
+      "prom": 0.5,
+      "cls": "other"
+    },
+    {
+      "cut": 912,
+      "attack_t": 38.062,
+      "attack_frame": 912,
+      "delta_frames": 0,
+      "prom": 1.75,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 1010,
+      "attack_t": 41.002,
+      "attack_frame": 983,
+      "delta_frames": 27,
+      "prom": 2.13,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 1120,
+      "attack_t": 46.856,
+      "attack_frame": 1123,
+      "delta_frames": -3,
+      "prom": 0.73,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 1192,
+      "attack_t": 49.778,
+      "attack_frame": 1193,
+      "delta_frames": -1,
+      "prom": 2.07,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 1262,
+      "attack_t": 52.69,
+      "attack_frame": 1263,
+      "delta_frames": -1,
+      "prom": 1.75,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 1377,
+      "attack_t": 57.498,
+      "attack_frame": 1378,
+      "delta_frames": -1,
+      "prom": 1.07,
+      "cls": "other"
+    },
+    {
+      "cut": 1413,
+      "attack_t": 58.566,
+      "attack_frame": 1404,
+      "delta_frames": 9,
+      "prom": 1.53,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 1543,
+      "attack_t": 64.402,
+      "attack_frame": 1544,
+      "delta_frames": -1,
+      "prom": 1.95,
+      "cls": "downbeat"
+    }
+  ],
+  "off_attack": [
+    {
+      "cut": 385,
+      "attack_t": 17.034,
+      "attack_frame": 408,
+      "delta_frames": -23,
+      "prom": 1.74,
+      "cls": "pickup"
+    },
+    {
+      "cut": 605,
+      "attack_t": 26.376,
+      "attack_frame": 632,
+      "delta_frames": -27,
+      "prom": 1.9,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 649,
+      "attack_t": 26.746,
+      "attack_frame": 641,
+      "delta_frames": 8,
+      "prom": 0.53,
+      "cls": "other"
+    },
+    {
+      "cut": 757,
+      "attack_t": 30.272,
+      "attack_frame": 725,
+      "delta_frames": 32,
+      "prom": 0.63,
+      "cls": "other"
+    },
+    {
+      "cut": 815,
+      "attack_t": 32.974,
+      "attack_frame": 790,
+      "delta_frames": 25,
+      "prom": 0.5,
+      "cls": "other"
+    },
+    {
+      "cut": 1010,
+      "attack_t": 41.002,
+      "attack_frame": 983,
+      "delta_frames": 27,
+      "prom": 2.13,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 1120,
+      "attack_t": 46.856,
+      "attack_frame": 1123,
+      "delta_frames": -3,
+      "prom": 0.73,
+      "cls": "downbeat"
+    },
+    {
+      "cut": 1413,
+      "attack_t": 58.566,
+      "attack_frame": 1404,
+      "delta_frames": 9,
+      "prom": 1.53,
+      "cls": "downbeat"
+    }
+  ],
+  "misses_prom_ge_1": [
+    {
+      "t": 5.296,
+      "peak_t": 5.3348,
+      "frame": 126,
+      "prom": 1.2,
+      "cls": "pickup",
+      "bar": 17
+    },
+    {
+      "t": 14.628,
+      "peak_t": 14.6576,
+      "frame": 350,
+      "prom": 1.63,
+      "cls": "downbeat",
+      "bar": 21
+    },
+    {
+      "t": 17.034,
+      "peak_t": 17.026,
+      "frame": 408,
+      "prom": 1.74,
+      "cls": "pickup",
+      "bar": 21
+    },
+    {
+      "t": 26.376,
+      "peak_t": 26.3953,
+      "frame": 632,
+      "prom": 1.9,
+      "cls": "downbeat",
+      "bar": 25
+    },
+    {
+      "t": 28.644,
+      "peak_t": 28.7057,
+      "frame": 686,
+      "prom": 1.01,
+      "cls": "pickup",
+      "bar": 25
+    },
+    {
+      "t": 35.14,
+      "peak_t": 35.1724,
+      "frame": 842,
+      "prom": 1.31,
+      "cls": "downbeat",
+      "bar": 28
+    },
+    {
+      "t": 40.478,
+      "peak_t": 40.5304,
+      "frame": 970,
+      "prom": 1.29,
+      "cls": "pickup",
+      "bar": 29
+    },
+    {
+      "t": 41.002,
+      "peak_t": 41.0239,
+      "frame": 983,
+      "prom": 2.13,
+      "cls": "downbeat",
+      "bar": 30
+    },
+    {
+      "t": 43.904,
+      "peak_t": 43.9263,
+      "frame": 1052,
+      "prom": 1.23,
+      "cls": "downbeat",
+      "bar": 31
+    },
+    {
+      "t": 58.566,
+      "peak_t": 58.5607,
+      "frame": 1404,
+      "prom": 1.53,
+      "cls": "downbeat",
+      "bar": 36
+    },
+    {
+      "t": 61.468,
+      "peak_t": 61.4748,
+      "frame": 1473,
+      "prom": 2.49,
+      "cls": "downbeat",
+      "bar": 37
+    },
+    {
+      "t": 67.324,
+      "peak_t": 67.3321,
+      "frame": 1614,
+      "prom": 1.08,
+      "cls": "downbeat",
+      "bar": 39
+    }
+  ]
+}

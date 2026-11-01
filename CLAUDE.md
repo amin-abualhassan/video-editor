@@ -11,7 +11,7 @@ This file is the source of truth. Keep it short and current: fix stale lines rat
 - `python` is 3.12 (not `python3`). Node 24 and npx, Git, and FFmpeg/ffprobe are installed. Venv interpreters live at `<venv>/Scripts/python.exe`.
 - Set `PYTHONUTF8=1` in every script, wrapper and MCP env. Otherwise cp1252 crashes on characters like ✓ and →.
 - GPU: RTX 5080 Laptop (Blackwell, sm_120), 16 GB, driver 591.44 (CUDA 13.1). Blackwell needs torch wheels built for CUDA 12.8 or later.
-- Disk C: about 8.9 GB free (2026-09-29) — below the 10 GB montage floor; Cannonball working files (2.5 GB) are the obvious candidate if the user agrees. Montage M1/M6 stop below 10 GB free. Check free space before large renders or intermediates.
+- Disk C: about 38 GB free (2026-11-01). Montage M1/M6 stop below 10 GB free. Check free space before large renders or intermediates. E: (`E:/Imperial_Reel`, removable exFAT) holds that job's proxies, intermediates and exports.
 - **Resolve: free edition 21.0.4, pinned.** Never update it and never suggest updating (21.1 drops free-edition scripting). Studio-only features are unavailable: external scripting, noise reduction, voice isolation, most AI tools, output above UHD. Never plan around them.
 - Resolve MCP: `C:/Users/Vector/davinci-resolve-mcp` (samuelgursky). It reaches Resolve only through the **in-app bridge**, which the user starts each session with Workspace ▸ Scripts ▸ resolve_bridge. Never re-clone it and never switch it to external scripting.
 
@@ -226,6 +226,8 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
   - Clip property `Usage` counts uses across all timelines, including `_archived` copies.
   - `tools/resolve_snapshot.py snapshot|diff` gives a read-only before/after proof. `timeline_item get_property` with an empty key returns nothing, so read named keys or `get_transform/crop/composite/retime`.
   - `project_settings export_frame_as_still {path}` exports the graded viewer frame (uncompressed PNG; move the playhead with `timeline_markers set_current_timecode`).
+- **Readback of source frames (verified 2026-11-01, Sony XAVC 23.976 with start TC):** `GetSourceStartFrame` (the probe's `source_start`) reads 1 frame low on some clips. It rounds the absolute-timecode frame down, while `GetLeftOffset` and `GetSourceStartTime` are exact. Verify V1 source-ins with `timeline_item get_left_offset` (`tools/montage/build_master.py` does). Never "fix" the plan for it.
+- **Beat cuts on legato or classical tracks** (imperial-reel, 2026-11-01): a fitted bar grid can be right while nothing below the bar is accented, and a loudness-jump detector misses attacks that do not raise the level. Cut on onset-envelope peaks refined to the attack (`tools/montage/onset_cuts.py`, with `--audit`). Demucs stems plus a per-stem fold of the onset envelope over the bar (`tools/montage/beat_map.py`) show which positions are accented. The user rejected grid cuts (1–2 frames late, off-beat thirds) and loudness-jump cuts (off-attack, missed downbeats).
 - `import_media` returns only a count. `safe_import_media` returns clips `{id, name, file_path}`.
   - New projects default to mismatched-resolution `scaleToFit`, so a landscape clip in 9:16 needs Zoom = cover/fit plus Pan (computed in `plan.py reframe`).
   - `project_manager delete` returns False for a project that doesn't exist.

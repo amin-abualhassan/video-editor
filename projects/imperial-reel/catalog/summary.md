@@ -1,0 +1,15 @@
+# Imperial reel: catalog summary (96 segments, 17:46-20:49, 50 clips)
+- 17:46-17:55 park, golden light: two friends walk away then back toward camera on a leafy path (C0522); far strangers and leaf bokeh (C0524-C0529); low dirt path, legs pass the lens, friends walk away and return (C0531).
+- 18:00-18:16 park: friends chat on a log sculpture, B walks in and sits (C0532); friends settle under a big tree, focus lands ~56s, they leave and the tree empties (C0534); lone man on a bench, cyclists and dog walkers pass (C0536); sun flare (C0537); squirrel (C0538).
+- 18:20-18:36 Albert Memorial, Royal Albert Hall, red-brick buildings with lamp posts (C0540-C0556): place-setting, no friends.
+- 18:39-19:06 campus: facade (C0559, C0560); friends climb then descend entrance steps (C0562); copper dome (C0563); Abdus Salam Library sign (C0565); bench plaza (C0566); friends' legs pass lens, walk away, turn and return at dusk (C0568); Queen's Tower (C0569); Huxley Building sign (C0572); lecture theatre, figure walks away and back (C0573); Huxley 311 cube (C0575).
+- 19:09-19:26 study: lounge in sunset light, one 175 s take (C0577); rooftop sunset (C0579); corridor (C0582); notebook writing (C0583); chalkboard equation written, then wiped (C0587, C0588).
+- 19:39 two friends in a lift (C0590). 19:51-19:57 dusk lane, leaves, lamp bokeh, dark night path (C0595-C0601). 20:49 tube platform (C0602).
+- Imperial-identifying: C0569 Queen's Tower; C0565 Abdus Salam Library; C0572 Huxley Building; C0575 Huxley 311; C0573 lecture theatre; C0562 college entrance. Nearby: Albert Memorial, Royal Albert Hall.
+- Milestones: none explicit (no exam, graduation, goodbye). Closest: C0602 leaving by tube; C0587/C0588 equation written then erased; C0590 lift together; C0534_5 friends get up and leave the tree.
+- C0577 (one take): _0 man enters with backpack; _1/_2/_3 standing, moving, sitting far (similar); _4/_5 he rearranges chairs; _6 settles; _7 still, cleanest hold; _8 walks toward camera and sits; _9/_10 seated portrait facing lens (best _10); _11 leans, stands to the lens at end (reaching). Differ meaningfully: _0, _6/_7, _8, _10.
+- Openers: C0569_0 (Queen's Tower, golden, steady, Imperial); C0562_1 (friends descend Imperial steps toward camera, faces); C0555_0 (Albert Hall at sunset). Alt: C0522_2, C0568_2.
+- Closers: C0602_0 (tube platform, leaving); C0568_0 (friends walk away across dusk plaza); C0534_5 (friends leave, empty tree); also C0579_0 (rooftop sunset), C0595_0 (blue-hour lane), C0531_1 (walk away), C0577_10 (calm seated portrait).
+- Best human moments: C0522_2, C0531_0, C0562_1, C0568_2, C0568_0, C0534_5, C0536_3, C0577_10, C0590_0.
+- Near-duplicates: C0532_1-3; C0536_1/2; C0540_0/1; C0544_0/1; C0554_0/1; C0542_0/C0543_0; C0565_0/1; C0583_1/2; C0587/C0588 (same board); C0595_0/1; C0601_0-2; C0577_1-3 and _4/_5; C0573_1/2 (walk away vs back).
+- Weak: C0524, C0545-C0551, C0556, C0559, C0601 (shaky, dark, or no subject).

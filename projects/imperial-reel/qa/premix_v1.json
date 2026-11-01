@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "vo_at_s": 70.027958,
+  "speech_tl_s": [
+    70.678,
+    74.248
+  ],
+  "vo_over_music_db_before": 21.0,
+  "duck_db": 0.0,
+  "vo_over_music_db_after": 24.8,
+  "music_gain_db": -2.6,
+  "vo_gain_db": 1.2,
+  "vo_lufs_in_mix": {
+    "I": -15.0,
+    "LRA": 8.4,
+    "TP": -2.0
+  },
+  "vo_limited": true,
+  "music_limited": false,
+  "premix": {
+    "I": -14.0,
+    "LRA": 6.9,
+    "TP": -1.2
+  },
+  "a1": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/audio/a1_music_v1.wav",
+  "a2": "C:/Users/Vector/Movies/video-editor/projects/imperial-reel/audio/a2_vo_v1.wav",
+  "a1_dur": 77.077,
+  "a2_dur": 7.0487,
+  "mix_dur": 77.077
+}

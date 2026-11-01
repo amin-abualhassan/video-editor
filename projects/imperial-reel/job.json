@@ -1,0 +1,37 @@
+{
+  "job": "imperial-reel",
+  "kind": "montage",
+  "stage": "M1",
+  "created": "2026-10-31T23:27:23",
+  "inputs": {
+    "footage": "E:/Imperial_Reel/footage",
+    "music": "E:\\Imperial_Reel\\music\\Free_Classical_Music_For_Videos_A_Better_Future_by_Miguel_Johnson.mp3",
+    "reference": null,
+    "brief": "See briefs/imperial-reel.md (overrides spec): Imperial journey reel, 4K UHD 23.976 master, hard cuts only, VO ending, rotated Instagram Reel",
+    "content": {
+      "file": "E:\\Imperial_Reel\\voice_over\\Voice_261031_170936_1.m4a"
+    }
+  },
+  "options": {
+    "format": "landscape",
+    "length": null,
+    "section": null,
+    "fps": "24000/1001",
+    "text": "minimal",
+    "order": "story",
+    "variants": 1,
+    "review": false,
+    "ig_sound": false
+  },
+  "fps": "24000/1001",
+  "resolution": null,
+  "plan_version": 0,
+  "resolve": {
+    "project": "imperial-reel",
+    "timelines": []
+  },
+  "done": [
+    "M1"
+  ],
+  "updated": "2026-10-31T23:27:39"
+}
