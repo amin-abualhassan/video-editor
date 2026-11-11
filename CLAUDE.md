@@ -241,6 +241,12 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
   - The alpha self-test is `tools/selftest/alpha-lower-third/`.
   - `doctor` shows ✗ for whisper-cpp, Kokoro, MusicGen and Docker. All optional; ignore.
 
+## Reel translation (`/translate-reel`, `tools/translate/`)
+- Standalone of Resolve: download → transcribe → translate → ElevenLabs dub → Demucs mix → text removal (LaMa) → HyperFrames overlay → ffmpeg. Details and lessons in `tools/translate/README.md`.
+- ElevenLabs key: `C:/Users/Vector/Videos/DavinciResolve/videoTranslation/.env` as `elevenlabs=…`, read only inside `tcommon.elevenlabs_key()`. Never print it.
+- Account (2026-11-11): Creator tier. `pcm_44100` is refused, so use `mp3_44100_192`. Default model is `eleven_multilingual_v2`; stock male narrator is George (`JBFqnCBsd6RMkjVDRZzb`).
+- Uploading the reel's *script text* to ElevenLabs is the authorised cloud step. Everything else stays local, and `hyperframes snapshot` always takes `--describe false`.
+
 ## Gotchas
 - `catalog.json` must carry `file`, `src_w` and `src_h`. Without the source size, landscape shots aren't reframed and come out letterboxed. Visual QA of the first self-test caught this.
 - An ffmpeg `apad` without `whole_dur` never ends a stream, and the mux hangs.

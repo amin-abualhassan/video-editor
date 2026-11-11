@@ -29,3 +29,8 @@ node_modules/
 # montage working files (regenerable from the plan) and Resolve project exports
 media/
 *.drp
+
+# secrets: never versioned (ElevenLabs key lives outside the repo, but be safe)
+.env
+*.env
+.env.*
