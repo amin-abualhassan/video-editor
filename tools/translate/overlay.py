@@ -28,13 +28,30 @@ import subprocess
 from fractions import Fraction
 from pathlib import Path
 
-from tcommon import HF, LIBRARY, MONTAGE_PY, ensure, job_paths, load_json, save_json
+from tcommon import HF, LIBRARY, MONTAGE_PY, ensure, job_paths, load_json, save_json, variant_paths
 
 FONTS = {"anton": ("Anton-Regular.ttf", "Anton", "normal", 0.92),
          "it": ("EBGaramond-Italic-Variable.ttf", "EBG", "italic", 0.86),
          "serif": ("EBGaramond-Variable.ttf", "EBG", "normal", 0.86)}
 CITE = {"size": 23.7, "lh": 30.0}
 CAPTION = {"size": 64.7, "baseline": 1409.5, "cx": 539.0, "maxw": 880, "dim": 0.3}
+# Right-to-left variants (Arabic): one clean free Arabic font (Cairo, OFL) for every role. Sizes relative to the
+# original's measured size per role; Chrome baseline at line-height 1 = 1.08 x size (calibrated snapshot).
+RTL = {"font": "Cairo-Variable.ttf", "r": 1.08, "scale": {"anton": 1.0, "it": 0.85, "serif": 0.85},
+       "cite": 20.0, "cite_lh": 30.0, "sources": 20.0, "caption": 62.0}
+CSS_RTL = """
+@font-face{font-family:"Cairo";src:url("fonts/Cairo-Variable.ttf");font-weight:200 1000}
+.ev{direction:rtl}
+.anton{font-family:"Cairo";font-weight:900}
+.it,.serif{font-family:"Cairo";font-style:normal;font-weight:500}
+.caps{font-family:"Cairo";letter-spacing:0;font-weight:700}
+#cap{font-family:"Cairo";font-weight:800;direction:rtl}
+.src{direction:rtl;text-align:right}
+.src .b,.src .n{padding-left:0;padding-right:18px;text-indent:-18px}
+.src .n{font-style:normal}
+.src .lat{display:block;direction:ltr;text-align:right;font-size:0.92em;color:#CFCAC0}
+bdi{unicode-bidi:isolate}
+"""
 SOURCES_HTML = (
     "<div class='src'>"
     "<p class='b'>• X. Wei, H. Adamson, M. Schwendemann, T. Goucha, A. D. Friederici, A. Anwander: “Native language differences "
@@ -143,6 +160,8 @@ def layout(e: dict, tr: dict | None) -> dict:
             maxw = ow * 1.3
     if e.get("kind") in ("cite", "sources"):
         maxw = None
+    out["maxw"] = round(maxw, 1) if maxw else None
+    out["ink"] = list(ink)
     if maxw and max(widths) > maxw:
         out["S"] = round(S * maxw / max(widths), 2)
         out["shrunk"] = round(maxw / max(widths), 3)
@@ -172,13 +191,15 @@ def layout(e: dict, tr: dict | None) -> dict:
 
 def phrases(words_en: dict) -> list[dict]:
     out = []
+    # captions never run into a stretch the original shows without captions (e.g. the book reveal)
+    stops = sorted(s["start"] for s in words_en["segments"] if not s.get("caption", True))
     segs = [s for s in words_en["segments"] if s.get("caption", True)]
     for si, s in enumerate(segs):
         cur = []
         for w in s["words"]:
             cur.append(w)
             txt = " ".join(x["w"] for x in cur)
-            end_punct = re.search(r"[,.:;?!]$", w["w"])
+            end_punct = re.search(r"[,.:;?!،؛؟]$", w["w"])
             if len(cur) >= 4 or len(txt) >= 20 or (end_punct and len(cur) >= 2):
                 out.append(cur); cur = []
         if cur:
@@ -191,13 +212,18 @@ def phrases(words_en: dict) -> list[dict]:
         start = p[0]["s"] - 0.04
         nxt = out[i + 1][0]["s"] - 0.04 if i + 1 < len(out) else p[-1]["e"] + 0.6
         end = nxt if nxt - p[-1]["e"] < 0.8 else p[-1]["e"] + 0.45
+        stop = next((x for x in stops if x > start), None)
+        if stop is not None:
+            end = min(end, stop - 0.02)
         res.append({"words": p, "start": round(max(0, start), 3), "end": round(end, 3)})
     return res
 
 
 def build(job: dict, a) -> Path:
     Wd = job["work"]
-    inv = load_json(Wd / "inventory.json")
+    vp = variant_paths(job, getattr(a, "variant", None))
+    rtl = vp["lang"] == "ar"
+    inv = load_json(vp["inventory"])
     probe = load_json(Wd / "probe.json")
     W, H = probe["width"], probe["height"]
     fr = Fraction(probe["fps"])
@@ -208,13 +234,17 @@ def build(job: dict, a) -> Path:
     tracks = dict(pre)
     if tp.exists():  # clean-plate opacity where it was refined, source pre-pass elsewhere
         tracks.update({k: v for k, v in load_json(tp).items() if k != "captions"})
-    words = load_json(Wd / "words_en.json")
-    proj = Wd / "hf_overlay"
+    words = load_json(vp["words"])
+    proj = vp["hf"]
     (proj / "fonts").mkdir(parents=True, exist_ok=True)
     for k in FONTS.values():
         shutil.copy2(LIBRARY / "fonts" / k[0], proj / "fonts" / k[0])
+    if rtl:
+        shutil.copy2(LIBRARY / "fonts" / RTL["font"], proj / "fonts" / RTL["font"])
     shutil.copy2(LIBRARY / "js" / "gsap.min.js", proj / "gsap.min.js")
     css = CSS.replace("__W__", str(W)).replace("__H__", str(H)).replace("__dim__", str(CAPTION["dim"]))
+    if rtl:
+        css += CSS_RTL
     for k, v in inv["colors"].items():
         css = css.replace(f"__{k}__", v)
 
@@ -230,8 +260,42 @@ def build(job: dict, a) -> Path:
             cls.append("glow")
         S = lt["S"]
         st = [f"font-size:{S}px", f"line-height:{round(lt['lh'] * S, 2)}px"]
-        inner = e["en"] if e["en"] != "SOURCES_HTML" else SOURCES_HTML
-        if lt["mode"] == "center":
+        text = e.get("tx") or e["en"]
+        inner = text if text != "SOURCES_HTML" else (inv.get("sources_html") or SOURCES_HTML)
+        data = ""
+        if rtl and lt["mode"] in ("center", "left", "right"):
+            # same box, Arabic size per role; blocks that sat against an edge are right-aligned (RTL start) at
+            # their own right edge or a shared group edge (ar_anchor); final fit + baseline are set in the browser
+            S = round(lt["S"] / lt.get("shrunk", 1.0) * RTL["scale"][kind] * e.get("ar_scale", 1.0), 2)
+            lt["base"] = round(lt["base"] + e.get("ar_dy", 0), 1)  # per-event nudge (taller Arabic ascenders)
+            lt["S_rtl"] = S
+            st = [f"font-size:{S}px", f"line-height:{round(lt['lh'] * S, 2)}px", f"top:{lt['top']:.1f}px"]
+            if lt["mode"] == "center":
+                st += [f"left:{lt['cx'] - 540:.1f}px", "width:1080px", "text-align:center"]
+            else:
+                xr = e.get("ar_anchor") or (lt["ink"][2] if lt["mode"] == "left" else lt["x"])
+                st += [f"left:{xr - 1000:.1f}px", "width:1000px", "text-align:right"]
+            mw = lt.get("maxw") or 1000
+            if e.get("ar_anchor") and lt["mode"] == "left":
+                mw = max(mw, e["ar_anchor"] - lt["ink"][0])
+            data = f" data-base='{lt['base']}' data-r='{RTL['r']}' data-lh='{lt['lh']}' data-maxw='{mw:.0f}'"
+            inner = f"<span class='in'>{inner}</span>"
+            divs.append(f"<div id='{e['id']}' class='{' '.join(cls + (['glow'] if False else []))}' "
+                        f"style='{';'.join(st)}'{data}>{inner}</div>")
+        elif rtl and lt["mode"] == "cite":
+            cls += ["wrap", "cite"]
+            st = [f"font-size:{RTL['cite']}px", f"line-height:{RTL['cite_lh']}px", f"left:{lt['cx'] - lt['w'] / 2:.1f}px",
+                  f"width:{lt['w']}px", f"top:{lt['cy']:.1f}px"]
+            lt["center_v"] = True
+            divs.append(f"<div id='{e['id']}' class='{' '.join(cls)}' style='{';'.join(st)}'>{inner}</div>")
+        elif rtl and lt["mode"] == "sources":
+            cls += ["wrap"]
+            st = [f"font-size:{RTL['sources']}px", "line-height:30px", f"left:{lt['x']}px", f"width:{lt['w']}px",
+                  f"top:{lt['top']}px"]
+            divs.append(f"<div id='{e['id']}' class='{' '.join(cls)}' style='{';'.join(st)}'>{inner}</div>")
+        if rtl:
+            pass
+        elif lt["mode"] == "center":
             st += [f"left:{lt['cx'] - 540:.1f}px", "width:1080px", "text-align:center", f"top:{lt['top']:.1f}px"]
         elif lt["mode"] == "left":
             st += [f"left:{lt['x']:.1f}px", f"top:{lt['top']:.1f}px"]
@@ -245,9 +309,10 @@ def build(job: dict, a) -> Path:
         elif lt["mode"] == "sources":
             cls += ["wrap"]
             st = [f"font-size:{S}px", "line-height:30px", f"left:{lt['x']}px", f"width:{lt['w']}px", f"top:{lt['top']}px"]
-        if e.get("tracking"):
-            st.append(f"letter-spacing:{e['tracking']}em")
-        divs.append(f"<div id='{e['id']}' class='{' '.join(cls)}' style='{';'.join(st)}'>{inner}</div>")
+        if not rtl:
+            if e.get("tracking"):
+                st.append(f"letter-spacing:{e['tracking']}em")
+            divs.append(f"<div id='{e['id']}' class='{' '.join(cls)}' style='{';'.join(st)}'>{inner}</div>")
         if tr:
             # opacity from `tr` (clean refinement if present), positions from the pre-pass
             pmap = {f: (dx, dy) for f, _, dx, dy in curve(pre[e["id"]], fps)} if e["id"] in pre else {}
@@ -265,14 +330,15 @@ def build(job: dict, a) -> Path:
     # captions
     ph = phrases(words)
     cap_divs = []
-    cap_top = CAPTION["baseline"] - FONTS["anton"][3] * CAPTION["size"]
+    cap_size = RTL["caption"] if rtl else CAPTION["size"]
+    cap_top = CAPTION["baseline"] - (RTL["r"] if rtl else FONTS["anton"][3]) * cap_size
     for i, p in enumerate(ph):
         spans = []
         for j, w in enumerate(p["words"]):
             c = {"g": "cg", "b": "cb"}.get(w.get("accent") or "", "cw")
             spans.append(f"<span id='p{i}w{j}' class='w {c}'>{html.escape(w['w'])}</span>")
-        cap_divs.append(f"<div id='p{i}' class='ph'>{' '.join(spans)}</div>")
-    cap_html = (f"<div id='cap' style='top:{cap_top:.1f}px;font-size:{CAPTION['size']}px;line-height:{CAPTION['size']}px'>"
+        cap_divs.append(f"<div id='p{i}' class='ph'><span class='pin'>{' '.join(spans)}</span></div>")
+    cap_html = (f"<div id='cap' style='top:{cap_top:.1f}px;font-size:{cap_size}px;line-height:{cap_size}px'>"
                 + "".join(cap_divs) + "</div>")
     cap_anim = [{"id": f"p{i}", "start": p["start"], "end": p["end"],
                  "words": [round(max(p["start"], w["s"] - 0.06), 3) for w in p["words"]]} for i, p in enumerate(ph)]
@@ -280,7 +346,21 @@ def build(job: dict, a) -> Path:
     script = """
 (function(){
   var A = __ANIMS__, C = __CAPS__;
+  function fit(){
+    // RTL text: shrink to the allowed width as shaped by the browser, then set the top from the baseline
+    document.querySelectorAll('.ev[data-maxw]').forEach(function(el){
+      var mw = parseFloat(el.dataset.maxw), fs = parseFloat(el.style.fontSize), lh = parseFloat(el.dataset.lh);
+      var w = el.querySelector('.in').getBoundingClientRect().width;
+      if (w > mw) { fs = fs * mw / w; el.style.fontSize = fs + 'px'; el.style.lineHeight = (fs * lh) + 'px'; }
+      el.style.top = (parseFloat(el.dataset.base) - ((lh - 1) / 2 + parseFloat(el.dataset.r)) * fs) + 'px';
+    });
+    document.querySelectorAll('.ph .pin').forEach(function(pin){
+      var w = pin.getBoundingClientRect().width, mw = __CAPMAXW__;
+      if (w > mw) { pin.style.fontSize = (100 * mw / w) + '%'; }
+    });
+  }
   function go(){
+    fit();
     var tl = gsap.timeline({paused:true});
     Object.keys(A).forEach(function(id){
       var el = document.getElementById(id), a = A[id];
@@ -301,11 +381,12 @@ def build(job: dict, a) -> Path:
   }
   document.fonts.ready.then(go);
 })();
-""".replace("__ANIMS__", json.dumps(anims)).replace("__CAPS__", json.dumps(cap_anim)).replace("__DUR__", f"{dur:.4f}")
+""".replace("__ANIMS__", json.dumps(anims)).replace("__CAPS__", json.dumps(cap_anim)).replace("__DUR__", f"{dur:.4f}") \
+      .replace("__CAPMAXW__", str(CAPTION["maxw"]))
     fps_attr = str(fr.numerator) if fr.denominator == 1 else f"{fr.numerator}/{fr.denominator}"
     page = f"""<!doctype html>
-<html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width={W}, height={H}"><title>Reel EN overlay</title>
+<html lang="{vp['lang']}">
+<head><meta charset="UTF-8"><meta name="viewport" content="width={W}, height={H}"><title>Reel {vp['tag']} overlay</title>
 <script src="gsap.min.js"></script>
 <style>{css}</style></head>
 <body><div id="root" data-composition-id="main" data-start="0" data-width="{W}" data-height="{H}" data-fps="{fps_attr}" data-duration="{dur:.4f}">
@@ -315,7 +396,7 @@ def build(job: dict, a) -> Path:
 <script>{script}</script></body></html>
 """
     (proj / "index.html").write_text(page, encoding="utf-8")
-    save_json(Wd / "overlay_layout.json", {"events": report, "captions": [{"text": " ".join(w["w"] for w in p["words"]),
+    save_json(vp["layout"], {"events": report, "captions": [{"text": " ".join(w["w"] for w in p["words"]),
                                                                          "start": p["start"], "end": p["end"]} for p in ph]})
     shr = {k: v["shrunk"] for k, v in report.items() if "shrunk" in v}
     print(f"built {proj / 'index.html'}: {len(divs)} events, {len(ph)} caption phrases; shrunk: {shr}")
@@ -334,6 +415,7 @@ def main() -> None:
     ap.add_argument("--snapshot", default="")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--only-build", action="store_true")
+    ap.add_argument("--variant", default=None, help="language variant (e.g. ar): files under work/<variant>/")
     a = ap.parse_args()
     ensure(MONTAGE_PY)
     job = job_paths(a.job)
@@ -343,7 +425,7 @@ def main() -> None:
     r = hf(["lint", "."], proj)
     print("lint:", (r.stdout + r.stderr).strip().splitlines()[-3:])
     if a.snapshot:
-        sd = job["work"] / "overlay_snap"
+        sd = variant_paths(job, a.variant)["dir"] / "overlay_snap"
         shutil.rmtree(sd, ignore_errors=True)
         from tcommon import source_video
         r = hf(["snapshot", ".", "--at", a.snapshot, "--no-end", "--describe", "false", "-o", sd, "--timeout", "20000",
@@ -352,7 +434,7 @@ def main() -> None:
     if a.render:
         # MOV (ProRes 4444 + alpha) streams frames at --workers 1; png-sequence would park every frame on disk
         # first (~43 GB for 172 s at 1080x1920), more than C: has free.
-        out = job["work"] / "overlay.mov"
+        out = variant_paths(job, a.variant)["overlay"]
         r = hf(["render", ".", "--format", "mov", "--workers", "1", "-o", out, "--quiet"], proj)
         print("render:", r.returncode, (r.stdout + r.stderr).strip()[-1500:])
         if r.returncode != 0:

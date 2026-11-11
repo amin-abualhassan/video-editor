@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction
 
-from tcommon import job_paths, load_json, run
+from tcommon import job_paths, load_json, run, variant_paths
 
 
 def main() -> None:
@@ -20,6 +20,7 @@ def main() -> None:
     ap.add_argument("--name", required=True)
     ap.add_argument("--crf", type=int, default=18)
     ap.add_argument("--preset", default="slow")
+    ap.add_argument("--variant", default=None, help="language variant (e.g. ar) -> output/<name>_AR.mp4")
     a = ap.parse_args()
     job = job_paths(a.job)
     W = job["work"]
@@ -27,10 +28,11 @@ def main() -> None:
     fr = Fraction(probe["fps"])
     n = probe["nb_frames"]
     dur = n / fr
-    ov = W / "overlay.mov"
+    vp = variant_paths(job, a.variant)
+    ov = vp["overlay"]
     if not ov.exists():
         raise SystemExit(f"missing {ov} (run overlay.py --render)")
-    out = job["output"] / f"{a.name}_EN.mp4"
+    out = job["output"] / f"{a.name}_{vp['tag']}.mp4"
     fc = ("[0:v]scale=in_color_matrix=bt709:in_range=tv,format=rgba[bg];"
           "[1:v]scale=in_color_matrix=bt709:in_range=tv,format=rgba[ov];[bg][ov]overlay=format=rgb:shortest=1,"
           "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,"
@@ -38,7 +40,7 @@ def main() -> None:
     run(["ffmpeg", "-v", "error", "-stats", "-y",
          "-i", W / "clean.mp4",
          "-i", ov,
-         "-i", W / "mix_en.wav",
+         "-i", vp["mix"],
          "-filter_complex", fc, "-map", "[v]", "-map", "2:a",
          "-frames:v", str(n), "-t", f"{float(dur):.4f}",
          "-c:v", "libx264", "-profile:v", "high", "-preset", a.preset, "-crf", str(a.crf), "-pix_fmt", "yuv420p",

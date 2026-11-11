@@ -11,8 +11,33 @@ from __future__ import annotations
 import argparse
 import difflib
 import re
+from pathlib import Path
 
-from tcommon import HERE, WHISPERX_PY, job_paths, load_json, run, save_json, whisperx_env
+from tcommon import HERE, WHISPERX_PY, job_paths, load_json, run, save_json, variant_paths, whisperx_env
+
+AR_DIACRITICS = re.compile("[ؐ-ًؚ-ٰٟۖ-ۭـ]")
+
+
+def norm_ar(s: str) -> str:
+    s = AR_DIACRITICS.sub("", s)
+    s = re.sub("[إأآٱ]", "ا", s).replace("ة", "ه").replace("ى", "ي").replace("ؤ", "و").replace("ئ", "ي")
+    s = s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+    s = re.sub(r"[^\w\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def cer(exp: str, got: str) -> float:
+    """character error rate (Levenshtein / len(expected)) on normalised text without spaces"""
+    a, b = exp.replace(" ", ""), got.replace(" ", "")
+    if not a:
+        return 0.0 if not b else 1.0
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1] / len(a)
 
 EQUIV = {"94": "ninetyfour", "ninety-four": "ninetyfour", "k-t-b": "k t b", "ktb": "k t b", "d e": "de",
          "maktoub": "maktoob", "kitab": "kitaab", "mukataba": "mukaataba", "katib": "kaatib", "kateb": "kaatib",
@@ -36,34 +61,46 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--job", default=None)
     ap.add_argument("--only", default="")
+    ap.add_argument("--variant", default=None)
+    ap.add_argument("--dir", default=None, help="tts dir with manifest.json (default: the variant's)")
+    ap.add_argument("--language", default=None, help="WhisperX language (default: the variant's, en)")
     a = ap.parse_args()
     job = job_paths(a.job)
-    man = load_json(job["work"] / "tts" / "manifest.json")
+    vp = variant_paths(job, a.variant)
+    tdir = Path(a.dir) if a.dir else vp["tts"]
+    lang = a.language or vp["lang"]
+    man = load_json(tdir / "manifest.json")
     only = set(x for x in a.only.split(",") if x)
     clips = [c for c in man["clips"] if not only or c["id"] in only]
-    lst = job["work"] / "tts" / "_verify_list.json"
-    save_json(lst, [{"id": c["id"], "path": str(job["work"] / "tts" / c["file"])} for c in clips])
-    outp = job["work"] / "tts" / "_verify_out.json"
-    r = run([WHISPERX_PY, HERE / "_verify_worker.py", "--list", lst, "--out", outp, "--language", "en"],
+    lst = tdir / "_verify_list.json"
+    save_json(lst, [{"id": c["id"], "path": str(tdir / c["file"])} for c in clips])
+    outp = tdir / "_verify_out.json"
+    r = run([WHISPERX_PY, HERE / "_verify_worker.py", "--list", lst, "--out", outp, "--language", lang],
             env=whisperx_env(), capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(r.stdout[-2000:], r.stderr[-2000:])
         raise SystemExit("verify worker failed")
     heard = load_json(outp)
-    vpath = job["work"] / "tts" / "verify.json"
+    vpath = tdir / "verify.json"
     ver = load_json(vpath) if vpath.exists() else {}
     bad = []
     for c in clips:
-        exp, got = norm(c["text"]), norm(heard.get(c["id"], ""))
+        if lang == "ar":
+            exp, got = norm_ar(c["text"]).split(), norm_ar(heard.get(c["id"], "")).split()
+        else:
+            exp, got = norm(c["text"]), norm(heard.get(c["id"], ""))
         sm = difflib.SequenceMatcher(None, exp, got)
         diff = [f"{op}: {' '.join(exp[i1:i2])} -> {' '.join(got[j1:j2])}" for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal"]
         ok = not diff
-        ver[c["id"]] = {"expected": c["text"], "heard": heard.get(c["id"], ""), "ok": ok, "diff": diff, "key": c["key"]}
+        c_er = round(cer(" ".join(exp), " ".join(got)), 3)
+        ver[c["id"]] = {"expected": c["text"], "heard": heard.get(c["id"], ""), "ok": ok, "diff": diff, "cer": c_er,
+                        "key": c["key"]}
         if not ok:
             bad.append(c["id"])
-            print(f"FLAG {c['id']}: expected '{c['text']}' | heard '{heard.get(c['id'], '')}' | {diff}")
+            print(f"FLAG {c['id']}: cer {c_er} expected '{c['text']}' | heard '{heard.get(c['id'], '')}' | {diff}")
     save_json(vpath, ver)
-    print(f"verified {len(clips)} clips; flagged {len(bad)}: {bad}")
+    mean_cer = sum(ver[c["id"]]["cer"] for c in clips) / max(1, len(clips))
+    print(f"verified {len(clips)} clips; flagged {len(bad)}: {bad}; mean CER {mean_cer:.3f}")
 
 
 if __name__ == "__main__":

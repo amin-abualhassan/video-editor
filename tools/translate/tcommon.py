@@ -48,6 +48,28 @@ def job_paths(job: str | Path | None = None) -> dict:
     return p
 
 
+def variant_paths(job: dict, variant: str | None = None) -> dict:
+    """Per-language file layout. English (None/'en') keeps the original names in work/; any other variant
+    (e.g. 'ar') lives in work/<variant>/ and shares probe, stems, tracks and the clean plate with English."""
+    w = job["work"]
+    if not variant or variant == "en":
+        return {"tag": "EN", "lang": "en", "dir": w, "script": w / "script_en.json", "tts": w / "tts",
+                "voice": w / "voice_en.wav", "words": w / "words_en.json", "mix": w / "mix_en.wav",
+                "inventory": w / "inventory.json", "hf": w / "hf_overlay", "overlay": w / "overlay.mov",
+                "layout": w / "overlay_layout.json", "qa": w / "qa", "md": w / "script_en.md"}
+    d = w / variant
+    d.mkdir(parents=True, exist_ok=True)
+    return {"tag": variant.upper(), "lang": variant, "dir": d, "script": d / "script.json", "tts": d / "tts",
+            "voice": d / "voice.wav", "words": d / "words.json", "mix": d / "mix.wav",
+            "inventory": d / "inventory.json", "hf": d / "hf_overlay", "overlay": d / "overlay.mov",
+            "layout": d / "overlay_layout.json", "qa": d / "qa", "md": w / f"script_{variant}.md"}
+
+
+def target_text(seg: dict) -> str:
+    """Target-language text of a script segment ('tx'; English scripts use 'en')."""
+    return seg.get("tx") or seg["en"]
+
+
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)

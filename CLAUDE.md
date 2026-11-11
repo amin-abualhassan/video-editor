@@ -245,6 +245,7 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
 - Standalone of Resolve: download → transcribe → translate → ElevenLabs dub → Demucs mix → text removal (LaMa) → HyperFrames overlay → ffmpeg. Details and lessons in `tools/translate/README.md`.
 - ElevenLabs key: `C:/Users/Vector/Videos/DavinciResolve/videoTranslation/.env` as `elevenlabs=…`, read only inside `tcommon.elevenlabs_key()`. Never print it.
 - Account (2026-11-11): Creator tier. `pcm_44100` is refused, so use `mp3_44100_192`. Default model is `eleven_multilingual_v2`; stock male narrator is George (`JBFqnCBsd6RMkjVDRZzb`).
+- Arabic (Jordanian), 2026-11-11: the library voice Evan (`TWutjvRaJqAX89preB4e`, verified ar-levantine) is now in the account. Use `eleven_v4` with `language_code=ar`; it won the WhisperX round-trip test. Its `speed` setting is ineffective, so fit lines with atempo. Set Arabic text in Cairo.
 - Uploading the reel's *script text* to ElevenLabs is the authorised cloud step. Everything else stays local, and `hyperframes snapshot` always takes `--describe false`.
 
 ## Gotchas

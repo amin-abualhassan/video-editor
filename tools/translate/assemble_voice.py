@@ -13,7 +13,7 @@ import re
 import wave
 from array import array
 
-from tcommon import job_paths, load_json, run, save_json
+from tcommon import job_paths, load_json, run, save_json, target_text, variant_paths
 
 SR = 44100
 TOK = re.compile(r"(\{[a-z]\})?(\S+)")
@@ -30,19 +30,21 @@ def caption_words(en: str) -> list[tuple[str, str | None]]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--job", default=None)
+    ap.add_argument("--variant", default=None, help="language variant (e.g. ar)")
     a = ap.parse_args()
     job = job_paths(a.job)
+    vp = variant_paths(job, a.variant)
     probe = load_json(job["work"] / "probe.json")
     vdur = probe["duration_s"]
-    man = load_json(job["work"] / "tts" / "manifest.json")
-    segs = {s["id"]: s for s in load_json(job["work"] / "script_en.json")["segments"]}
+    man = load_json(vp["tts"] / "manifest.json")
+    segs = {s["id"]: s for s in load_json(vp["script"])["segments"]}
     n = int(round(vdur * SR))
     track = array("h", bytes(2 * n))
     out, problems = [], []
     prev_end = -1.0
     for c in man["clips"]:
         pcm = array("h")
-        with wave.open(str(job["work"] / "tts" / c["file"]), "rb") as w:
+        with wave.open(str(vp["tts"] / c["file"]), "rb") as w:
             pcm.frombytes(w.readframes(w.getnframes()))
         i0 = int(round(c["start"] * SR))
         for k, v in enumerate(pcm):
@@ -55,7 +57,7 @@ def main() -> None:
             problems.append(f"{c['id']} ends {end:.3f} after video end {vdur:.3f}")
         prev_end = end
         s = segs[c["id"]]
-        cw = caption_words(s["en"])
+        cw = caption_words(target_text(s))
         tw = c["words"]
         words = []
         if len(cw) == len(tw):
@@ -72,17 +74,17 @@ def main() -> None:
             problems.append(f"{c['id']}: caption/tts word count differ ({len(cw)} vs {len(tw)}); timings spread")
         out.append({"id": c["id"], "start": c["start"], "end": round(end, 3), "caption": s.get("caption", True),
                     "words": words})
-    tmp = job["work"] / "voice_en_44k.wav"
+    tmp = vp["dir"] / "_voice_44k.wav"
     with wave.open(str(tmp), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(track.tobytes())
-    run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-ar", "48000", "-c:a", "pcm_f32le", job["work"] / "voice_en.wav"], check=True)
+    run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-ar", "48000", "-c:a", "pcm_f32le", vp["voice"]], check=True)
     tmp.unlink()
-    save_json(job["work"] / "words_en.json", {"segments": out})
+    save_json(vp["words"], {"segments": out})
     last = out[-1]["end"]
-    print(f"voice_en.wav: {len(out)} clips, last ends {last:.3f}s (video {vdur:.3f}s)")
+    print(f"{vp['voice'].name}: {len(out)} clips, last ends {last:.3f}s (video {vdur:.3f}s)")
     for p in problems:
         print("PROBLEM", p)
 

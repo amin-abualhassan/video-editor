@@ -5,7 +5,8 @@ Stages (run in this order; each is re-runnable and cached where it matters):
   fetch    <url>      download (yt-dlp, tools-venv) + probe                      -> source/, work/probe.json
   analyze             source ASR (WhisperX large-v3, language auto-detected), Demucs stems, contact sheets,
                       EasyOCR at 4 fps + OCR tracks                               -> work/asr_src, stems, contact, ocr_*
-  --- Claude: write work/script_en.json (speech) and work/inventory.json (on-screen text), see /translate-reel ---
+  --- Claude: write the target script + inventory (English: work/script_en.json, work/inventory.json; other
+      languages: work/<lang>/script.json with `tx`, work/<lang>/inventory.json with `tx`), see /translate-reel ---
   voice               ElevenLabs TTS per segment (+speed fallback), verify with WhisperX, assemble voice track
   mix                 Demucs background + voice, -14 LUFS / -1 dBTP master        -> work/mix_en.wav
   track               per-event motion/opacity tracks from the source             -> work/tracks.json
@@ -14,6 +15,11 @@ Stages (run in this order; each is re-runnable and cached where it matters):
   render   --name N   composite + encode                                          -> output/N_EN.mp4
   qa       --name N   container/loudness/voice checks, OCR no-German check, contact sheets
   docs                work/source_script.md + work/script_en.md
+
+Language variants: --lang en (default) keeps the English layout in work/; any other code (e.g. --lang ar) writes
+work/<lang>/... and output/<name>_<LANG>.mp4, sharing the clean plate, tracks and stems. Right-to-left scripts
+(ar) render with Cairo, dir=rtl, edge blocks right-aligned. --voice/--model pick the ElevenLabs voice and model;
+non-English variants send language_code and fit residual overflow with atempo (<= 1.12x).
 
 Usage:
   python tools/translate/run.py fetch --url https://www.instagram.com/reels/XXXX/ [--job <folder>]
@@ -44,10 +50,13 @@ def main() -> None:
     ap.add_argument("--language", default=None, help="source language code (default: auto-detect)")
     ap.add_argument("--voice", default="JBFqnCBsd6RMkjVDRZzb")
     ap.add_argument("--model", default="eleven_multilingual_v2")
-    ap.add_argument("--name", default=None, help="short content name for output/<name>_EN.mp4")
+    ap.add_argument("--name", default=None, help="short content name for output/<name>_<LANG>.mp4")
+    ap.add_argument("--lang", default="en", help="target language code (en default; e.g. ar)")
+    ap.add_argument("--no-language-code", action="store_true", help="don't send language_code (eleven_multilingual_v2)")
     a = ap.parse_args()
     job = job_paths(a.job)
     jb = ["--job", str(job["job"])]
+    var = [] if a.lang == "en" else ["--variant", a.lang]
     for s in a.stages:
         print(f"=== {s} ===", flush=True)
         if s == "fetch":
@@ -65,24 +74,30 @@ def main() -> None:
             step(["ocr_tracks.py", "--ocr", job["work"] / "ocr_src.json", "--out", job["work"] / "ocr_tracks.json",
                   "--band", "1330:1440"])
         elif s == "voice":
-            step(["tts.py", *jb, "--voice", a.voice, "--model", a.model, "--auto-speed"])
-            step(["verify_tts.py", *jb])
-            step(["assemble_voice.py", *jb])
+            if a.lang == "en":
+                step(["tts.py", *jb, "--voice", a.voice, "--model", a.model, "--auto-speed"])
+            else:
+                lc = [] if a.no_language_code else ["--language-code", a.lang]
+                step(["tts.py", *jb, *var, "--voice", a.voice, "--model", a.model, *lc, "--tempo-fallback",
+                      "--reuse-unchanged"])
+            step(["verify_tts.py", *jb, *var])
+            step(["assemble_voice.py", *jb, *var])
         elif s == "mix":
-            step(["mix.py", *jb])
+            step(["mix.py", *jb, *var])
         elif s == "track":
             step(["track.py", *jb])
         elif s == "clean":
             step(["inpaint.py", *jb])
         elif s == "overlay":
-            step(["track.py", *jb, "--clean", job["work"] / "clean.mp4"])
-            step(["overlay.py", *jb, "--render"])
+            if not (job["work"] / "tracks_clean.json").exists():
+                step(["track.py", *jb, "--clean", job["work"] / "clean.mp4"])
+            step(["overlay.py", *jb, *var, "--render"])
         elif s == "render":
-            step(["render.py", *jb, "--name", a.name])
+            step(["render.py", *jb, *var, "--name", a.name])
         elif s == "qa":
-            step(["qa.py", *jb, "--video", job["output"] / f"{a.name}_EN.mp4"])
+            step(["qa.py", *jb, *var, "--video", job["output"] / f"{a.name}_{a.lang.upper()}.mp4"])
         elif s == "docs":
-            step(["scripts_md.py", *jb])
+            step(["scripts_md.py", *jb, *var])
         else:
             raise SystemExit(f"unknown stage {s}")
 

@@ -15,7 +15,7 @@ import argparse
 import json
 import subprocess
 
-from tcommon import MONTAGE_PY, decide, ensure, job_paths, load_json, run, save_json
+from tcommon import MONTAGE_PY, decide, ensure, job_paths, load_json, run, save_json, variant_paths
 
 
 def true_peak_and_lufs(path) -> tuple[float, float]:
@@ -32,6 +32,7 @@ def true_peak_and_lufs(path) -> tuple[float, float]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--job", default=None)
+    ap.add_argument("--variant", default=None, help="language variant (e.g. ar)")
     ap.add_argument("--clarity-db", type=float, default=12.0)
     ap.add_argument("--duck-db", type=float, default=4.5)
     ap.add_argument("--lufs", type=float, default=-14.0)
@@ -46,10 +47,11 @@ def main() -> None:
 
     job = job_paths(a.job)
     W = job["work"]
+    vp = variant_paths(job, a.variant)
     SR = 48000
     bg, sr_b = sf.read(W / "stems" / "background.wav", always_2d=True)
     voc, sr_v = sf.read(W / "stems" / "vocals.wav", always_2d=True)
-    en, sr_e = sf.read(W / "voice_en.wav", always_2d=True)
+    en, sr_e = sf.read(vp["voice"], always_2d=True)
     if sr_b != SR:
         from math import gcd
         g = gcd(SR, sr_b)
@@ -81,9 +83,9 @@ def main() -> None:
     meter = pyln.Meter(SR)
     l_mix = meter.integrated_loudness(mix)
     mix = mix * 10 ** ((a.lufs - l_mix) / 20)
-    pre = W / "_mix_pre.wav"
+    pre = vp["dir"] / "_mix_pre.wav"
     sf.write(pre, mix.astype("float32"), SR, subtype="FLOAT")
-    out = W / "mix_en.wav"
+    out = vp["mix"]
     lim = 10 ** ((a.tp - 0.6) / 20)
     run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-af",
          f"aresample=192000,alimiter=limit={lim:.4f}:attack=1:release=60:level=false,aresample=48000",
@@ -103,7 +105,7 @@ def main() -> None:
            "ducked_seconds": round(ducked_s, 2), "duck_db": a.duck_db, "clarity_db": a.clarity_db,
            "bg_stem_lufs": round(pyln.Meter(SR).integrated_loudness(bg), 2), "final_lufs": lufs, "final_true_peak_dbtp": tp,
            "sr": SR}
-    save_json(W / "mix_en.json", rep)
+    save_json(out.with_suffix(".json"), rep)
     print(json.dumps(rep))
     ok = abs(lufs - a.lufs) <= 0.5 and tp <= a.tp
     if not ok:

@@ -42,3 +42,20 @@ Lessons (first job, Lichtverse "deutsches vs. arabisches Gehirn", 2026-11-11):
 - Keep separator dots (`kataba · Buch`) outside gloss masks: measure the dot columns before setting boxes.
 - PNG-sequence renders park every frame on disk (~43 GB for 172 s at 1080x1920); MOV streams at `--workers 1`.
 - The filter graph drops colour primaries/transfer; `setparams` at the end of the graph keeps bt709 tags.
+
+Second language (Arabic, Jordanian, same job; `--variant ar` / `run.py --lang ar`):
+- A variant reuses the clean plate, tracks and stems; its files live in `work/<lang>/`, output `<name>_<LANG>.mp4`.
+- Library voice: `GET /v1/shared-voices?search=<voice_id>` gives `public_owner_id`, labels, `rate` and verified
+  languages (Evan: american/en, but verified ar-levantine on turbo v2.5). Add with `POST /v1/voices/add/{owner}/{id}`.
+- Model shoot-out on the first two lines (WhisperX ar round trip, CER): eleven_v4 0.000, v3 0.016, multilingual_v2
+  0.033, turbo_v2_5 0.097. v4 accepts previous/next_text + language_code; v3 refused stitching on one line.
+- v4 Arabic is slower than German timing and its `speed` setting barely changes the result -> rephrase, then atempo
+  (`--tempo-fallback`); v4 pauses long at colons, so short glosses use a comma. Changing a line re-keys its stitched
+  neighbours; `--reuse-unchanged` keeps their audio (no extra credits).
+- WhisperX Arabic writes dialect in MSA spelling (لسا/لسه، وهاد/وهذا، تالتاً/ثالثا، digits): judge real word errors,
+  not spelling. Accent marks must start a token (`{b}والفعل`, not `و{b}الفعل`) or they show in captions.
+- Arabic text: Cairo (one variable font, 200-1000), dir=rtl, no letter-spacing (it breaks joins), fit-to-width in the
+  browser (`.in` span) because Arabic shaping only exists there; Chrome baseline 1.08 x size at line-height 1.
+  Latin names inside Arabic: `<bdi>`; long Latin references get their own LTR line.
+- A shorter target text exposes clean-plate areas the English covered: check LaMa fills under every target layout
+  (the iqd/aqd dot copies and the VERRAET umlaut halo were found this way and fixed for both languages).

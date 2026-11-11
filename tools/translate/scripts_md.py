@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 import re
 
-from tcommon import job_paths, load_json
+from tcommon import job_paths, load_json, target_text, variant_paths
 
 FPS = 30.0
 
@@ -41,9 +41,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--job", default=None)
     ap.add_argument("--structure", default="")
+    ap.add_argument("--variant", default=None, help="write work/script_<variant>.md (German | English | target)")
     a = ap.parse_args()
     job = job_paths(a.job)
     W = job["work"]
+    if a.variant and a.variant != "en":
+        variant_md(job, a.variant)
+        return
     probe = load_json(W / "probe.json")
     sc = load_json(W / "script_en.json")["segments"]
     inv = load_json(W / "inventory.json")
@@ -111,6 +115,47 @@ def main() -> None:
         E.append(f"| {e['id']} | {win} | {e['de']} | {en} |")
     (W / "script_en.md").write_text("\n".join(E) + "\n", encoding="utf-8")
     print(f"wrote {W / 'source_script.md'} and {W / 'script_en.md'}")
+
+
+def variant_md(job: dict, variant: str) -> None:
+    """German, English and the variant side by side, with timings."""
+    W = job["work"]
+    vp = variant_paths(job, variant)
+    de_en = {x["id"]: x for x in load_json(W / "script_en.json")["segments"]}
+    sc = load_json(vp["script"])["segments"]
+    man_d = load_json(vp["tts"] / "manifest.json")
+    man = {c["id"]: c for c in man_d["clips"]}
+    inv_en = {e["id"]: e for e in load_json(W / "inventory.json")["events"]}
+    inv_v = load_json(vp["inventory"])
+    tr = load_json(W / "tracks.json")
+    L = [f"# Script — German / English / {vp['tag']}", "",
+         f"Voice: ElevenLabs {man_d['model']}, voice {man_d['voice']}, language_code {man_d.get('language_code')}. "
+         "Each clip starts at its original German segment start.", "",
+         "## Speech", "", f"| id | DE start–end | {vp['tag']} start–end | German | English | {vp['tag']} | fit |",
+         "|---|---|---|---|---|---|---|"]
+    for x in sc:
+        c = man.get(x["id"], {})
+        fit = []
+        if c.get("tempo", 1) != 1:
+            fit.append(f"atempo {c['tempo']}")
+        if not c.get("stitched", True):
+            fit.append("unstitched")
+        if not x.get("caption", True):
+            fit.append("no caption (book reveal)")
+        L.append(f"| {x['id']} | {x['start']:.2f}–{x['end_de']:.2f} | {c.get('start', 0):.2f}–{c.get('end', 0):.2f} | {x['de']} | "
+                 f"{plain(de_en[x['id']]['en']) if x['id'] in de_en else ''} | {plain(target_text(x))} | {', '.join(fit)} |")
+    L += ["", "## On-screen text", "", f"| id | visible (s) | German | English | {vp['tag']} |", "|---|---|---|---|---|"]
+    for e in inv_v["events"]:
+        t = tr.get(e["id"])
+        on = [f for f, al, s_ in zip(t["f"], t["alpha"], t["score"]) if al > 0.05 and s_ >= 0.5] if t else []
+        win = f"{on[0] / FPS:.2f}–{on[-1] / FPS:.2f}" if on else f"{e['t0']}–{e['t1']}"
+        en = inv_en[e["id"]]["en"]
+        en = plain(en) if en != "SOURCES_HTML" else "(English sources list)"
+        tx = e.get("tx", "")
+        tx = plain(tx) if tx != "SOURCES_HTML" else f"({vp['tag']} sources list)"
+        L.append(f"| {e['id']} | {win} | {e['de']} | {en} | {tx} |")
+    vp["md"].write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"wrote {vp['md']}")
 
 
 if __name__ == "__main__":

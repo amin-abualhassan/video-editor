@@ -26,7 +26,7 @@ from array import array
 from pathlib import Path
 
 from eleven import ElevenError, call, tts_with_timestamps
-from tcommon import decide, job_paths, load_json, save_json
+from tcommon import decide, job_paths, load_json, save_json, target_text, variant_paths
 
 SR = 44100
 GAP = 0.06  # minimum silence between consecutive clips (s)
@@ -39,7 +39,12 @@ def plain(s: str) -> str:
 
 
 def tts_text(seg: dict) -> str:
-    return plain(seg.get("tts") or seg["en"])
+    return plain(seg.get("tts") or target_text(seg))
+
+
+# ElevenLabs bills characters x the model's cost multiplier (GET /v1/models: model_rates.character_cost_multiplier)
+COST = {"eleven_turbo_v2_5": 0.5, "eleven_flash_v2_5": 0.5, "eleven_turbo_v2": 0.5, "eleven_flash_v2": 0.5,
+        "eleven_v4_turbo": 0.5, "eleven_v3_conversational": 0.5}
 
 
 def words_from_alignment(al: dict, offset: float) -> list[dict]:
@@ -96,7 +101,16 @@ def write_wav(path: Path, pcm: array) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--job", default=None)
-    ap.add_argument("--script", default=None, help="default work/script_en.json")
+    ap.add_argument("--variant", default=None, help="language variant (e.g. ar): files under work/<variant>/")
+    ap.add_argument("--script", default=None, help="default: the variant's script (work/script_en.json for English)")
+    ap.add_argument("--out-dir", default=None, help="default: the variant's tts dir")
+    ap.add_argument("--language-code", default=None, help="ISO 639-1 sent as language_code (not for multilingual_v2)")
+    ap.add_argument("--no-stitch", action="store_true", help="don't send previous_text/next_text")
+    ap.add_argument("--tempo-fallback", action="store_true",
+                    help="fit residual overflow (<= 12%%) with ffmpeg atempo instead of the API speed setting "
+                         "(for models whose speed setting has no reliable effect, e.g. eleven_v4)")
+    ap.add_argument("--reuse-unchanged", action="store_true",
+                    help="keep a clip whose own text is unchanged even if its stitching neighbours changed")
     ap.add_argument("--voice", default="JBFqnCBsd6RMkjVDRZzb")
     ap.add_argument("--model", default="eleven_multilingual_v2")
     ap.add_argument("--only", default="", help="comma list of segment ids to (re)generate")
@@ -106,10 +120,11 @@ def main() -> None:
     ap.add_argument("--video-dur", type=float, default=None)
     a = ap.parse_args()
     job = job_paths(a.job)
-    sc = load_json(a.script or job["work"] / "script_en.json")
+    vp = variant_paths(job, a.variant)
+    sc = load_json(a.script or vp["script"])
     segs = sc["segments"]
     vdur = a.video_dur or load_json(job["work"] / "probe.json")["duration_s"]
-    out = job["work"] / "tts"
+    out = Path(a.out_dir) if a.out_dir else vp["tts"]
     cache = out / "cache"
     cache.mkdir(parents=True, exist_ok=True)
     only = set(x for x in a.only.split(",") if x)
@@ -122,37 +137,63 @@ def main() -> None:
         return
 
     for i, s in enumerate(segs):
-        if only and s["id"] not in only and s["id"] in manifest:
+        if only and s["id"] not in only:
             continue
         nxt = segs[i + 1]["start"] if i + 1 < len(segs) else vdur - 0.25
         avail = round(nxt - s["start"] - GAP, 3)
         settings = dict(SETTINGS)
         if s.get("speed"):
             settings["speed"] = min(1.12, float(s["speed"]))
-        prev_t = " ".join(texts[max(0, i - 2):i]) or None
-        next_t = texts[i + 1] if i + 1 < len(segs) else None
-        for attempt in range(2):
-            key = hashlib.sha256(json.dumps([texts[i], prev_t, next_t, a.model, a.voice, settings, s.get("seed"), a.format],
-                                            ensure_ascii=False).encode()).hexdigest()[:16]
+        prev_t = None if a.no_stitch else (" ".join(texts[max(0, i - 2):i]) or None)
+        next_t = None if a.no_stitch else (texts[i + 1] if i + 1 < len(segs) else None)
+        stitched = bool(prev_t or next_t)
+        for attempt in range(3):
+            kparts = [texts[i], prev_t, next_t, a.model, a.voice, settings, s.get("seed"), a.format]
+            if a.language_code:
+                kparts.append(a.language_code)
+            key = hashlib.sha256(json.dumps(kparts, ensure_ascii=False).encode()).hexdigest()[:16]
+            old = manifest.get(s["id"])
+            if (a.reuse_unchanged and old and old.get("text") == texts[i] and not s.get("seed")
+                    and (cache / f"{old.get('gen_key', old['key'])}.pcm").exists()):
+                key = old.get("gen_key", old["key"])
             cw, cj = cache / f"{key}.pcm", cache / f"{key}.json"
             if not (cw.exists() and cj.exists()):
                 try:
                     audio, al = tts_with_timestamps(job, a.voice, texts[i], a.model, settings, prev_t, next_t,
-                                                    output_format=a.format, seed=s.get("seed"))
+                                                    output_format=a.format, seed=s.get("seed"),
+                                                    language_code=a.language_code)
                 except ElevenError as e:
                     if e.status == 401 or "quota" in e.body.lower() or "credit" in e.body.lower() or "invalid_api_key" in e.body:
                         raise SystemExit(f"BLOCKER ElevenLabs: {e}")
+                    if e.status in (400, 422) and stitched and ("previous" in e.body.lower() or "next_text" in e.body.lower()
+                                                                or "stitch" in e.body.lower()):
+                        # this model refuses request stitching: generate this line without it
+                        decide(job, f"tts {s['id']}: {a.model} refused previous/next_text ({e.status}); generated without stitching")
+                        prev_t = next_t = None
+                        stitched = False
+                        continue
                     raise
                 cw.write_bytes(decode(audio, a.format))
                 save_json(cj, al)
-                spent += len(texts[i])
+                spent += len(texts[i]) * COST.get(a.model, 1.0)
             pcm = array("h")
             pcm.frombytes(cw.read_bytes())
             al = load_json(cj)
             pcm, off = trim(pcm)
             dur = round(len(pcm) / SR, 3)
             over = dur - avail
-            if over > 0 and a.auto_speed and attempt == 0 and settings["speed"] < 1.12:
+            tempo = 1.0
+            if over > 0.04 and a.tempo_fallback and dur / 1.12 <= avail + 0.04:  # 1.12x max; <=40 ms of the 60 ms gap
+                tempo = round(min(1.12, dur / avail * 1.01), 4)
+                r = subprocess.run(["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
+                                    "-af", f"atempo={tempo}", "-f", "s16le", "-ar", str(SR), "-ac", "1", "pipe:1"],
+                                   input=pcm.tobytes(), capture_output=True, check=True)
+                pcm = array("h")
+                pcm.frombytes(r.stdout)
+                dur = round(len(pcm) / SR, 3)
+                decide(job, f"tts {s['id']}: atempo {tempo} (overflow after rephrase; API speed not used)")
+                break
+            if over > 0 and a.auto_speed and not a.tempo_fallback and settings["speed"] == SETTINGS["speed"] and settings["speed"] < 1.12:
                 need = (dur / avail) * settings["speed"] * 1.02
                 if need <= 1.12:
                     settings["speed"] = round(need, 3)
@@ -161,18 +202,24 @@ def main() -> None:
             break
         write_wav(out / f"{s['id']}.wav", pcm)
         words = words_from_alignment(al, off)
+        if tempo != 1.0:
+            for w in words:
+                w["s"] = round(w["s"] / tempo, 3)
+                w["e"] = round(w["e"] / tempo, 3)
         manifest[s["id"]] = {"id": s["id"], "start": s["start"], "dur": dur, "avail": avail,
                              "end": round(s["start"] + dur, 3), "over": round(max(0.0, dur - avail), 3),
                              "speed": settings["speed"], "text": texts[i], "words": words,
-                             "file": f"{s['id']}.wav", "chars": len(texts[i]), "key": key}
+                             "file": f"{s['id']}.wav", "chars": len(texts[i]), "key": key, "gen_key": key,
+                             "stitched": stitched, "tempo": tempo}
         flag = "  OVER" if dur > avail else ""
         print(f"{s['id']:4} {dur:5.2f}s / slot {avail:5.2f}s  speed {settings['speed']:.2f}{flag}  {texts[i]}")
 
     clips = [manifest[s["id"]] for s in segs if s["id"] in manifest]
-    save_json(man_path, {"voice": a.voice, "model": a.model, "settings": SETTINGS, "clips": clips})
+    save_json(man_path, {"voice": a.voice, "model": a.model, "language_code": a.language_code, "settings": SETTINGS,
+                         "clips": clips})
     cred = out / "credits.json"
     log = load_json(cred) if cred.exists() else {"calls_chars": 0}
-    log["calls_chars"] += spent
+    log["calls_chars"] = round(log["calls_chars"] + spent, 1)  # credits = chars x model multiplier
     try:
         sub = call(job, "GET", "/v1/user/subscription")
         log["account_character_count"] = sub.get("character_count")
@@ -181,7 +228,7 @@ def main() -> None:
         pass
     save_json(cred, log)
     overs = [c for c in clips if c["over"] > 0]
-    print(f"chars this run: {spent}; total via this job: {log['calls_chars']}; overflows: {[c['id'] for c in overs]}")
+    print(f"credits this run: {spent:g}; total via this dir: {log['calls_chars']:g}; overflows: {[c['id'] for c in overs]}")
 
 
 if __name__ == "__main__":
