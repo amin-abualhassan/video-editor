@@ -86,13 +86,16 @@ def main() -> None:
     pre = vp["dir"] / "_mix_pre.wav"
     sf.write(pre, mix.astype("float32"), SR, subtype="FLOAT")
     out = vp["mix"]
-    lim = 10 ** ((a.tp - 0.6) / 20)
+    # ceiling 1.2 dB under the spec: the AAC encode adds up to ~0.7 dB true peak (RU: -1.6 -> -0.9 dBTP)
+    lim = 10 ** ((a.tp - 1.2) / 20)
     run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-af",
          f"aresample=192000,alimiter=limit={lim:.4f}:attack=1:release=60:level=false,aresample=48000",
          "-c:a", "pcm_f32le", out], check=True)
     pre.unlink()
     lufs, tp = true_peak_and_lufs(out)
-    if abs(lufs - a.lufs) > 0.3:  # limiter changed loudness: one gain correction, re-limit
+    for _ in range(3):  # the limiter lowers loudness: gain correction + re-limit until within 0.15 LU
+        if abs(lufs - a.lufs) <= 0.15:
+            break
         y, _ = sf.read(out, always_2d=True)
         y = y * 10 ** ((a.lufs - lufs) / 20)
         sf.write(pre, y.astype("float32"), SR, subtype="FLOAT")

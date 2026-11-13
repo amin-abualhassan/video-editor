@@ -32,6 +32,7 @@ SR = 44100
 GAP = 0.06  # minimum silence between consecutive clips (s)
 SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True, "speed": 1.0}
 MARK = re.compile(r"\{[a-z]\}")
+WORD_SEP = " \t\n\r"
 
 
 def plain(s: str) -> str:
@@ -39,7 +40,9 @@ def plain(s: str) -> str:
 
 
 def tts_text(seg: dict) -> str:
-    return plain(seg.get("tts") or target_text(seg))
+    # French narrow no-break spaces are typography only: "dire :" is sent as "dire:" so the spoken word count
+    # matches the caption tokens (which keep the space inside the word)
+    return plain(seg.get("tts") or target_text(seg)).replace(" ", "")
 
 
 # ElevenLabs bills characters x the model's cost multiplier (GET /v1/models: model_rates.character_cost_multiplier)
@@ -53,7 +56,7 @@ def words_from_alignment(al: dict, offset: float) -> list[dict]:
     en = al.get("character_end_times_seconds") or []
     out, cur = [], None
     for c, s, e in zip(chars, st, en):
-        if c.isspace():
+        if c in WORD_SEP:  # no-break spaces (French ' ?') stay inside the word
             if cur:
                 out.append(cur)
                 cur = None

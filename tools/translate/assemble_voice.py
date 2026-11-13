@@ -16,7 +16,7 @@ from array import array
 from tcommon import job_paths, load_json, run, save_json, target_text, variant_paths
 
 SR = 44100
-TOK = re.compile(r"(\{[a-z]\})?(\S+)")
+TOK = re.compile(r"(\{[a-z]\})?([^ \t\n\r]+)")  # no-break spaces stay inside a caption word
 
 
 def caption_words(en: str) -> list[tuple[str, str | None]]:

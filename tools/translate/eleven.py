@@ -5,6 +5,8 @@ Usage:
   python tools/translate/eleven.py account [--job <folder>]     # subscription / character budget
   python tools/translate/eleven.py models  [--job <folder>]
   python tools/translate/eleven.py voices  [--job <folder>] [--gender male] [--lang en]
+  python tools/translate/eleven.py library --lang ru [--top 15]          # Voice Library, ranked for native narration
+  python tools/translate/eleven.py add --voice <library voice id>        # add a library voice to the account
 Library: tts_with_timestamps(job, voice_id, text, model_id, settings, previous_text, next_text, ...)
 """
 from __future__ import annotations
@@ -14,6 +16,7 @@ import base64
 import json
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from tcommon import elevenlabs_key, job_paths
@@ -66,14 +69,85 @@ def tts_with_timestamps(job: dict, voice_id: str, text: str, model_id: str, sett
     return base64.b64decode(d["audio_base64"]), (d.get("normalized_alignment") or d.get("alignment") or {})
 
 
+def library_search(job: dict, language: str | None = None, gender: str | None = "male", search: str | None = None,
+                   use_cases: list[str] | None = None, pages: int = 3, page_size: int = 100) -> list[dict]:
+    """GET /v1/shared-voices (Voice Library). Voices with custom credit rates are excluded server-side
+    (include_custom_rates=false); callers still check `rate` (credit multiplier) themselves."""
+    out = []
+    for page in range(pages):
+        q = [f"page_size={page_size}", f"page={page}", "include_custom_rates=false"]
+        if language:
+            q.append(f"language={language}")
+        if gender:
+            q.append(f"gender={gender}")
+        if search:
+            q.append("search=" + urllib.parse.quote(search))
+        for uc in use_cases or []:
+            q.append(f"use_cases={uc}")
+        d = call(job, "GET", "/v1/shared-voices", query="&".join(q))
+        out += d.get("voices", [])
+        if not d.get("has_more"):
+            break
+    return out
+
+
+def native_voice_score(v: dict, lang: str) -> float:
+    """Rank library voices for narration in `lang`: native (primary language), adult male, narrative/informative or
+    conversational use case, multiplier 1, widely used. Returns -1 for unusable voices."""
+    if (v.get("language") or "") != lang or (v.get("gender") or "") != "male":
+        return -1
+    if v.get("rate") not in (None, 1, 1.0):
+        return -1
+    if (v.get("age") or "") not in ("young", "middle_aged", "middle aged", ""):
+        return -1
+    uc = (v.get("use_case") or "").lower()
+    s = {"narrative_story": 3, "informative_educational": 3, "narration": 3, "conversational": 2,
+         "social_media": 1, "advertisement": 0.5}.get(uc, 0)
+    s += min(3.0, (v.get("cloned_by_count") or 0) / 2000)
+    s += min(2.0, (v.get("usage_character_count_1y") or 0) / 5e7)
+    if (v.get("age") or "") in ("middle_aged", "middle aged"):
+        s += 0.5
+    if v.get("live_moderation_enabled"):
+        s -= 1
+    return round(s, 2)
+
+
+def add_library_voice(job: dict, voice_id: str, name: str | None = None) -> dict:
+    """Add a Voice Library voice to the account (no-op when it's already there). Returns its library record."""
+    mine = {v["voice_id"] for v in call(job, "GET", "/v1/voices").get("voices", [])}
+    rec = next((v for v in library_search(job, gender=None, search=voice_id, pages=1) if v["voice_id"] == voice_id), None)
+    if rec is None:
+        raise SystemExit(f"voice {voice_id} not found in the Voice Library")
+    if voice_id not in mine:
+        call(job, "POST", f"/v1/voices/add/{rec['public_owner_id']}/{voice_id}", {"new_name": name or rec["name"]})
+    return rec
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["account", "models", "voices"])
+    ap.add_argument("what", choices=["account", "models", "voices", "library", "add"])
     ap.add_argument("--job", default=None)
     ap.add_argument("--gender", default=None)
     ap.add_argument("--lang", default=None)
+    ap.add_argument("--voice", default=None, help="add: library voice id")
+    ap.add_argument("--top", type=int, default=15)
     a = ap.parse_args()
     job = job_paths(a.job)
+    if a.what == "library":
+        vs = library_search(job, language=a.lang, gender=a.gender or "male")
+        vs = sorted(vs, key=lambda v: -native_voice_score(v, a.lang))
+        for v in vs[:a.top]:
+            ver = ",".join(sorted({f"{x.get('language')}-{x.get('accent') or ''}" for x in v.get("verified_languages") or []}))
+            print(f"{native_voice_score(v, a.lang):5} {v['voice_id']} {v['name'][:40]:40} {v.get('language')}/{v.get('accent')} "
+                  f"{v.get('age')} {v.get('use_case')} cat={v.get('category')} rate={v.get('rate')} clones={v.get('cloned_by_count')} "
+                  f"use1y={v.get('usage_character_count_1y')} mod={v.get('live_moderation_enabled')} | {ver[:80]} | "
+                  f"{(v.get('description') or '')[:120]}")
+        return
+    if a.what == "add":
+        rec = add_library_voice(job, a.voice)
+        print(json.dumps({k: rec.get(k) for k in ("voice_id", "name", "language", "accent", "gender", "age", "use_case",
+                                                  "category", "rate")}, ensure_ascii=False))
+        return
     if a.what == "account":
         s = call(job, "GET", "/v1/user/subscription")
         print(json.dumps({k: s.get(k) for k in ("tier", "status", "character_count", "character_limit",

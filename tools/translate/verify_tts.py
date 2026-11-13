@@ -26,6 +26,13 @@ def norm_ar(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def norm_ltr(s: str) -> str:
+    """Russian/French: ё = е (Whisper writes either), typographic apostrophes and no-break spaces unified,
+    hyphens split (quatre-vingt-quatorze, во-первых)."""
+    s = s.lower().replace("ё", "е").replace("’", "'").replace(" ", " ").replace(" ", " ").replace("́", "")
+    return re.sub(r"[-–—«»…]", " ", s)
+
+
 def cer(exp: str, got: str) -> float:
     """character error rate (Levenshtein / len(expected)) on normalised text without spaces"""
     a, b = exp.replace(" ", ""), got.replace(" ", "")
@@ -87,6 +94,8 @@ def main() -> None:
     for c in clips:
         if lang == "ar":
             exp, got = norm_ar(c["text"]).split(), norm_ar(heard.get(c["id"], "")).split()
+        elif lang in ("ru", "fr"):
+            exp, got = norm(norm_ltr(c["text"])), norm(norm_ltr(heard.get(c["id"], "")))
         else:
             exp, got = norm(c["text"]), norm(heard.get(c["id"], ""))
         sm = difflib.SequenceMatcher(None, exp, got)

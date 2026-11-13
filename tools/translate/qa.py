@@ -31,6 +31,7 @@ LATIN_OK = {"lichtverse", "verlag", "de", "kataba", "katib", "kitab", "kutub", "
             "aqd", "ktb", "mu", "wei", "et", "al"}
 
 WHITELIST = [r"^li[cg]h?t\s*v?erse$", r"^[\d\s.,:+\-–·=]+$", r"^lichtverse[-_ .]*verlag[_ .]*de$"]
+SHARED_WORDS = {"fr": {"des", "die"}, "en": set()}
 GERMAN_HINT = re.compile(r"[äöüßÄÖÜ]")
 # German function/content words that are not also English words (so 'links', 'die', 'den' are left out)
 GERMAN_WORDS = {"und", "der", "das", "nicht", "mit", "ist", "ein", "eine", "zwischen", "hälfte", "halfte", "deutsch",
@@ -43,8 +44,51 @@ GERMAN_WORDS = {"und", "der", "das", "nicht", "mit", "ist", "ein", "eine", "zwis
                 "alter", "bildung", "leserichtung", "verrät", "verrat", "antizipieren", "raum", "zeit", "klang"}
 
 
+SCRIPT = {"ar": "arabic", "ru": "cyrillic", "uk": "cyrillic", "bg": "cyrillic"}  # everything else: Latin
+# Latin letters/digits EasyOCR substitutes for (italic) Cyrillic ones
+LOOKALIKE = str.maketrans({"a": "а", "b": "ь", "c": "с", "e": "е", "k": "к", "m": "т", "n": "п", "o": "о", "p": "р",
+                           "u": "и", "w": "ш", "x": "х", "y": "у", "r": "г", "h": "н", "A": "А", "B": "В", "C": "С",
+                           "E": "Е", "H": "Н", "K": "К", "M": "М", "O": "О", "P": "Р", "T": "Т", "X": "Х", "Y": "У",
+                           "0": "о", "2": "г", "8": "в", "6": "б", "3": "з", "#": "н", "*": "к", "&": "в"})
+
+
+def to_cyr(s: str) -> str:
+    """Map look-alikes inside words that already contain a Cyrillic letter (pure Latin words stay Latin)."""
+    return " ".join(w.translate(LOOKALIKE) if re.search(r"[А-Яа-яЁё]", w) else w for w in s.split())
+
+
+def coverage(inv: dict, lay: dict, tracks: dict, oc: dict, fps: float) -> dict:
+    """Readability over time: for every event, the share of OCR samples (while it is fully visible, opacity >= 0.9)
+    with a detection centred inside the event's text area (original ink box widened to the allowed width)."""
+    from overlay import curve
+    samples = {round(f["t"], 2): f["dets"] for f in oc["frames"]}
+    out = {}
+    for e in inv["events"]:
+        tr, lt = tracks.get(e["id"]), lay["events"].get(e["id"])
+        if not tr or not lt or lt.get("mode") == "sources":
+            continue
+        x0, y0, x1, y1 = lt["ink"]
+        w = max(x1 - x0, lt.get("maxw") or 0)
+        if lt.get("mode") == "cite":
+            xa, xb, y0, y1 = 100, 980, y0 - 40, y1 + 40
+        elif e["align"] == "center":
+            xa, xb = (x0 + x1) / 2 - w / 2, (x0 + x1) / 2 + w / 2
+        elif e["align"] == "left":
+            xa, xb = x0, x0 + w
+        else:
+            xa, xb = x1 - w, x1
+        vis = [f / fps for f, al, _, _ in curve(tr, fps) if al >= 0.9]
+        ts = sorted({round(round(t * 4) / 4, 2) for t in vis} & set(samples))
+        if not ts:
+            continue
+        hit = sum(1 for t in ts if any(xa - 20 <= (d["box"][0] + d["box"][2]) / 2 <= xb + 20 and
+                                       y0 - 25 <= (d["box"][1] + d["box"][3]) / 2 <= y1 + 25 for d in samples[t]))
+        out[e["id"]] = {"samples": len(ts), "hits": hit, "share": round(hit / len(ts), 2)}
+    return out
+
+
 def norm(s: str) -> str:
-    s = html.unescape(s).lower()
+    s = html.unescape(s).lower().replace("ё", "е")
     s = re.sub(r"[^\w\s]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -130,7 +174,7 @@ def main() -> None:
         ocr_json = qd / "ocr_out.json"
         if not (a.reuse_ocr and ocr_json.exists()):
             run([MONTAGE_PY, HERE / "ocr.py", "--video", a.video, "--out", ocr_json, "--fps", "4", "--langs",
-                 "en" if latin_target else f"{vp['lang']},en"], check=True)
+                 "en" if vp["lang"] == "en" else f"{vp['lang']},en"], check=True)
         oc = load_json(ocr_json)
         inv = load_json(vp["inventory"])
         lay = load_json(vp["layout"])
@@ -139,23 +183,29 @@ def main() -> None:
 
         def fold(w):
             return "".join(c for c in unicodedata.normalize("NFKD", w.lower()) if c.isalpha() and ord(c) < 128)
-        if latin_target:
-            corpus = [norm(text_of(e["en"] if e["en"] != "SOURCES_HTML" else SOURCES_HTML)) for e in inv["events"]]
-            corpus += [norm(c["text"]) for c in lay["captions"]]
-            corpus = [c for c in corpus if c]
-        else:  # Latin allowed only for names/brands/transliterations that are part of this version
+
+        def tgt(e):
+            t = e.get("tx") or e["en"]
+            return (inv.get("sources_html") or SOURCES_HTML) if t == "SOURCES_HTML" else t
+        script = SCRIPT.get(vp["lang"], "latin")
+        corpus = [norm(text_of(tgt(e))) for e in inv["events"]] + [norm(c["text"]) for c in lay["captions"]]
+        corpus = [c for c in corpus if c]
+        if not latin_target:  # Latin allowed only for names/brands/transliterations that are part of this version
             allowed = set(LATIN_OK)
             for e in inv["events"]:
-                t = e.get("tx") or ""
-                if t == "SOURCES_HTML":
-                    t = inv.get("sources_html", "")
-                allowed |= {fold(w) for w in re.findall(r"[A-Za-zÀ-ž]{2,}", text_of(t))}
+                allowed |= {fold(w) for w in re.findall(r"[A-Za-zÀ-ž]{2,}", text_of(tgt(e)) if e.get("tx") else "")}
             allowed.discard("")
         try:
             from langdetect import DetectorFactory, detect_langs
             DetectorFactory.seed = 0
         except Exception:
             detect_langs = None
+
+        def latin_share(txt):
+            toks = [w for w in (fold(x) for x in re.findall(r"[A-Za-zÀ-ž]{2,}", txt)) if w]
+            return (sum(1 for w in toks if w in allowed or any(
+                difflib.SequenceMatcher(None, w, x).ratio() >= 0.75 for x in allowed)) / len(toks)) if toks else 1
+        de_words = GERMAN_WORDS - SHARED_WORDS.get(vp["lang"], set())  # German words that are also target words
         flagged = []
         for fr in oc["frames"]:
             t = fr["t"]
@@ -168,17 +218,32 @@ def main() -> None:
                     continue  # photographed book covers (product imagery, left untouched)
                 if y1 < 360:
                     continue  # brand logo area
-                if not re.search(r"[A-Za-zÄÖÜäöüß]{3,}", txt):
+                n_lat = len(re.findall(r"[A-Za-zÀ-ž]", txt))
+                if not re.search(r"[A-Za-zÄÖÜäöüß]{3,}", txt) and not (script == "cyrillic" and re.search(r"[А-Яа-яЁё]{3,}", txt)):
                     continue  # Arabic glyph garbage / symbols
-                de_hint = bool(GERMAN_HINT.search(txt)) or any(w in GERMAN_WORDS for w in norm(txt).split())
-                if not latin_target:
-                    toks = [fold(w) for w in re.findall(r"[A-Za-zÀ-ž]{2,}", txt)]
-                    toks = [w for w in toks if w]
-                    ok_share = (sum(1 for w in toks if w in allowed or any(
-                        difflib.SequenceMatcher(None, w, x).ratio() >= 0.75 for x in allowed)) / len(toks)) if toks else 1
+                de_hint = bool(GERMAN_HINT.search(txt)) or any(w in de_words for w in norm(txt).split())
+                if script == "arabic":
+                    ok_share = latin_share(txt)
                     if ok_share < 0.6 or de_hint:
                         flagged.append({"t": t, "text": txt, "box": det["box"], "conf": det["conf"],
                                         "latin_ok_share": round(ok_share, 2), "german_hint": de_hint})
+                    continue
+                if script == "cyrillic":
+                    # EasyOCR reads italic Cyrillic with Latin look-alikes ("2раммаwику"): a line that matches our
+                    # Russian text raw or with look-alikes mapped is ours. Otherwise every all-Latin word must be an
+                    # allowed name/brand/transliteration, and the Cyrillic part must resemble some Russian text.
+                    score = max(best_match(txt, corpus)[0], best_match(to_cyr(txt), corpus)[0])
+                    if score >= a.match and not de_hint:
+                        continue
+                    lat = [w for w in re.findall(r"[A-Za-zÀ-ž]+", txt) if len(w) >= 3
+                           and not re.search(r"[А-Яа-яЁё]", next((x for x in txt.split() if w in x), ""))]
+                    ok_share = latin_share(" ".join(lat)) if lat else 1.0
+                    cyr = to_cyr(" ".join(x for x in txt.split() if re.search(r"[А-Яа-яЁё]", x)))
+                    c_score = best_match(cyr, corpus)[0] if len(re.sub(r"\W", "", cyr)) >= 4 else 1.0
+                    if ok_share < 0.6 or c_score < 0.5 or de_hint:
+                        flagged.append({"t": t, "text": txt, "box": det["box"], "conf": det["conf"], "match": round(score, 2),
+                                        "cyr_match": round(c_score, 2), "latin_ok_share": round(ok_share, 2),
+                                        "german_hint": de_hint})
                     continue
                 score, m = best_match(txt, corpus)
                 lang = None
@@ -187,16 +252,20 @@ def main() -> None:
                         lang = max(detect_langs(txt), key=lambda z: z.prob).lang
                     except Exception:
                         pass
-                # a line that matches our own English text is ours, whatever langdetect thinks of surnames
-                if score < a.match or de_hint or (lang == "de" and score < 0.9):
+                # a line that matches our own text is ours, whatever langdetect thinks of surnames; for a non-English
+                # Latin target, English-looking lines that don't match are leftovers too
+                foreign = {"de"} if latin_target else {"de", "en"}
+                if score < a.match or de_hint or (lang in foreign and score < 0.9):
                     flagged.append({"t": t, "text": txt, "box": det["box"], "conf": det["conf"], "match": round(score, 2),
                                     "german_hint": de_hint, "lang": lang})
         rep["ocr_flags"] = flagged
-        # group flags by place/time for review
         print(f"OCR: {sum(len(f['dets']) for f in oc['frames'])} detections, {len(flagged)} flagged")
-        for fl in flagged[:200]:
-            extra = " ".join(f"{k}={fl[k]}" for k in ("match", "latin_ok_share", "german_hint", "lang") if k in fl)
+        for fl in flagged[:250]:
+            extra = " ".join(f"{k}={fl[k]}" for k in ("match", "cyr_match", "latin_ok_share", "german_hint", "lang") if k in fl)
             print(f"  FLAG {fl['t']:6.2f} {fl['box']} {extra} | {fl['text']}")
+        rep["coverage"] = coverage(inv, lay, load_json(Wd / "tracks.json"), oc, float(Fraction(probe["fps"])))
+        low = {k: v for k, v in rep["coverage"].items() if v["share"] < 0.6}
+        print(f"readability: {len(rep['coverage'])} events checked; OCR found text in place < 60% of visible samples: {low}")
     save_json(qd / "qa.json", rep)
     print(json.dumps({"checks": checks, "loudness": rep["loudness"], "voice": rep["voice"]}, indent=1))
     if fails:

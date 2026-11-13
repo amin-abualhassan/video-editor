@@ -52,6 +52,46 @@ CSS_RTL = """
 .src .lat{display:block;direction:ltr;text-align:right;font-size:0.92em;color:#CFCAC0}
 bdi{unicode-bidi:isolate}
 """
+# Left-to-right variants whose script the original fonts don't cover: per-role font swap. k keeps the original's
+# cap height (Anton cap 0.859 em); r = Chrome baseline at line-height 1 from the font's typo metrics.
+LANG_FONTS = {"ru": {"anton": {"file": "SofiaSansExtraCondensed-Variable.ttf", "family": "SofiaXC", "weight": 900,
+                               "r": 0.80, "k": 1.311}}}
+MAX_SHRINK = 0.90  # a translated text may be set at most 10 % smaller than the original; beyond that, reword
+
+
+def swap(kind: str, lang: str | None) -> dict | None:
+    return LANG_FONTS.get(lang or "", {}).get(kind)
+
+
+def css_swaps(lang: str | None) -> str:
+    out = []
+    for kind, f in LANG_FONTS.get(lang or "", {}).items():
+        out.append(f'@font-face{{font-family:"{f["family"]}";src:url("fonts/{f["file"]}");font-weight:1 1000}}')
+        out.append(f'.{kind}{{font-family:"{f["family"]}";font-weight:{f["weight"]}}}')
+        out.append(f'.ev .{kind}{{font-size:{f["k"]}em}}')  # inline spans keep the surrounding cap height
+        if kind == "anton":
+            out.append(f'#cap{{font-family:"{f["family"]}";font-weight:{f["weight"]}}}')
+    return "\n".join(out)
+
+
+NNBSP, THIN = " ", " "
+
+
+def typo_html(s: str, lang: str | None = None) -> str:
+    """French narrow no-break space (U+202F) -> thin space (U+2009, which Anton and EB Garamond have) glued to the
+    following character in a no-wrap span: same look, no fallback font, no line break before ! ? : ; or ».
+    Russian (text nodes only): a dash never starts a line (no-break space before it) and hyphenated words never
+    break at the hyphen (3D-графика, пресс-релиз)."""
+    s = re.sub(NNBSP + r"(\S)", lambda m: f"<span class='nb'>{THIN}{m.group(1)}</span>", s)
+    if lang == "ru":
+        parts = re.split(r"(<[^>]+>)", s)
+        for i, p in enumerate(parts):
+            if p.startswith("<"):
+                continue
+            p = re.sub(r" ([—–]) ", " \\1 ", p)
+            parts[i] = re.sub(r"(\w+(?:-\w+)+)", r"<span class='nb'>\1</span>", p)
+        s = "".join(parts)
+    return s
 SOURCES_HTML = (
     "<div class='src'>"
     "<p class='b'>• X. Wei, H. Adamson, M. Schwendemann, T. Goucha, A. D. Friederici, A. Anwander: “Native language differences "
@@ -86,12 +126,18 @@ html,body{margin:0;background:transparent}
 .ph{position:absolute;left:0;width:100%;opacity:0}
 .w{opacity:__dim__;text-shadow:0 2px 6px rgba(0,0,0,0.55)}
 .cw{color:#FFFFFF}.cg{color:__gold__}.cb{color:__blue__}
+.nb{white-space:nowrap}
 """
 
 
-def pil_font(kind: str, size: float = 100):
+def pil_font(kind: str, size: float = 100, lang: str | None = None):
+    """PIL font of a role; with `lang`, the language's swap font (variable fonts set to the swap weight)."""
     from PIL import ImageFont
-    return ImageFont.truetype(str(LIBRARY / "fonts" / FONTS[kind][0]), int(round(size)))
+    sw = swap(kind, lang)
+    f = ImageFont.truetype(str(LIBRARY / "fonts" / (sw["file"] if sw else FONTS[kind][0])), int(round(size)))
+    if sw and sw.get("weight"):
+        f.set_variation_by_axes([sw["weight"]])
+    return f
 
 
 def text_of(h: str) -> str:
@@ -124,8 +170,11 @@ def curve(tr: dict, fps: float):
     return [(int(a), float(b), int(c), int(d)) for a, b, c, d in zip(f, al, dx, dy)]
 
 
-def layout(e: dict, tr: dict | None) -> dict:
+def layout(e: dict, tr: dict | None, lang: str | None = None) -> dict:
+    """Size and position of one event. S comes from the original German ink (original font); the target text
+    (tx, else en) is measured in the font it will be set in (a language swap is scaled by k to the same cap height)."""
     kind = e["font"]
+    sw = swap(kind, lang)
     ink = (tr or {}).get("ink_box") or e["box"]
     if e.get("kind") == "cite":
         S = CITE["size"]
@@ -140,10 +189,15 @@ def layout(e: dict, tr: dict | None) -> dict:
     if e["id"] == "e21":
         S = 45.5
     lh = e.get("lh", 1.0)
-    out = {"S": round(S, 2), "lh": lh}
-    en_plain = text_of(e["en"]).split("\n")
+    S_orig = S
+    if sw:
+        S = S * sw["k"]
+    out = {"S": round(S, 2), "lh": lh, "S_orig": round(S_orig, 2)}
+    # RTL text is shaped and fitted in the browser (PIL can't shape Arabic), so only LTR targets are measured here
+    tgt = e["en"] if lang == "ar" else (e.get("tx") or e["en"])
+    en_plain = text_of(tgt if tgt != "SOURCES_HTML" else "").replace(NNBSP, THIN).split("\n")
     # width check / shrink-to-fit
-    fnt = pil_font(kind, 100)
+    fnt = pil_font(kind, 100, lang)
     widths = [fnt.getlength(x) * S / 100 for x in en_plain]
     if e.get("tracking"):
         widths = [w + len(x) * e["tracking"] * S for w, x in zip(widths, en_plain)]
@@ -166,7 +220,7 @@ def layout(e: dict, tr: dict | None) -> dict:
         out["S"] = round(S * maxw / max(widths), 2)
         out["shrunk"] = round(maxw / max(widths), 3)
     S2 = out["S"]
-    r = FONTS[kind][3]
+    r = sw["r"] if sw else FONTS[kind][3]
     if e.get("kind") == "cite":
         n_lines_src = max(1, round((ink[3] - ink[1] + 8) / CITE["lh"]))
         out.update({"mode": "cite", "cx": (ink[0] + ink[2]) / 2, "cy": (ink[1] + ink[3]) / 2, "w": e.get("width", 800),
@@ -177,31 +231,74 @@ def layout(e: dict, tr: dict | None) -> dict:
         return out
     ref = e.get("ref") or en_plain[0]
     b = pil_font(kind).getbbox(ref, anchor="ls")
-    base = ink[1] - b[1] * S / 100            # baseline of the original first line
+    base = ink[1] - b[1] * S_orig / 100       # baseline of the original first line
     top = base - ((lh - 1) / 2 + r) * S2     # css top of the line box
     if e["align"] == "center":
         out.update({"mode": "center", "cx": (ink[0] + ink[2]) / 2, "top": top})
     elif e["align"] == "left":
-        out.update({"mode": "left", "x": ink[0] - b[0] * S / 100, "top": top})
+        out.update({"mode": "left", "x": ink[0] - b[0] * S_orig / 100, "top": top})
     else:
         out.update({"mode": "right", "x": ink[2], "top": top})
     out["base"] = round(base, 1)
     return out
 
 
-def phrases(words_en: dict) -> list[dict]:
+# words a Russian / French caption phrase must not end on (they belong with the next word)
+GLUE = {"ru": set("в во и а но не ни на с со к ко о об от до по за из у для как что же бы ли то при без над под".split()),
+        "fr": set("à au aux de du des le la les l’ d’ un une et en ne n’ que qu’ qui sur par pour dans avec "
+                  "sans ce cet cette ces se s’ s’y y son sa ses leur leurs ou mais entre chez vers sous selon "
+                  "il elle on ils je tu nous vous plus très moins si tout".split())}
+
+# French function words are short and Anton is narrow: longer phrases read better (24 chars ~ 620 px of 880)
+PHRASE_LIMITS = {"fr": (5, 24)}
+
+
+def glue_dashes(words: list[dict]) -> list[dict]:
+    """A standalone dash belongs to the word before it (a caption phrase never starts with a dash)."""
     out = []
+    for w in words:
+        if out and re.fullmatch(r"[—–-]", w["w"]):
+            out[-1] = dict(out[-1], w=out[-1]["w"] + " " + w["w"], e=w["e"])
+        else:
+            out.append(w)
+    return out
+
+
+def phrases(words_en: dict, lang: str | None = None) -> list[dict]:
+    out = []
+    glue = GLUE.get(lang or "")
+    max_w, max_c = PHRASE_LIMITS.get(lang or "", (4, 20))  # words / characters per caption phrase
     # captions never run into a stretch the original shows without captions (e.g. the book reveal)
     stops = sorted(s["start"] for s in words_en["segments"] if not s.get("caption", True))
     segs = [s for s in words_en["segments"] if s.get("caption", True)]
+    def split_glue(cur: list) -> tuple[list, list]:
+        # don't end on a preposition / conjunction / particle / pronoun, nor on the one short word it binds to
+        # ("друг | с другом"); re-check after every move ("surtout la | voie de")
+        carry, short_used = [], False
+        while len(cur) > 1:
+            if cur[-1]["w"].lower().strip("«»\"").replace("'", "’") in glue:
+                carry.insert(0, cur.pop())
+            elif carry and not short_used and len(cur) > 2 and len(cur[-1]["w"]) <= 4 and cur[-1]["w"][-1].isalpha():
+                carry.insert(0, cur.pop())
+                short_used = True
+            else:
+                break
+        return cur, carry
+
     for si, s in enumerate(segs):
         cur = []
-        for w in s["words"]:
+        for w in (glue_dashes(s["words"]) if glue else s["words"]):
+            if glue and len(cur) >= 2 and len(" ".join(x["w"] for x in cur + [w])) > max_c + 6:
+                head, carry = split_glue(cur)  # this word would make the phrase too long: close before it
+                out.append(head); cur = carry
             cur.append(w)
             txt = " ".join(x["w"] for x in cur)
             end_punct = re.search(r"[,.:;?!،؛؟]$", w["w"])
-            if len(cur) >= 4 or len(txt) >= 20 or (end_punct and len(cur) >= 2):
-                out.append(cur); cur = []
+            if len(cur) >= max_w or len(txt) >= max_c or (end_punct and len(cur) >= 2):
+                carry = []
+                if glue and not end_punct:
+                    cur, carry = split_glue(cur)
+                out.append(cur); cur = carry
         if cur:
             if out and len(cur) == 1 and len(" ".join(x["w"] for x in out[-1] + cur)) <= 26 and out[-1][0] in s["words"]:
                 out[-1] = out[-1] + cur
@@ -234,17 +331,24 @@ def build(job: dict, a) -> Path:
     tracks = dict(pre)
     if tp.exists():  # clean-plate opacity where it was refined, source pre-pass elsewhere
         tracks.update({k: v for k, v in load_json(tp).items() if k != "captions"})
-    words = load_json(vp["words"])
+    if vp["words"].exists():
+        words = load_json(vp["words"])
+    else:  # layout check before the voice exists: events only, no captions
+        print(f"note: {vp['words'].name} missing -> building without captions")
+        words = {"segments": []}
     proj = vp["hf"]
     (proj / "fonts").mkdir(parents=True, exist_ok=True)
     for k in FONTS.values():
         shutil.copy2(LIBRARY / "fonts" / k[0], proj / "fonts" / k[0])
     if rtl:
         shutil.copy2(LIBRARY / "fonts" / RTL["font"], proj / "fonts" / RTL["font"])
+    for f in LANG_FONTS.get(vp["lang"], {}).values():
+        shutil.copy2(LIBRARY / "fonts" / f["file"], proj / "fonts" / f["file"])
     shutil.copy2(LIBRARY / "js" / "gsap.min.js", proj / "gsap.min.js")
     css = CSS.replace("__W__", str(W)).replace("__H__", str(H)).replace("__dim__", str(CAPTION["dim"]))
     if rtl:
         css += CSS_RTL
+    css += css_swaps(vp["lang"])
     for k, v in inv["colors"].items():
         css = css.replace(f"__{k}__", v)
 
@@ -252,7 +356,7 @@ def build(job: dict, a) -> Path:
     for e in inv["events"]:
         tr = tracks.get(e["id"])
         # ink box and shifts come from the source pre-pass; opacity from the clean refinement when present
-        lt = layout(e, pre.get(e["id"]))
+        lt = layout(e, pre.get(e["id"]), vp["lang"])
         report[e["id"]] = lt
         kind = e["font"]
         cls = ["ev", kind]
@@ -261,7 +365,7 @@ def build(job: dict, a) -> Path:
         S = lt["S"]
         st = [f"font-size:{S}px", f"line-height:{round(lt['lh'] * S, 2)}px"]
         text = e.get("tx") or e["en"]
-        inner = text if text != "SOURCES_HTML" else (inv.get("sources_html") or SOURCES_HTML)
+        inner = typo_html(text if text != "SOURCES_HTML" else (inv.get("sources_html") or SOURCES_HTML), vp["lang"])
         data = ""
         if rtl and lt["mode"] in ("center", "left", "right"):
             # same box, Arabic size per role; blocks that sat against an edge are right-aligned (RTL start) at
@@ -328,15 +432,16 @@ def build(job: dict, a) -> Path:
             anims[e["id"]] = {"keys": keys, "vcenter": bool(lt.get("center_v"))}
 
     # captions
-    ph = phrases(words)
+    ph = phrases(words, vp["lang"])
     cap_divs = []
-    cap_size = RTL["caption"] if rtl else CAPTION["size"]
-    cap_top = CAPTION["baseline"] - (RTL["r"] if rtl else FONTS["anton"][3]) * cap_size
+    csw = swap("anton", vp["lang"])
+    cap_size = RTL["caption"] if rtl else round(CAPTION["size"] * (csw["k"] if csw else 1.0), 2)
+    cap_top = CAPTION["baseline"] - (RTL["r"] if rtl else (csw["r"] if csw else FONTS["anton"][3])) * cap_size
     for i, p in enumerate(ph):
         spans = []
         for j, w in enumerate(p["words"]):
             c = {"g": "cg", "b": "cb"}.get(w.get("accent") or "", "cw")
-            spans.append(f"<span id='p{i}w{j}' class='w {c}'>{html.escape(w['w'])}</span>")
+            spans.append(f"<span id='p{i}w{j}' class='w {c}'>{html.escape(w['w']).replace(NNBSP, THIN)}</span>")
         cap_divs.append(f"<div id='p{i}' class='ph'><span class='pin'>{' '.join(spans)}</span></div>")
     cap_html = (f"<div id='cap' style='top:{cap_top:.1f}px;font-size:{cap_size}px;line-height:{cap_size}px'>"
                 + "".join(cap_divs) + "</div>")
@@ -400,6 +505,9 @@ def build(job: dict, a) -> Path:
                                                                          "start": p["start"], "end": p["end"]} for p in ph]})
     shr = {k: v["shrunk"] for k, v in report.items() if "shrunk" in v}
     print(f"built {proj / 'index.html'}: {len(divs)} events, {len(ph)} caption phrases; shrunk: {shr}")
+    too = {k: v for k, v in shr.items() if v < MAX_SHRINK}
+    if too and not rtl:
+        print(f"WARN shrink below {MAX_SHRINK} (reword or rebalance these): {too}")
     return proj
 
 
