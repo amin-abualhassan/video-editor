@@ -243,6 +243,7 @@ Full spec: `config/montage/SPEC.md`. Read it before any montage job. **For monta
 
 ## Reel translation (`/translate-reel`, `tools/translate/`)
 - Standalone of Resolve: download → transcribe → translate → ElevenLabs dub → Demucs mix → text removal (LaMa) → HyperFrames overlay → ffmpeg. Details and lessons in `tools/translate/README.md`.
+- Portable successor (2026-11-13): the skill `translate-video` (repo `C:/Users/Vector/skills/translate-video`, junction `~/.claude/skills/translate-video`). It works from any folder and reuses these venvs via `~/.cache/translate-video/envs.json`. The german-vs-arabic-brain job is imported (links) at `C:/Users/Vector/Videos/DavinciResolve/german-vs-arabic-brain_translation`, so new languages for it reuse the clean plate. `tools/translate/` stays as is.
 - ElevenLabs key: `C:/Users/Vector/Videos/DavinciResolve/videoTranslation/.env` as `elevenlabs=…`, read only inside `tcommon.elevenlabs_key()`. Never print it.
 - Account (2026-11-11): Creator tier. `pcm_44100` is refused, so use `mp3_44100_192`. Default model is `eleven_multilingual_v2`; stock male narrator is George (`JBFqnCBsd6RMkjVDRZzb`).
 - Arabic (Jordanian), 2026-11-11: the library voice Evan (`TWutjvRaJqAX89preB4e`, verified ar-levantine) is now in the account. Use `eleven_v4` with `language_code=ar`; it won the WhisperX round-trip test. Its `speed` setting is ineffective, so fit lines with atempo. Set Arabic text in Cairo.

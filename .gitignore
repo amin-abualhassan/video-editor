@@ -34,3 +34,10 @@ media/
 .env
 *.env
 .env.*
+
+# footage-derived job files
+projects/*/audio/
+projects/*/catalog/thumbs/
+projects/*/catalog/motion/
+projects/*/graphics/
+projects/*/nr/
